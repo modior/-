@@ -1,5 +1,5 @@
 // Гибкая сила — офлайн-кэш. Меняй VERSION при обновлении сайта.
-const VERSION = "gs-v1";
+const VERSION = "gs-v2";
 const SHELL = ["./", "index.html", "manifest.json", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 
 self.addEventListener("install", e => {
@@ -21,7 +21,8 @@ self.addEventListener("fetch", e => {
     return;
   }
   // Шрифты Google и файлы сайта: из кэша, в фоне обновляем
-  if (url.origin === location.origin || url.hostname.endsWith("googleapis.com") || url.hostname.endsWith("gstatic.com")) {
+  // только файлы сайта, шрифты и библиотека Firebase; запросы к базе и входу не трогаем
+  if (url.origin === location.origin || url.hostname === "fonts.googleapis.com" || url.hostname === "fonts.gstatic.com" || (url.hostname === "www.gstatic.com" && url.pathname.startsWith("/firebasejs/"))) {
     e.respondWith(caches.open(VERSION).then(async c => {
       const hit = await c.match(req);
       const net = fetch(req).then(r => { if (r.ok || r.type === "opaque") c.put(req, r.clone()); return r; }).catch(() => hit);
