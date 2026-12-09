@@ -994,7 +994,7 @@ function step(){
 function finish(){
   autoOff();clearInterval(tick);cancelAnimationFrame(raf);shown="";beep(880,.2);setTimeout(()=>beep(1175,.35),220);
   $("pBar").style.width="100%";$("ctl").style.display="none";
-  if(day.quick){wake(false);S.qmin=(S.qmin||0)+day.min;logSession(day.steps);{const qd=ymd(new Date());S.qc=S.qc&&S.qc.d===qd?S.qc:{d:qd,n:0};if(S.qc.n<2){S.qc.n++;addCoins(5,"короткая тренировка");gameReward("quick")}}save();say("Готово. Отличная работа!");
+  if(day.quick){wake(false);S.qmin=(S.qmin||0)+day.min;logSession(day.steps);{const qd=ymd(new Date());S.qc=S.qc&&S.qc.d===qd?S.qc:{d:qd,n:0};if(S.qc.n<2){S.qc.n++;addCoins(5,"короткая тренировка");gameReward("quick")}else if(S.g)S.g.lock=null}save();say("Готово. Отличная работа!");
     $("stage").innerHTML=`<div class="fin"><div class="phase">${day.title} — готово</div><h2>Хорошо.</h2><p class="cue">${day.min} минут для себя. Эта тренировка вне программы и не влияет на дни.</p><br><button class="go" id="fin">Готово</button></div>`;
     $("fin").onclick=close;return}
   if(day.final){wake(false);S.done[day.n]=S.done[day.n]||ymd(new Date());save()}
@@ -1556,10 +1556,11 @@ const gearSell=it=>Math.round([8,25,70,180][it.r]*WS(it.w));
 function mkGear(t,r,w){return{id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),t,r,w,v:gearVal(t,r,w),k:Math.floor(Math.random()*3)}}
 const petLvl=()=>1+Math.floor(G.xp/10);
 function petStats(){const L=petLvl(),st=typeof petStage==="function"?petStage():1,sm=[0,1,1.1,1.2,1.35][st]||1;
-  let hp=(50+6*L)*sm,atk=(6+1.2*L)*sm,def=(2+.5*L)*sm,crit=.08;
+  let hp=(28+3.3*L)*sm,atk=(6+1.2*L)*sm,def=(2+.5*L)*sm,crit=.1;
   ["weapon","armor","amulet"].forEach(t=>{const it=G.gear.find(x=>x.id===G.eq[t]);if(!it)return;if(t==="weapon")atk+=it.v;if(t==="armor")def+=it.v;if(t==="amulet"){hp+=it.v;if(it.r===3)crit+=.1}});
   return{hp:Math.round(hp),atk:Math.round(atk),def:Math.round(def),crit}}
-function gameReward(kind){
+const lockLeft=()=>G.lock&&G.lock.until>Date.now()?G.lock.until-Date.now():0;
+function gameReward(kind){if(kind!=="measure")G.lock=null;
   const r={workout:[10,3,.35],strength:[5,1,.15],quick:[4,1,.15],measure:[0,1,0]}[kind];if(!r)return;
   G.xp+=r[0];G.energy=Math.min(EMAX,G.energy+r[1]);if(Math.random()<r[2])G.chests++;save()}
 
@@ -1585,8 +1586,8 @@ const WORLDS=[
  {n:"Небесный храм",bg:["#2d1b4e","#6a3fa0"],en:[["bat","Тень","#4a3a6e"],["golem","Страж храма","#c9a24a"],["wolf","Призрачный волк","#9a8ac4"],["scorp","Звёздный скорпион","#5a4ab0"],["yeti","Небесный голем","#d8cbe8"]],boss:["hydraB","Тёмный Айдахар","#4a2e5e"]}
 ];
 const world=w=>{const b=WORLDS[(w-1)%WORLDS.length],lap=Math.floor((w-1)/WORLDS.length);return Object.assign({},b,{n:b.n+(lap?" +"+lap:"")})};
-/* баланс проверен симуляцией: враги проходятся сразу, босс требует уровня и снаряжения */
-function enemyStats(w,i){const boss=i===5,s=Math.pow(1.65,w-1)*(1+.15*i);return{hp:Math.round(34*s*(boss?2.4:1)),atk:Math.round(8*s*(boss?1.3:1)),def:Math.round(1.5*s*(boss?1.5:1)*10)/10}}
+/* баланс проверен симуляцией: обычные враги — вызов, босс требует уровня, снаряжения и зелий */
+function enemyStats(w,i){const boss=i===5,s=Math.pow(1.45,w-1)*(1+.28*i);return{hp:Math.round(30*s*(boss?1.4:1)),atk:Math.round(14*s),def:Math.round(2*s*(boss?1.3:1)*10)/10}}
 function monsterSVG(type,col){
   const dk=`color-mix(in srgb, ${col} 70%, #000)`,ey=(x,y)=>`<circle cx="${x}" cy="${y}" r="5" fill="#fff"/><circle cx="${x-1.5}" cy="${y}" r="2.6" fill="#1b1414"/>`;
   const angry=(x,y)=>`<path d="M${x-7},${y-9} L${x+5},${y-5}" stroke="#1b1414" stroke-width="2.6" stroke-linecap="round"/>`;
@@ -1620,10 +1621,10 @@ function renderArena(){
    <h3 class="lh">Мир ${w}: ${W.n}</h3>
    ${G.maxWorld>1?`<div class="wsel">${Array.from({length:G.maxWorld},(_,i)=>`<button data-w="${i+1}" aria-pressed="${i+1===w}">${i+1}</button>`).join("")}</div>`:""}
    <div class="map" style="--b1:${W.bg[0]};--b2:${W.bg[1]}"><svg viewBox="0 0 200 290" class="mapsvg"><path d="M${nodes.map(n=>n.join(",")).join(" L")}" stroke="#ffffff" stroke-opacity=".5" stroke-width="4" stroke-dasharray="2 8" stroke-linecap="round" fill="none"/>
-    ${nodes.map(([x,y],i)=>{const done=i<prog,cur=i===prog,boss=i===5,r=boss?20:14;
-      return `<g class="node${cur?" cur":""}" data-n="${i}" style="cursor:${done||cur?"pointer":"default"}"><circle cx="${x}" cy="${y}" r="${r+4}" fill="#000" opacity=".25"/><circle cx="${x}" cy="${y}" r="${r}" fill="${done?"#3dbb72":cur?"#ef6a3c":"#5a544c"}" stroke="#fff" stroke-width="2.5"/>
+    ${nodes.map(([x,y],i)=>{const done=i<prog,lk=i===prog&&lockLeft()&&G.lock.w===w&&G.lock.i===i,cur=i===prog&&!lk,boss=i===5,r=boss?20:14;
+      return `<g class="node${cur?" cur":""}" data-n="${i}" style="cursor:${done||cur?"pointer":"default"}"><circle cx="${x}" cy="${y}" r="${r+4}" fill="#000" opacity=".25"/><circle cx="${x}" cy="${y}" r="${r}" fill="${done?"#3dbb72":cur?"#ef6a3c":lk?"#8a3a3a":"#5a544c"}" stroke="#fff" stroke-width="2.5"/>
        ${boss?`<path d="M${x-9},${y+4} L${x-9},${y-6} L${x-4},${y-1} L${x},${y-8} L${x+4},${y-1} L${x+9},${y-6} L${x+9},${y+4}Z" fill="#fff"/>`:done?`<path d="M${x-6},${y} l4,4 l8,-8" stroke="#fff" stroke-width="3" fill="none"/>`:`<text x="${x}" y="${y+5}" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">${i+1}</text>`}</g>`}).join("")}</svg></div>
-   <p class="sub">${prog>=6?"Мир пройден! Можно переигрывать бои за монеты.":`Следующий бой: ${prog===5?"БОСС — "+W.boss[1]:W.en[prog][1]}. Нажми на оранжевую точку.`}</p>`;
+   <p class="sub">${prog>=6?"Мир пройден! Можно переигрывать бои за монеты.":lockLeft()&&G.lock.w===w&&G.lock.i===prog?`🔒 ${esc(G.lock.name)}: реванш через ${Math.ceil(lockLeft()/60000)} мин или после короткой тренировки.`:`Следующий бой: ${prog===5?"БОСС — "+W.boss[1]:W.en[prog][1]}. Нажми на оранжевую точку.`}</p>`;
   if($("openCh"))$("openCh").onclick=()=>openChest();
   $("gShop").onclick=()=>openForge();$("gInv").onclick=()=>openInv();
   el.querySelectorAll(".slot").forEach(b=>b.onclick=()=>openInv(b.dataset.slot));
@@ -1644,11 +1645,11 @@ function openForge(){
   const w=G.maxWorld,offers=[];["weapon","armor","amulet"].forEach(t=>[0,1].forEach(r=>offers.push({t,r,w,price:Math.round([40,130][r]*WS(w))})));
   sheet(`<div class="shoph"><h2>Кузница</h2><b class="coins">${coinIco} ${S.coins}</b></div><p class="hint">Вещи уровня мира ${w}. Эпические и легендарные — только из сундуков и боссов.</p>
    <div class="inv">${offers.map((o,i)=>`<div class="iv" style="--rc:${RAR[o.r].c}">${gearIcon(o.t,o.r,44)}<div><b>${GT[o.t].names[Math.min(w,5)-1]}</b><span style="color:${RAR[o.r].c}">${RAR[o.r].n}</span><span>+${gearVal(o.t,o.r,w)} ${GT[o.t].st}</span></div><div class="ivb"><button data-buy="${i}">${coinIco} ${o.price}</button></div></div>`).join("")}
-   <div class="iv" style="--rc:#e5484d"><svg viewBox="0 0 40 40" width="44" height="44"><rect width="40" height="40" rx="10" fill="#e5484d" opacity=".16"/><g transform="translate(8 8)">${ICO.pot.replace('width="16" height="16"','width="24" height="24"')}</g></svg><div><b>Зелье здоровья</b><span>Лечит 40% здоровья в бою · есть ${G.potions}</span></div><div class="ivb"><button data-pot="1">${coinIco} 15</button></div></div></div>
+   <div class="iv" style="--rc:#e5484d"><svg viewBox="0 0 40 40" width="44" height="44"><rect width="40" height="40" rx="10" fill="#e5484d" opacity=".16"/><g transform="translate(8 8)">${ICO.pot.replace('width="16" height="16"','width="24" height="24"')}</g></svg><div><b>Зелье здоровья</b><span>Лечит 40% здоровья в бою · есть ${G.potions}</span></div><div class="ivb"><button data-pot="1">${coinIco} 25</button></div></div></div>
    <p class="hint" id="fmsg"></p><button class="go" id="fOk">Готово</button>`);
   $("shc").querySelectorAll("[data-buy]").forEach(b=>b.onclick=()=>{const o=offers[+b.dataset.buy];if(S.coins<o.price){$("fmsg").textContent="Не хватает "+(o.price-S.coins)+" монет. Монеты дают тренировки и победы.";return}
     S.coins-=o.price;const it=mkGear(o.t,o.r,o.w);G.gear.push(it);if(!G.eq[o.t]||(G.gear.find(x=>x.id===G.eq[o.t])||{v:0}).v<it.v)G.eq[o.t]=it.id;save();openForge()});
-  $("shc").querySelector("[data-pot]").onclick=()=>{if(S.coins<15){$("fmsg").textContent="Не хватает монет.";return}S.coins-=15;G.potions++;save();openForge()};
+  $("shc").querySelector("[data-pot]").onclick=()=>{if(S.coins<25){$("fmsg").textContent="Не хватает монет.";return}S.coins-=25;G.potions++;save();openForge()};
   $("fOk").onclick=()=>{sheetClose();renderArena()};
 }
 function rollRarity(boss){const x=Math.random();return boss?(x<.15?3:x<.5?2:1):(x<.03?3:x<.15?2:x<.45?1:0)}
@@ -1671,6 +1672,9 @@ function openChest(boss){
 /* ---- бой ---- */
 let BT=null;
 function startBattle(w,i){
+  const lk=lockLeft();if(lk&&G.lock.w===w&&G.lock.i===i){const m=Math.ceil(lk/60000);
+    sheet(`<h2>Реванш пока закрыт</h2><p class="hint">${esc(G.lock.name||"Этот враг")} победил тебя. Питомцу нужно восстановиться: реванш через <b>${m} мин</b> — или сразу после короткой тренировки.</p><div class="abtn"><button class="go" id="lkQ" style="margin:0">Короткая тренировка</button><button id="lkOk">Подожду</button></div>`);
+    $("lkOk").onclick=sheetClose;$("lkQ").onclick=()=>{sheetClose();location.hash="today";setTimeout(()=>{const q=$("qg");if(q)q.scrollIntoView({behavior:"smooth",block:"center"})},150)};return}
   if(!S.pet||petStage()===0){toastMsg("Питомец ещё в яйце — пройди первую тренировку");return}
   if(G.energy<1){sheet(`<h2>Нет энергии</h2><p class="hint">Энергия для боёв появляется только после тренировок: +3 за тренировку из программы, +1 за силовую и короткую. Потренируйся — и в бой!</p><button class="go" id="neOk">Понял</button>`);$("neOk").onclick=sheetClose;return}
   G.energy--;save();
@@ -1686,11 +1690,11 @@ function drawBattle(full){
      <div class="fighter" id="fE"><div class="nm">${b.name}</div><div id="hpE"></div><div class="fsvg">${enemyHTML(b.type,b.col,b.boss)}</div><div class="dmg" id="dE"></div></div></div>
     <p class="blog" id="blog"></p>
     <div class="bact"><button id="aHit">${ICO.atk} Удар</button><button id="aPow">Мощный удар<small>×1.8, может промахнуться</small></button><button id="aPot">${ICO.pot} Зелье · <span id="potN"></span></button></div>`;
-    $("aHit").onclick=()=>act("hit");$("aPow").onclick=()=>act("pow");$("aPot").onclick=()=>act("pot");$("btX").onclick=()=>endBattle(false,true)}
+    $("aHit").onclick=()=>act("hit");$("aPow").onclick=()=>act("pow");$("aPot").onclick=()=>act("pot");$("btX").onclick=()=>{if(confirm("Сбежать? Это считается поражением: реванш через 1 час."))endBattle(false,true)}}
   $("hpP").innerHTML=bar(b.p.cur,b.p.hp,"#3dbb72");$("hpE").innerHTML=bar(b.e.cur,b.e.hp,"#e5484d");$("blog").textContent=b.log;$("potN").textContent=G.potions;
   ["aHit","aPow","aPot"].forEach(id=>$(id).disabled=b.busy||(id==="aPot"&&(!G.potions||b.pots>=3)));
 }
-const roll=(atk,def,mult,crit)=>{const c=Math.random()<crit;return{d:Math.max(1,Math.round(atk*(.85+Math.random()*.3)*mult*(c?1.6:1)-def*.6)),c}};
+const roll=(atk,def,mult,crit)=>{if(Math.random()<.08)return{d:0,c:false,dodge:true};const c=Math.random()<crit;return{d:Math.max(1,Math.round(atk*(.7+Math.random()*.6)*mult*(c?1.7:1)-def*.3)),c}};
 function pop(id,txt,cls){const d=$(id);d.textContent=txt;d.className="dmg show "+(cls||"");setTimeout(()=>d.className="dmg",650)}
 function hitFx(id){const f=$(id);f.classList.remove("hit");void f.offsetWidth;f.classList.add("hit")}
 function act(kind){
@@ -1698,15 +1702,15 @@ function act(kind){
   if(kind==="pot"){if(!G.potions||b.pots>=3){b.busy=false;return}G.potions--;b.pots++;const h=Math.round(b.p.hp*.4);b.p.cur=Math.min(b.p.hp,b.p.cur+h);pop("dP","+"+h,"heal");b.log="Зелье: +"+h+" здоровья.";beep(880,.12)}
   else{const miss=kind==="pow"&&Math.random()<.35;
     if(miss){b.log="Мощный удар — промах!";pop("dE","промах","miss")}
-    else{const r=roll(b.p.atk,b.e.def,kind==="pow"?1.8:1,b.p.crit);b.e.cur-=r.d;hitFx("fE");pop("dE","-"+r.d+(r.c?"!":""),r.c?"crit":"");b.log=(r.c?"Крит! ":"")+"Ты нанёс "+r.d+" урона.";beep(r.c?990:660,.1)}}
+    else{const r=roll(b.p.atk,b.e.def,kind==="pow"?1.8:1,b.p.crit);if(r.dodge){b.log=b.name+" увернулся!";pop("dE","уворот","miss")}else{b.e.cur-=r.d;hitFx("fE");pop("dE","-"+r.d+(r.c?"!":""),r.c?"crit":"");b.log=(r.c?"Крит! ":"")+"Ты нанёс "+r.d+" урона.";beep(r.c?990:660,.1)}}}
   drawBattle();
   if(b.e.cur<=0){setTimeout(()=>endBattle(true),650);return}
-  setTimeout(()=>{if(BT!==b)return;const r=roll(b.e.atk,b.p.def,1,.06);b.p.cur-=r.d;hitFx("fP");pop("dP","-"+r.d+(r.c?"!":""),r.c?"crit":"");b.log=b.name+(r.c?" крит: ":" бьёт: ")+r.d+" урона.";beep(300,.12);
+  setTimeout(()=>{if(BT!==b)return;const r=roll(b.e.atk,b.p.def,1,.12);if(r.dodge){pop("dP","уворот","miss");b.log="Твой питомец увернулся!"}else{b.p.cur-=r.d;hitFx("fP");pop("dP","-"+r.d+(r.c?"!":""),r.c?"crit":"");b.log=b.name+(r.c?" крит: ":" бьёт: ")+r.d+" урона.";beep(300,.12)}
     b.busy=false;drawBattle();if(b.p.cur<=0)setTimeout(()=>endBattle(false),650)},750);
 }
 function endBattle(win,fled){
   const b=BT;if(!b)return;BT=null;
-  if(fled){$("bt").classList.remove("on");$("bt").innerHTML="";document.body.style.overflow="";renderArena();return}
+  if(fled){G.lock={w:b.w,i:b.i,name:b.name,until:Date.now()+3600e3};save();$("bt").classList.remove("on");$("bt").innerHTML="";document.body.style.overflow="";renderArena();return}
   let html;
   if(win){const first=b.i===(G.prog[b.w]||0),coins=Math.round((3+b.i*1.5)*WS(b.w)*(b.boss?5:1)*(first?1:.5));S.coins+=coins;
     if(first)G.prog[b.w]=b.i+1;
@@ -1717,8 +1721,8 @@ function endBattle(win,fled){
     html=`<h2>${b.boss?"Босс повержен!":"Победа!"}</h2><p class="hint">+${coins} монет${first?"":" (повторный бой — половина награды)"}</p>${extra}`;
     $("bt").innerHTML=`<div class="bres"><div class="fsvg big">${petSVG(S.pet,petStage(),"happy")}</div>${html}<button class="go" id="brOk">${b.boss&&first?"Открыть сундук босса":"Дальше"}</button></div>`;
     $("brOk").onclick=()=>{$("bt").classList.remove("on");$("bt").innerHTML="";document.body.style.overflow="";renderArena();if(b.boss&&first)openChest(true)};
-  }else{say("Поражение");
-    $("bt").innerHTML=`<div class="bres"><div class="fsvg big">${petSVG(S.pet,petStage(),"sleepy")}</div><h2>Поражение</h2><p class="hint">Не беда. Чтобы стать сильнее: тренируйся (растёт уровень), купи снаряжение в кузнице, возьми зелья. Здоровье питомца уже восстановилось.</p><button class="go" id="brOk">Назад к карте</button></div>`;
+  }else{say("Поражение");G.lock={w:b.w,i:b.i,name:b.name,until:Date.now()+3600e3};save();
+    $("bt").innerHTML=`<div class="bres"><div class="fsvg big">${petSVG(S.pet,petStage(),"sleepy")}</div><h2>Поражение</h2><p class="hint">Реванш с этим врагом — через 1 час или сразу после короткой тренировки. Чтобы стать сильнее: тренируйся (растёт уровень), купи снаряжение в кузнице, бери зелья и используй мощный удар.</p><button class="go" id="brOk">Назад к карте</button></div>`;
     $("brOk").onclick=()=>{$("bt").classList.remove("on");$("bt").innerHTML="";document.body.style.overflow="";renderArena()}}
 }
 function toastMsg(t){const e=$("toast");e.textContent=t;e.classList.add("on");setTimeout(()=>e.classList.remove("on"),2600)}
