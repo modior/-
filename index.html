@@ -473,6 +473,30 @@ body{padding-bottom:calc(env(safe-area-inset-bottom) + 76px)}
 .hic.prev::before{content:"в прошлый раз";position:absolute;top:10px;right:10px;font-size:10px;font-weight:800;background:#0000004d;padding:3px 7px;border-radius:99px}
 .hii{width:46px;height:46px;border-radius:14px;background:#ffffff2e;display:grid;place-items:center;margin-bottom:4px}.hii svg{width:28px;height:28px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .hic b{font-size:22px;line-height:1.1}.hic small{font-size:13px;line-height:1.3;opacity:.9}.hic em{font-style:normal;font-size:12px;font-weight:700;background:#0000003a;border-radius:8px;padding:4px 7px;margin-top:4px}
+
+.hipet{animation:hiFade .4s both}@keyframes hiFade{from{opacity:0}}
+.hibub{animation:hiPop .5s 1.35s cubic-bezier(.2,1.4,.4,1) both!important}.hinm{animation:hiPop .5s 1.6s both!important}
+.hic{animation-delay:3.1s!important}.hic.g{animation-delay:3.22s!important}
+.hipet .pw{transform-box:fill-box;transform-origin:90% 88%}
+.hipet.k-fly .pw{animation:hiFlap .2s ease-in-out 8,hiFlapI 3s 1.8s ease-in-out infinite}
+@keyframes hiFlap{0%,100%{transform:scale(1.6) rotate(-12deg)}50%{transform:rotate(34deg) scale(1.6,.35)}}
+@keyframes hiFlapI{0%,70%,100%{transform:none}78%{transform:rotate(16deg) scaleY(.55)}86%{transform:none}92%{transform:rotate(10deg) scaleY(.7)}}
+.hipet.k-fly .hisv{animation:enFly 1.7s cubic-bezier(.25,.8,.35,1) both,hiBob 2.6s 1.7s ease-in-out infinite}
+@keyframes enFly{0%{transform:translate(-95vw,-50vh) rotate(-16deg) scale(.55)}35%{transform:translate(-45vw,-30vh) rotate(-10deg) scale(.75)}65%{transform:translate(-8vw,-12vh) rotate(-4deg) scale(.95)}82%{transform:translate(0,-6px) rotate(2deg)}90%{transform:translate(0,3px) scale(1.04,.9)}100%{transform:none}}
+.hipet.k-run .hisv{animation:enRun 1.4s cubic-bezier(.3,.6,.4,1) both,hiBob 2.6s 1.5s ease-in-out infinite}
+@keyframes enRun{0%{transform:translateX(-100vw)}14%{transform:translate(-80vw,-22px) rotate(-4deg)}28%{transform:translate(-60vw,0)}42%{transform:translate(-40vw,-22px) rotate(-4deg)}56%{transform:translate(-22vw,0)}70%{transform:translate(-8vw,-16px) rotate(-3deg)}82%{transform:translate(6px,0) rotate(3deg) scale(1.05,.9)}92%{transform:translate(-2px,0)}100%{transform:none}}
+.hipet.k-rise .hisv{animation:enRise 1.6s cubic-bezier(.3,.9,.4,1) both,hiBob 2.6s 1.6s ease-in-out infinite}
+@keyframes enRise{0%{transform:translateY(55%) scale(.85);opacity:0;filter:blur(3px)}35%{opacity:1;filter:none}70%{transform:translateY(-14px)}100%{transform:none}}
+.hipet.k-egg .hisv{animation:enDrop 1.2s cubic-bezier(.5,0,.6,1) both,hiWob 1.6s 1.3s ease-in-out infinite}
+@keyframes enDrop{0%{transform:translateY(-75vh) rotate(-20deg)}55%{transform:translateY(0) scale(1.1,.82)}70%{transform:translateY(-34px) rotate(6deg)}85%{transform:translateY(0) scale(1.04,.92)}100%{transform:none}}
+.hipet .hish{animation:hiShIn 1.5s ease both,hiSh 2.6s 1.6s ease-in-out infinite}@keyframes hiShIn{0%,45%{transform:scale(.1);opacity:0}}
+.hidust{position:absolute;left:0;right:0;bottom:6%;height:20%;pointer-events:none}
+.hidust i{position:absolute;left:46%;bottom:0;width:18px;height:18px;border-radius:50%;background:#e9dccb;opacity:0}
+.k-fly .hidust i{animation:hiDust .8s 1.45s ease-out both}.k-run .hidust i{animation:hiDust .8s 1.15s ease-out both}.k-egg .hidust i{animation:hiDust .7s .62s ease-out both}
+.hidust i:nth-child(1){--dx:-70px}.hidust i:nth-child(2){--dx:70px}.hidust i:nth-child(3){--dx:-20px;--dy:-30px}
+@keyframes hiDust{0%{opacity:.7;transform:scale(.4)}100%{opacity:0;transform:translate(var(--dx),var(--dy,-12px)) scale(2.2)}}
+.hirip{position:absolute;left:18%;right:18%;bottom:4%;height:16%;pointer-events:none}.hirip i{position:absolute;inset:0;border:2px solid #8fd4ff;border-radius:50%;opacity:0;animation:hiRip 1.6s ease-out 2 both}.hirip i+i{animation-delay:.5s}
+@keyframes hiRip{0%{opacity:.8;transform:scale(.3)}100%{opacity:0;transform:scale(1.4)}}
 @media (max-height:700px){.hipet{width:min(44vw,190px)}.hic small{display:none}}
 @media (prefers-reduced-motion:reduce){.hi *{animation-duration:.01s!important;animation-iteration-count:1!important}}
 
@@ -1617,8 +1641,8 @@ const eyeS=(x,y,m,r)=>m==="happy"?`<path d="M${x-r},${y+1} Q${x},${y-r-1} ${x+r}
   m==="sleepy"?`<path d="M${x-r},${y} L${x+r},${y}" stroke="#241c18" stroke-width="2.6" stroke-linecap="round"/>`:
   `<circle cx="${x}" cy="${y}" r="${r}" fill="#241c18"/><circle cx="${x+r*.35}" cy="${y-r*.35}" r="${r*.35}" fill="#fff"/>`;
 const leg=(x,top,h,w,c,foot)=>`<rect x="${x-w/2}" y="${top}" width="${w}" height="${h}" rx="${w/2}" fill="${c}"/>${foot==="hoof"?`<rect x="${x-w/2-1}" y="${top+h-6}" width="${w+2}" height="7" rx="2" fill="#4a4038"/>`:`<ellipse cx="${x+2}" cy="${top+h-2}" rx="${w/2+2.5}" ry="4" fill="${c}"/>`}`;
-const batWing=(x,y,c,d,s)=>`<g transform="translate(${x} ${y}) scale(${s}) translate(${-x} ${-y})"><path d="M${x},${y} Q${x-6},${y-40} ${x-34},${y-58} Q${x-30},${y-40} ${x-46},${y-36} Q${x-36},${y-24} ${x-52},${y-12} Q${x-30},${y-8} ${x-24},${y+6} Z" fill="${c}"/><path d="M${x},${y} L${x-34},${y-58} M${x},${y} L${x-46},${y-36} M${x},${y} L${x-52},${y-12}" stroke="${d}" stroke-width="2.2" fill="none"/></g>`;
-const featherWing=(x,y,c,d,s,tip)=>`<g transform="translate(${x} ${y}) scale(${s}) translate(${-x} ${-y})"><path d="M${x+6},${y+4} Q${x-4},${y-34} ${x-30},${y-60} Q${x-30},${y-44} ${x-44},${y-40} Q${x-38},${y-26} ${x-52},${y-20} Q${x-40},${y-8} ${x-48},${y+2} Q${x-20},${y+10} ${x+6},${y+4} Z" fill="${c}"/>${tip?`<path d="M${x-30},${y-60} Q${x-30},${y-44} ${x-44},${y-40} Q${x-38},${y-26} ${x-52},${y-20} Q${x-40},${y-8} ${x-48},${y+2} Q${x-34},${y-6} ${x-34},${y-18} Q${x-26},${y-30} ${x-30},${y-60}Z" fill="${tip}"/>`:""}<path d="M${x},${y} Q${x-14},${y-20} ${x-30},${y-30}" stroke="${d}" stroke-width="2" fill="none" opacity=".6"/></g>`;
+const batWing=(x,y,c,d,s)=>`<g transform="translate(${x} ${y}) scale(${s}) translate(${-x} ${-y})"><g class="pw"><path d="M${x},${y} Q${x-6},${y-40} ${x-34},${y-58} Q${x-30},${y-40} ${x-46},${y-36} Q${x-36},${y-24} ${x-52},${y-12} Q${x-30},${y-8} ${x-24},${y+6} Z" fill="${c}"/><path d="M${x},${y} L${x-34},${y-58} M${x},${y} L${x-46},${y-36} M${x},${y} L${x-52},${y-12}" stroke="${d}" stroke-width="2.2" fill="none"/></g></g>`;
+const featherWing=(x,y,c,d,s,tip)=>`<g transform="translate(${x} ${y}) scale(${s}) translate(${-x} ${-y})"><g class="pw"><path d="M${x+6},${y+4} Q${x-4},${y-34} ${x-30},${y-60} Q${x-30},${y-44} ${x-44},${y-40} Q${x-38},${y-26} ${x-52},${y-20} Q${x-40},${y-8} ${x-48},${y+2} Q${x-20},${y+10} ${x+6},${y+4} Z" fill="${c}"/>${tip?`<path d="M${x-30},${y-60} Q${x-30},${y-44} ${x-44},${y-40} Q${x-38},${y-26} ${x-52},${y-20} Q${x-40},${y-8} ${x-48},${y+2} Q${x-34},${y-6} ${x-34},${y-18} Q${x-26},${y-30} ${x-30},${y-60}Z" fill="${tip}"/>`:""}<path d="M${x},${y} Q${x-14},${y-20} ${x-30},${y-30}" stroke="${d}" stroke-width="2" fill="none" opacity=".6"/></g></g>`;
 
 /* голова зверя (смотрит вправо). Возвращает разметку и точку для вещей */
 function qHead(sp,hx,hy,C,m,main){
@@ -2384,7 +2408,7 @@ function hiShow(){
   const el=$("hi");if(!el||!PROF||!S.pet||!S.av)return;
   if($("ob").classList.contains("on")||$("pl").classList.contains("on")||(typeof BT!=="undefined"&&BT))return;
   try{sessionStorage.setItem("gs-hi","1")}catch(e){}
-  const p=S.pet,st=petStage(),nm=myName(),h=new Date().getHours(),f=PROF.sex==="f",gym=GYM(),sk=streak();
+  const p=S.pet,st=petStage(),psv=petSVG(p,st,"happy","",true),kind=!st?"egg":/class="pw"/.test(psv)?"fly":p.sp==="hydra"?"rise":"run",nm=myName(),h=new Date().getHours(),f=PROF.sex==="f",gym=GYM(),sk=streak();
   const hello=(h<5?"Доброй ночи":h<12?"Доброе утро":h<18?"Добрый день":"Добрый вечер")+(nm?", "+nm.split(" ")[0]:"")+"!";
   const ask=`С какой целью ${f?"пришла":"пришёл"} сегодня?`;
   const td=ymd(new Date()),yd=Object.values(S.done||{}).includes(td),gd=!!(S.gym&&S.gym[td]&&S.gym[td].fin);
@@ -2394,7 +2418,7 @@ function hiShow(){
   el.innerHTML=`<div class="hibg">${sp}</div>
    <div class="hiw">
     <div class="hibub" role="status"><b id="hiT1"></b><span id="hiT2"></span></div>
-    <button class="hipet${st?"":" egg"}" id="hiPet" aria-label="Погладить питомца"><span class="higlow"></span><span class="hisv">${petSVG(p,st,"happy","",true)}</span><span class="hish"></span></button>
+    <button class="hipet k-${kind}${st?"":" egg"}" id="hiPet" aria-label="Погладить питомца"><span class="higlow"></span><span class="hish"></span>${kind==="rise"?'<span class="hirip"><i></i><i></i></span>':""}<span class="hisv">${psv}</span><span class="hidust"><i></i><i></i><i></i></span></button>
     <div class="hinm">${esc(st?p.name||SPEC[p.sp].n:"Яйцо "+SPEC[p.sp].n)}${sk?` · <span>🔥 ${sk} ${plural(sk,["день","дня","дней"])} подряд</span>`:""}</div>
     <div class="hich">
      <button class="hic y${gym?"":" prev"}" data-hm="yoga"><span class="hii"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5c1.9 2 2.9 4.4 2.9 7s-1 5-2.9 6.5c-1.9-1.5-2.9-3.9-2.9-6.5s1-5 2.9-7z"/><path d="M8.6 9.3C6.5 9.1 4.6 9.7 3 11c.7 3.8 4 6.7 9 7"/><path d="M15.4 9.3c2.1-.2 4 .4 5.6 1.7-.7 3.8-4 6.7-9 7"/><path d="M6 21h12"/></svg></span>
@@ -2405,7 +2429,7 @@ function hiShow(){
    </div>`;
   el.classList.add("on");document.body.style.overflow="hidden";
   const type=(id,txt,d)=>new Promise(r=>{const e=$(id);let i=0;const t=setInterval(()=>{if(!e){clearInterval(t);return r()}e.textContent=txt.slice(0,++i);if(i>=txt.length){clearInterval(t);r()}},d)});
-  setTimeout(()=>type("hiT1",hello,32).then(()=>type("hiT2",ask,26)).then(()=>el.classList.add("ready")),550);
+  setTimeout(()=>type("hiT1",hello,32).then(()=>type("hiT2",ask,26)).then(()=>el.classList.add("ready")),1550);
   $("hiPet").onclick=()=>{const b=$("hiPet");b.classList.remove("jump");void b.offsetWidth;b.classList.add("jump");
     const hrt=document.createElement("span");hrt.className="hiheart";hrt.textContent=["❤","✨","💪","⭐"][Math.floor(Math.random()*4)];hrt.style.left=(35+Math.random()*30)+"%";b.append(hrt);setTimeout(()=>hrt.remove(),1200);try{beep(880,.06)}catch(e){}};
   el.querySelectorAll("[data-hm]").forEach(b=>b.onclick=()=>{const m=b.dataset.hm;b.classList.add("pick");el.classList.add("out");
