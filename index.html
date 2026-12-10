@@ -260,6 +260,13 @@ body{padding-bottom:calc(env(safe-area-inset-bottom) + 76px)}
 .avcats{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}.avcats button{flex:none;min-height:38px;padding:0 12px;background:var(--chip);color:var(--mut);font-weight:700;font-size:14px}.avcats button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .avopts{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px;margin:8px 0 12px}.avopts button{padding:4px;background:var(--pan);border:2px solid transparent;border-radius:50%;min-height:0;line-height:0;aspect-ratio:1}.avopts button svg{width:100%;height:100%;border-radius:50%}.avopts button[aria-pressed=true]{border-color:var(--ok)}
 #t-profile .reset{margin-top:28px}
+.lbt{margin-bottom:6px;grid-template-columns:1fr 1fr!important}.lbs button{min-height:34px}.lbsub{margin:4px 0 8px}.lbl{display:flex;flex-direction:column;gap:6px}
+.lbr{display:grid;grid-template-columns:30px 38px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:6px 12px 6px 8px;text-align:left;min-height:0}
+.lbr.me{border-color:var(--acc);background:color-mix(in srgb, var(--acc) 12%, var(--pan))}.lbr svg{border-radius:50%}
+.lbnm{min-width:0}.lbnm b{display:block;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lbnm small{color:var(--mut);font-size:12px}.lbp{font-size:18px}
+.lbn,.lbm{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;color:var(--mut)}
+.lbm{color:#1b1414}.lbm.m0{background:#f2c14e}.lbm.m1{background:#cfd3da}.lbm.m2{background:#d08a4e}.lbgap{text-align:center;color:var(--mut)}
+
 .skl{font-size:13px;color:var(--mut);margin:8px 0 0}.skl b{color:#f2c14e}.pinf .skl{margin:0;color:#c9a24a;font-weight:700}
 .tbc{margin-top:12px;background:linear-gradient(160deg,#2a1838,#14101c);border:1px solid #4a2e5e;border-radius:20px;padding:12px;color:#f1ece4}
 .tbh{display:grid;grid-template-columns:84px minmax(0,1fr);gap:10px;align-items:center}.tbart svg{width:100%;display:block}.tbi{display:flex;flex-direction:column}.tbk{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#f2c14e;font-weight:800}.tbi b{font-size:18px;line-height:1.2}.tbi>span:last-child{font-size:13px;color:#bdb4a8}
@@ -578,6 +585,7 @@ if(FB&&FB.initializeApp){
     SOCB=(()=>{const c=fs.collection("profiles"),m=sn=>sn.docs.map(x=>x.data());
       return{uid,put:d=>c.doc(uid).set(d),get:async u=>{const x=await c.doc(u).get();return x.exists?x.data():null},
        search:async q=>m(await c.orderBy("nl").startAt(q).endAt(q+"\uf8ff").limit(20).get()),
+       top:async(f,k)=>m(await c.orderBy(f+"."+k,"desc").limit(50).get()),
        incoming:async u=>m(await c.where("fr","array-contains",u).limit(300).get()),
        send:(cid,msg)=>fs.collection("chats").doc(cid).collection("msgs").add(msg),
        msgs:async cid=>m(await fs.collection("chats").doc(cid).collection("msgs").orderBy("t","desc").limit(80).get()).reverse(),
@@ -1608,7 +1616,7 @@ function petStats(){const L=petLvl(),st=typeof petStage==="function"?petStage():
   return{hp:Math.round(hp),atk:Math.round(atk),def:Math.round(def),crit}}
 const lockLeft=()=>G.lock&&G.lock.until>Date.now()?G.lock.until-Date.now():0;
 function gameReward(kind){if(kind!=="measure")G.lock=null;
-  const r={workout:[10,3,0,6,"тренировка"],strength:[5,1,0,3,"силовая"],quick:[4,1,0,2,"короткая"],measure:[0,1,0,0]}[kind];if(!r)return;if(r[3])tbHit(r[3],r[4]);
+  const r={workout:[10,3,0,6,"тренировка"],strength:[5,1,0,3,"силовая"],quick:[4,1,0,2,"короткая"],measure:[0,1,0,0]}[kind];if(!r)return;if(r[3])tbHit(r[3],r[4]);lbAdd(r[0]);
   G.xp+=r[0];G.energy=Math.min(EMAX,G.energy+r[1]);if(Math.random()<r[2])G.chests++;save()}
 
 /* ---- значки ---- */
@@ -1982,12 +1990,12 @@ const myName=()=>(S.nick||SOCNAME||"").trim();
 function totalDone(){return Object.keys(S.done||{}).length+(S.hist||[]).length}
 S.fr=S.fr||S.fol||[];delete S.fol;
 function myPubLocal(){const p=S.pet;return{uid:SOCB?SOCB.uid:"",name:myName(),av:S.av||null,pbg:S.pbg||"none",lvl:petLvl(),world:G.maxWorld,boss:G.boss||0,done:totalDone(),streak:streak(),
-  pet:p?{sp:p.sp,name:String(p.name||"").slice(0,30),eq:p.eq||{},stage:petStage()}:null,gear:["weapon","armor","amulet"].map(t=>G.gear.find(x=>x.id===G.eq[t])).filter(Boolean).map(({t,r,w,v,k})=>({t,r,w,v,k})),st:petStats(),fr:(S.fr||[]).slice(0,500),tb:{wk:tbState().wk,dmg:tbState().dmg}}}
+  pet:p?{sp:p.sp,name:String(p.name||"").slice(0,30),eq:p.eq||{},stage:petStage()}:null,gear:["weapon","armor","amulet"].map(t=>G.gear.find(x=>x.id===G.eq[t])).filter(Boolean).map(({t,r,w,v,k})=>({t,r,w,v,k})),st:petStats(),fr:(S.fr||[]).slice(0,500),tb:{wk:tbState().wk,dmg:tbState().dmg},lw:{[lbState().w.k]:lbState().w.p},lm:{[lbState().m.k]:lbState().m.p}}}
 function myPub(){const d=myPubLocal();d.name=d.name.slice(0,30);d.nl=d.name.toLowerCase();if(d.av)d.av=avNorm(d.av);return d}
 let pubT=null,pubLast="",socErr="";
 function pubSoon(){if(!SOCB||!myName())return;clearTimeout(pubT);pubT=setTimeout(async()=>{try{const d=myPub(),j=JSON.stringify(d);if(j===pubLast)return;pubLast=j;d.t=Date.now();await SOCB.put(d);socErr=""}catch(e){pubLast="";socErr=e&&e.code||String(e)}},1500)}
 function cleanPub(d){if(!d||typeof d!=="object")return null;const o={uid:String(d.uid||""),name:String(d.name||"Без имени").slice(0,30),av:d.av?avNorm(d.av):null,pbg:PBG.some(x=>x[0]===d.pbg)?d.pbg:"none",
-  lvl:Math.max(1,+d.lvl|0),world:Math.max(1,+d.world|0),boss:Math.max(0,+d.boss|0),done:Math.max(0,+d.done|0),streak:Math.max(0,+d.streak|0),fr:Array.isArray(d.fr)?d.fr.map(String):[]};if(d.tb&&typeof d.tb.wk==="string")o.tb={wk:d.tb.wk.slice(0,10),dmg:Math.max(0,+d.tb.dmg|0)};
+  lvl:Math.max(1,+d.lvl|0),world:Math.max(1,+d.world|0),boss:Math.max(0,+d.boss|0),done:Math.max(0,+d.done|0),streak:Math.max(0,+d.streak|0),fr:Array.isArray(d.fr)?d.fr.map(String):[]};{const k=lbKeys();o.pw=Math.max(0,+(d.lw&&d.lw[k.w])|0);o.pm=Math.max(0,+(d.lm&&d.lm[k.m])|0)}if(d.tb&&typeof d.tb.wk==="string")o.tb={wk:d.tb.wk.slice(0,10),dmg:Math.max(0,+d.tb.dmg|0)};
   const st=d.st||{};o.st={hp:Math.max(1,+st.hp|0),atk:Math.max(1,+st.atk|0),def:Math.max(0,+st.def|0),crit:Math.min(.3,Math.max(0,+st.crit||.1))};
   if(d.pet&&SPEC[d.pet.sp]){const eq={};Object.entries(d.pet.eq||{}).forEach(([k,v])=>{if(typeof v==="string"&&IT[v])eq[k]=v});o.pet={sp:d.pet.sp,name:String(d.pet.name||"").slice(0,30),eq,stage:Math.min(4,Math.max(0,+d.pet.stage|0))}}
   o.gear=(Array.isArray(d.gear)?d.gear:[]).filter(x=>x&&GT[x.t]).map(x=>({t:x.t,r:Math.min(3,Math.max(0,+x.r|0)),w:Math.max(1,+x.w|0),v:+x.v|0,k:Math.min(2,Math.max(0,+x.k|0))}));
@@ -2041,8 +2049,9 @@ function renderProfile(){
   el.innerHTML=`<h2 class="ph">Профиль</h2>${hero(me,true)}
    ${S.av?"":`<button class="go" id="avNew" style="width:100%;margin-top:10px">Создать аватар</button>`}
    ${statRow(me)}
+   ${SOCB&&myName()?`<h3 class="lh">Рейтинг игроков</h3><div id="lbx"></div>`:""}
    ${SOCB?`<h3 class="lh">Друзья</h3>${myName()?"":`<p class="sub">Сначала укажи своё имя — по нему друзья найдут тебя.</p>`}
-    <div class="ftabs" role="group"><button data-t="fr" aria-pressed="${frTab==="fr"}">Друзья${lists?" · "+lists.fr.length:""}</button><button data-t="req" aria-pressed="${frTab==="req"}">Заявки${lists&&lists.req.length?` <i class="cnt">${lists.req.length}</i>`:""}</button><button data-t="out" aria-pressed="${frTab==="out"}">Отправленные</button></div>
+    <div class="ftabs" id="frTabs" role="group"><button data-t="fr" aria-pressed="${frTab==="fr"}">Друзья${lists?" · "+lists.fr.length:""}</button><button data-t="req" aria-pressed="${frTab==="req"}">Заявки${lists&&lists.req.length?` <i class="cnt">${lists.req.length}</i>`:""}</button><button data-t="out" aria-pressed="${frTab==="out"}">Отправленные</button></div>
     <div class="ulist" id="fList">${!lists?`<p class="sub">Загружаю…</p>`:lists[frTab].length?lists[frTab].map(d=>uRow(d)).join(""):`<p class="sub">${frTab==="fr"?"Пока нет друзей. Найди их по имени ниже — когда друг примет заявку, сможете переписываться и устраивать бои питомцев.":frTab==="req"?"Новых заявок нет.":"Ты пока никому не отправлял заявок."}</p>`}</div>
     <form class="srch" id="qF"><input id="q" type="search" placeholder="Найти по имени" autocomplete="off" enterkeyhint="search" aria-label="Имя друга"><button>Найти</button></form><div id="qRes" class="ulist"></div>
     ${socErr?`<p class="sub" style="color:#ff9b7a">Друзья пока не работают: ${esc(socErr)}${/permission/i.test(socErr)?". Нужно обновить правила базы данных (см. инструкцию).":""}</p>`:""}`
@@ -2055,8 +2064,9 @@ function renderProfile(){
     $("nmI").focus();$("nmOk").onclick=()=>{const v=$("nmI").value.trim().replace(/\s+/g," ");if(v.length<2){$("nmM").textContent="Минимум 2 буквы.";return}S.nick=v;save();sheetClose();renderProfile()}};
   if($("socIn"))$("socIn").onclick=async()=>{const u=await window.__showAuth(false);if(u){try{localStorage.removeItem(KEY0+"-guest")}catch(e){}location.reload()}};
   if(!SOCB)return;
+  renderLB();
   if(!SOCD)loadSoc().then(()=>{if($("t-profile").classList.contains("on"))renderProfile()});
-  el.querySelectorAll(".ftabs button").forEach(b=>b.onclick=()=>{frTab=b.dataset.t;renderProfile()});
+  el.querySelectorAll("#frTabs button").forEach(b=>b.onclick=()=>{frTab=b.dataset.t;renderProfile()});
   if(lists)bindRows($("fList"),lists[frTab],renderProfile);
   $("qF").onsubmit=async e=>{e.preventDefault();const q=$("q").value.trim().toLowerCase();if(q.length<2){$("qRes").innerHTML=`<p class="sub">Введи хотя бы 2 буквы.</p>`;return}
     $("qRes").innerHTML=`<p class="sub">Ищу…</p>`;
@@ -2135,7 +2145,7 @@ function mkSocClaude(db,id){const col=db.collection("profiles");
   const mc=c=>db.collection("chats/"+c+"/msgs");
   const msgs=async c=>arr(await mc(c).limit(500).get()).sort((a,b)=>a.t-b.t).slice(-80);
   return{uid:id,put:d=>col.doc(id).set(d),get:async u=>{const s=await col.doc(u).get();return s&&s.exists?s.data():null},
-   search:async q=>(await all()).filter(d=>String(d.nl||"").includes(q)),incoming:async u=>(await all()).filter(d=>(d.fr||[]).includes(u)),
+   search:async q=>(await all()).filter(d=>String(d.nl||"").includes(q)),top:async(f,k)=>(await all()).filter(d=>d[f]&&+d[f][k]>0).sort((a,b)=>b[f][k]-a[f][k]).slice(0,50),incoming:async u=>(await all()).filter(d=>(d.fr||[]).includes(u)),
    send:(c,m)=>mc(c).doc(Date.now().toString(36)+Math.random().toString(36).slice(2,6)).set(m),msgs,last:async c=>(await msgs(c)).slice(-1)[0]||null}}
 setInterval(()=>{if(SOCB&&!document.hidden&&!socLoading)loadSoc().then(()=>{if($("t-profile")&&$("t-profile").classList.contains("on")&&!$("sh").classList.contains("on"))renderProfile()})},60000);
 setTimeout(()=>{if(SOCB)loadSoc()},4000);
@@ -2144,6 +2154,33 @@ function applyTheme(){const m=S.theme||"dark",lt=m==="light"||(m==="auto"&&windo
   document.documentElement.dataset.theme=lt?"light":"dark";const mt=document.querySelector('meta[name="theme-color"]');if(mt)mt.content=lt?"#f6f2ec":"#111110"}
 applyTheme();try{matchMedia("(prefers-color-scheme: light)").addEventListener("change",applyTheme)}catch(e){}
 setTimeout(dailyCheck,1600);document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(dailyCheck,800)});
+/* ================= РЕЙТИНГ: ТОП НЕДЕЛИ И МЕСЯЦА ================= */
+const lbKeys=()=>({w:"w"+wkKey().replace(/-/g,""),m:"m"+ymd(new Date()).slice(0,7).replace("-","")});
+function lbState(){const k=lbKeys();
+  if(!S.lb){const wk=wkKey(),mk=ymd(new Date()).slice(0,7);let w=0,m=0;Object.values(S.done||{}).forEach(d=>{if(typeof d!=="string")return;if(d>=wk)w+=10;if(d.slice(0,7)===mk)m+=10});S.lb={w:{k:k.w,p:w},m:{k:k.m,p:m}}}
+  if(S.lb.w.k!==k.w)S.lb.w={k:k.w,p:0};if(S.lb.m.k!==k.m)S.lb.m={k:k.m,p:0};return S.lb}
+function lbAdd(p){if(!p)return;const l=lbState();l.w.p+=p;l.m.p+=p}
+let lbPer="w",lbScope="all";const LBC={};
+async function lbLoad(force){const k=lbKeys()[lbPer],ck=lbPer+lbScope+k;
+  if(!force&&LBC[ck]&&Date.now()-LBC[ck].t<120000)return LBC[ck].l;
+  let l;if(lbScope==="fr"){if(!SOCD)await loadSoc();l=(SOCD?SOCD.friends:[]).slice()}else l=(await SOCB.top(lbPer==="w"?"lw":"lm",k)).map(cleanPub).filter(Boolean);
+  const me=cleanPub(myPubLocal());me.uid=SOCB.uid;l=l.filter(x=>x.uid!==SOCB.uid);if(me.name&&(me[lbPer==="w"?"pw":"pm"]>0||lbScope==="fr"))l.push(me);
+  const f=lbPer==="w"?"pw":"pm";l=l.filter(x=>x[f]>0||x.uid===SOCB.uid).sort((a,b)=>b[f]-a[f]||b.lvl-a.lvl);LBC[ck]={t:Date.now(),l};return l}
+async function renderLB(force){
+  const el=$("lbx");if(!el||!SOCB)return;const f=lbPer==="w"?"pw":"pm",my=lbState()[lbPer].p;
+  const ends=lbPer==="w"?(()=>{const d=new Date(wkKey()+"T00:00:00");d.setDate(d.getDate()+7);return Math.max(1,Math.ceil((d-Date.now())/864e5))})():(()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth()+1,0).getDate()-d.getDate()+1})();
+  el.innerHTML=`<div class="ftabs lbt"><button data-p="w" aria-pressed="${lbPer==="w"}">Неделя</button><button data-p="m" aria-pressed="${lbPer==="m"}">Месяц</button></div><div class="ftabs lbt lbs"><button data-s="all" aria-pressed="${lbScope==="all"}">Все игроки</button><button data-s="fr" aria-pressed="${lbScope==="fr"}">Друзья</button></div>
+   <p class="sub lbsub">Очки дают только тренировки: из программы +10, силовая +5, короткая +4. У тебя: <b>${my}</b> · до конца ${lbPer==="w"?"недели":"месяца"} ${ends} дн.</p><div class="lbl" id="lbl"><p class="sub">Загружаю…</p></div>`;
+  el.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{lbPer=b.dataset.p;renderLB()});el.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{lbScope=b.dataset.s;renderLB()});
+  let l;try{l=await lbLoad(force)}catch(e){$("lbl").innerHTML=`<p class="sub" style="color:#ff9b7a">Рейтинг не загрузился: ${esc(e&&e.code||e)}</p>`;return}
+  if(!$("lbl"))return;
+  if(!l.length){$("lbl").innerHTML=`<p class="sub">Пока никто не набрал очков. Потренируйся — и окажешься первым!</p>`;return}
+  const medal=i=>i<3?`<span class="lbm m${i}">${i+1}</span>`:`<span class="lbn">${i+1}</span>`,top=l.slice(0,50),mi=l.findIndex(x=>x.uid===SOCB.uid);
+  const row=(x,i)=>`<button class="lbr${x.uid===SOCB.uid?" me":""}" data-u="${esc(x.uid)}">${medal(i)}${avSVG(x.av,38)}<span class="lbnm"><b>${esc(x.name)}${x.uid===SOCB.uid?" (ты)":""}</b><small>ур. ${x.lvl} · мир ${x.world}</small></span><b class="lbp">${x[f]}</b></button>`;
+  $("lbl").innerHTML=top.map(row).join("")+(mi>=50?`<div class="lbgap">…</div>`+row(l[mi],mi):"");
+  $("lbl").querySelectorAll(".lbr").forEach(b=>b.onclick=()=>{const x=l.find(y=>y.uid===b.dataset.u);if(x&&x.uid!==SOCB.uid)openFriend(x)});
+}
+
 /* ---- вкладки ---- */
 const TABS=["today","program","poses","arena","profile"];
 function showTab(){let h=location.hash.slice(1);if(h==="progress")h="poses";const t=TABS.includes(h)?h:"today";
