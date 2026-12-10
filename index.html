@@ -459,7 +459,7 @@ body{padding-bottom:calc(env(safe-area-inset-bottom) + 76px)}
 .gleg{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-top:8px}.gleg i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:5px;background:var(--c)}
 .gyc select{font:inherit;font-size:16px;min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px;width:100%}
 .gyc h2{font-size:24px}
-.ghm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}.ghm figure{margin:0;background:var(--bg);border-radius:16px;padding:10px;text-align:center;color:var(--ink)}.ghm svg{width:100%;max-height:220px;display:block}.ghm figcaption{font-size:12px;color:var(--mut);font-weight:700;margin-top:4px}
+.ghm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}.ghm figure{margin:0;background:var(--bg);border-radius:16px;padding:10px;text-align:center;color:var(--ink)}.ghm svg{width:100%;max-height:300px;display:block;margin:0 auto}.ghm figcaption{font-size:12px;color:var(--mut);font-weight:700;margin-top:4px}
 #gyMeas .prog{margin-top:6px}
 </style><div id="gyG"></div><div id="gyMeas"></div></div>
 </div>
@@ -2308,8 +2308,18 @@ const GSH={"Грудь":`<ellipse cx="16" cy="19.5" rx="4" ry="3.2"/><ellipse cx
    "Пресс":[16.3,20.3].flatMap(x=>[22,26,30].map(y=>`<rect x="${x}" y="${y}" width="3.4" height="3.2" rx="1"/>`)).join(""),
    "Ноги":`<rect x="12" y="35" width="7" height="12" rx="3"/><rect x="21" y="35" width="7" height="12" rx="3"/><rect x="12.8" y="48.5" width="5.4" height="9" rx="2.7"/><rect x="21.8" y="48.5" width="5.4" height="9" rx="2.7"/>`};
 const GBASE='<g fill="currentColor" opacity=".2"><circle cx="20" cy="7" r="5"/><path d="M11,14 Q20,11.5 29,14 L27.5,34 L12.5,34Z"/><rect x="5" y="15" width="5" height="11" rx="2.5"/><rect x="30" y="15" width="5" height="11" rx="2.5"/><rect x="4.5" y="26.5" width="4.5" height="11" rx="2.2"/><rect x="31" y="26.5" width="4.5" height="11" rx="2.2"/><rect x="12" y="34" width="7" height="13.5" rx="3"/><rect x="21" y="34" width="7" height="13.5" rx="3"/><rect x="12.8" y="48" width="5.4" height="10" rx="2.7"/><rect x="21.8" y="48" width="5.4" height="10" rx="2.7"/></g>';
-function gFig(back,v,mx){const gs=back?["Спина","Трицепс","Плечи","Ноги"]:["Грудь","Плечи","Бицепс","Пресс","Ноги"];
-  return `<svg viewBox="0 0 40 60" aria-hidden="true">${GBASE}${back?`<path d="M20,14 V33" stroke="var(--pan)" stroke-width="1"/>`:""}${gs.map(g=>{const n=v[g]||0;return n?`<g fill="var(--acc)" opacity="${(.3+.7*n/mx).toFixed(2)}">${GSH[g]}</g>`:""}).join("")}</svg>`}
+const GMF=[["M44,30 Q38,33 32,37 L45,37Z","Спина"],["M32,37 Q22,38 20.5,50 Q23,56 28,55 Q30,45 36,40Z","Плечи"],["M36,40 Q44,37 49.3,39 L49.3,55 Q40,58.5 31,54 Q30,46 36,40Z","Грудь"],
+ ["M20.5,52 Q18,62 19,72 Q23.5,74.5 27,72 Q29.5,62 28,56Z","Бицепс"],["M19,74.5 Q15,88 16,100 Q19.5,102 22,100 Q26,88 27,74.5Z",""],
+ ["M41,58 h8.3 v8 h-8.3Z","Пресс"],["M41,67.5 h8.3 v8 h-8.3Z","Пресс"],["M41,77 h8.3 v8 h-8.3Z","Пресс"],["M41,86.5 h8.3 v12 Q44,97 41,93Z","Пресс"],["M31,56 Q36,59.5 39.6,60 L39.6,93 Q34,91 32,85 Q29.5,72 31,56Z","Пресс"],
+ ["M33,99 Q44,100 49.3,106 Q48.5,130 45.5,142 Q38,146 34,142 Q30,120 33,99Z","Ноги"],["M34.5,153 Q32.5,170 36,187 Q40,189 43.5,187 Q46.5,170 44.5,153Z","Ноги"]];
+const GMB=[["M50,26 Q44,30 32,37 Q40,42 46,44 L50,62Z","Спина"],["M32,37 Q22,38 20.5,50 Q23,56 28,55 Q30,45 36,40Z","Плечи"],["M36,44 Q45,46 49.3,64 L49.3,84 Q42,86 34,78 Q30,60 36,44Z","Спина"],
+ ["M20.5,52 Q18,62 19,72 Q23.5,74.5 27,72 Q29.5,62 28,56Z","Трицепс"],["M19,74.5 Q15,88 16,100 Q19.5,102 22,100 Q26,88 27,74.5Z",""],["M39,85 L49.3,86.5 L49.3,97 L40,95Z","Спина"],
+ ["M32,96 Q42,94 49.3,100 L49.3,116 Q40,120 33,114 Q30,104 32,96Z","Ноги"],["M33,117 Q42,121 49,119 Q48.5,134 45.5,142 Q38,146 34,142 Q31,128 33,117Z","Ноги"],["M34,152 Q32,162 36,174 Q40,176.5 44,172 Q46.5,160 44.5,152Z","Ноги"],["M36,176 Q37,185 38,189 L42.5,189 Q43.5,183 43.5,175Z",""]];
+function gFig(back,v,mx){
+  const shape=([d,g])=>{const n=g?v[g]||0:0;return `<path d="${d}" fill="var(--chip)"/>${n?`<path d="${d}" fill="var(--acc)" opacity="${(.35+.65*n/mx).toFixed(2)}"/>`:""}`};
+  const half=(back?GMB:GMF).map(shape).join("");
+  const base=`<ellipse cx="50" cy="15" rx="9.5" ry="11.5" fill="var(--chip)"/><path d="M45,25 h10 v8 h-10Z" fill="var(--chip)"/><ellipse cx="18" cy="106" rx="4" ry="6" fill="var(--chip)"/><ellipse cx="82" cy="106" rx="4" ry="6" fill="var(--chip)"/><ellipse cx="40" cy="148" rx="4.5" ry="4" fill="var(--chip)"/><ellipse cx="60" cy="148" rx="4.5" ry="4" fill="var(--chip)"/><ellipse cx="40" cy="193" rx="6" ry="3.2" fill="var(--chip)"/><ellipse cx="60" cy="193" rx="6" ry="3.2" fill="var(--chip)"/>${back?"":`<path d="M41,99 Q50,104 59,99 L55,108 L50,110 L45,108Z" fill="var(--chip)"/>`}`;
+  return `<svg viewBox="8 0 84 200" aria-hidden="true"><g stroke="var(--bg)" stroke-width=".9" stroke-linejoin="round">${base}<g>${half}</g><g transform="translate(100 0) scale(-1 1)">${half}</g></g>${back?`<path d="M50,30 V98" stroke="var(--bg)" stroke-width="1"/>`:""}</svg>`}
 function gHeat(){const t=new Date(),f=new Date(t);f.setDate(t.getDate()-6);const fs=ymd(f),v={};
   const td=ymd(t);gDates().filter(d=>d>=fs&&d<=td).forEach(d=>S.gym[d].ex.forEach(e=>{v[e.g]=(v[e.g]||0)+e.s.filter(x=>gNum(x.r)>0).length}));
   const mx=Math.max(1,...Object.values(v)),miss=Object.keys(GG).filter(g=>g!=="Кардио"&&!v[g]);
