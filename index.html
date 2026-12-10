@@ -442,6 +442,7 @@ body{padding-bottom:calc(env(safe-area-inset-bottom) + 76px)}
 .gyok{display:flex;flex-direction:column;gap:4px;background:var(--okbg);border:1px solid var(--ok);border-radius:16px;padding:12px;margin-bottom:12px}.gyok b{color:var(--ok);font-size:18px}.gyok span{color:var(--mut);font-size:14px}
 .gyempty{text-align:center;color:var(--mut);padding:22px 8px}
 .gpr[hidden]{display:none}
+.gyico{display:inline-grid;place-items:center;width:52px;height:56px;border-radius:14px;background:var(--chip);color:var(--ink);flex:none}.gyico.sm{width:34px;height:38px;border-radius:10px}.gyl .gya{display:flex;align-items:center;gap:10px}
 </style><header class="gyh"><div><h1>Дневник зала</h1><p>Подходы, веса и прогресс. Каждая тренировка растит питомца.</p></div></header><div id="gyPet"></div><div id="gyT"></div></div>
 <div class="tab" id="g-program"><style>
 .gwk{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid var(--line);align-items:start}.gwk:last-child{border:0}.gwk b{padding-top:7px}
@@ -2262,7 +2263,7 @@ function gymFin(){const g=S.gym||{};return Object.keys(g).filter(d=>g[d]&&g[d].f
 function gymDays(){const s=S.gsch||{};return [0,1,2,3,4,5,6].map(i=>(s[i]||[]).length?1:0)}
 function petProg(){if(GYM()){const b=(S.pet&&S.pet.born)||"";return{d:gymFin().filter(x=>x>=b).length,n:16}}return{d:DAYS.filter(x=>S.done[x.n]).length,n:NN()}}
 const GSCH0={0:["Грудь","Трицепс"],2:["Спина","Бицепс"],4:["Ноги","Плечи"]};
-const GG={"Грудь":"#e5484d","Спина":"#4b8ef0","Ноги":"#f2b13e","Плечи":"#3dbb72","Бицепс":"#a35cf0","Трицепс":"#2aa6a0","Пресс":"#a8a29a","Кардио":"#ef6a3c"};
+const GG={"Грудь":"#e5484d","Спина":"#4b8ef0","Ноги":"#f2b13e","Плечи":"#3dbb72","Бицепс":"#a35cf0","Трицепс":"#2aa6a0","Пресс":"#e86aa4","Кардио":"#ef6a3c"};
 const GLIB={"Грудь":["Жим штанги лёжа","Жим гантелей на наклонной","Разводка гантелей","Отжимания на брусьях","Кроссовер"],"Спина":["Подтягивания","Тяга штанги в наклоне","Тяга верхнего блока","Тяга горизонтального блока","Становая тяга","Тяга гантели одной рукой"],"Ноги":["Приседания со штангой","Жим ногами","Выпады","Разгибания ног","Сгибания ног","Подъём на носки"],"Плечи":["Жим штанги стоя","Жим гантелей сидя","Махи в стороны","Тяга к подбородку","Обратные махи"],"Бицепс":["Подъём штанги на бицепс","Молотки","Подъём гантелей сидя","Бицепс на блоке"],"Трицепс":["Французский жим","Разгибания на блоке","Жим узким хватом"],"Пресс":["Скручивания","Подъём ног в висе","Планка"],"Кардио":["Беговая дорожка","Велотренажёр","Эллипс"]};
 const GWDF=["Понедельник","Вторник","Среда","Четверг","Пятница","Суббота","Воскресенье"],GMG=["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"],GMN=["Январь","Февраль","Март","Апрель","Май","Июнь","Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь"];
 let gCur=ymd(new Date()),gAddG=null,gCal=null,gEx=null,gSaveT=null,gRO=null;
@@ -2289,6 +2290,16 @@ function gymNav(){if(!GYM())return;const L={today:"Зал",program:"Распис
   document.querySelectorAll(".nav a").forEach(a=>{const t=L[a.dataset.t];if(!t)return;const n=[...a.childNodes].reverse().find(x=>x.nodeType===3);if(n)n.textContent=t});
   const ti=document.querySelector('.nav a[data-t="today"] svg');if(ti)ti.innerHTML='<path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/>';}
 
+function gIco(g,sz){sz=sz||40;const c=GG[g]||"#a8a29a",back=g==="Спина"||g==="Трицепс";
+  if(g==="Кардио")return `<svg viewBox="0 0 40 60" width="${sz*2/3}" height="${sz}" aria-hidden="true"><path d="M20,46 C6,36 4,26 10,21 C14,18 18,20 20,24 C22,20 26,18 30,21 C36,26 34,36 20,46Z" fill="${c}"/><path d="M8,33 L15,33 L18,27 L22,38 L25,32 L32,32" stroke="#fff" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
+  const H={"Грудь":`<ellipse cx="16" cy="19.5" rx="4" ry="3.2"/><ellipse cx="24" cy="19.5" rx="4" ry="3.2"/>`,
+   "Спина":`<path d="M12.5,15 L27.5,15 L25,31 L20,33 L15,31Z"/>`,
+   "Плечи":`<circle cx="10.6" cy="16.4" r="3.4"/><circle cx="29.4" cy="16.4" r="3.4"/>`,
+   "Бицепс":`<rect x="5" y="18" width="5" height="8" rx="2.5"/><rect x="30" y="18" width="5" height="8" rx="2.5"/>`,
+   "Трицепс":`<rect x="5" y="18" width="5" height="8" rx="2.5"/><rect x="30" y="18" width="5" height="8" rx="2.5"/>`,
+   "Пресс":[16.3,20.3].flatMap(x=>[22,26,30].map(y=>`<rect x="${x}" y="${y}" width="3.4" height="3.2" rx="1"/>`)).join(""),
+   "Ноги":`<rect x="12" y="35" width="7" height="12" rx="3"/><rect x="21" y="35" width="7" height="12" rx="3"/><rect x="12.8" y="48.5" width="5.4" height="9" rx="2.7"/><rect x="21.8" y="48.5" width="5.4" height="9" rx="2.7"/>`}[g]||"";
+  return `<svg viewBox="0 0 40 60" width="${sz*2/3}" height="${sz}" aria-hidden="true"><g fill="currentColor" opacity=".28"><circle cx="20" cy="7" r="5"/><path d="M11,14 Q20,11.5 29,14 L27.5,34 L12.5,34Z"/><rect x="5" y="15" width="5" height="11" rx="2.5"/><rect x="30" y="15" width="5" height="11" rx="2.5"/><rect x="4.5" y="26.5" width="4.5" height="11" rx="2.2"/><rect x="31" y="26.5" width="4.5" height="11" rx="2.2"/><rect x="12" y="34" width="7" height="13.5" rx="3"/><rect x="21" y="34" width="7" height="13.5" rx="3"/><rect x="12.8" y="48" width="5.4" height="10" rx="2.7"/><rect x="21.8" y="48" width="5.4" height="10" rx="2.7"/></g>${back?`<path d="M20,14 V33" stroke="var(--bg)" stroke-width="1.2"/>`:`<path d="M17,10 Q20,12 23,10" stroke="var(--bg)" stroke-width="1" fill="none" opacity=".6"/>`}<g fill="${c}">${H}</g></svg>`}
 function gymToday(){
   const el=$("gyT");if(!el)return;if(!S.gsch){S.gsch=JSON.parse(JSON.stringify(GSCH0))}
   const w=gW(gCur),pl=gPlan(gCur),td=ymd(new Date()),g=gAddG||pl[0]||"Грудь";gAddG=g;
@@ -2301,14 +2312,14 @@ function gymToday(){
    <input type="date" class="gyin" id="gyDate" value="${gCur}" style="margin-top:10px" aria-label="Выбрать дату"></div>
    ${w.fin?`<div class="gyok"><b>Тренировка завершена ✓</b><span>Награда получена. Можно дописать подходы — они сохранятся.</span></div>`:""}
    ${w.ex.length?"":`<div class="gyc gyempty">Ещё нет упражнений за этот день.<br>Выбери группу мышц ниже и нажми на упражнение.</div>`}
-   ${w.ex.map((e,i)=>{const m=gMeta(e,gCur);return `<div class="gyc gye"><div class="gyrow"><span class="gch on" style="--c:${GG[e.g]||"#a8a29a"}"><i></i>${esc(e.g)}</span><span class="gysp"></span><button class="gyic" data-a="delex" data-i="${i}" aria-label="Удалить упражнение">×</button></div>
+   ${w.ex.map((e,i)=>{const m=gMeta(e,gCur);return `<div class="gyc gye"><div class="gyrow"><span class="gyico">${gIco(e.g,48)}</span><span class="gch on" style="--c:${GG[e.g]||"#a8a29a"}"><i></i>${esc(e.g)}</span><span class="gysp"></span><button class="gyic" data-a="delex" data-i="${i}" aria-label="Удалить упражнение">×</button></div>
     <h3>${esc(e.n)}<span class="gpr" id="gyPr${i}" ${m.pr?"":"hidden"}>Рекорд</span></h3><div class="gm">${esc(m.t)}</div>
     <div class="gys"><span></span><span class="hd">Вес, кг</span><span></span><span class="hd">Повторы</span><span></span>
     ${e.s.map((s,j)=>`<span class="n">${j+1}</span><input class="gyin" type="number" inputmode="decimal" step="any" min="0" data-f="w" data-i="${i}" data-j="${j}" value="${esc(s.w)}" aria-label="Вес, подход ${j+1}"><span class="x2">×</span><input class="gyin" type="number" inputmode="numeric" min="0" data-f="r" data-i="${i}" data-j="${j}" value="${esc(s.r)}" aria-label="Повторы, подход ${j+1}"><button data-a="delset" data-i="${i}" data-j="${j}" aria-label="Удалить подход">−</button>`).join("")}</div>
     <button class="gyadd" data-a="addset" data-i="${i}">+ Подход</button></div>`}).join("")}
    ${w.ex.length&&!w.fin?`<button class="go" data-a="fin" style="width:100%;margin-bottom:12px">Завершить тренировку · +10 монет</button>`:""}
    <div class="gyc"><h3 style="font-size:22px">Добавить упражнение</h3><div class="gchs" style="margin:10px 0">${groups.map(x=>gChip(x,x===g,`data-a="g" data-v="${x}"`)).join("")}</div>
-    <div class="gyl">${lib.map(({n,c})=>{const on=w.ex.some(e=>e.n===n);return `<div class="gyli"><button class="gya" data-a="add" data-v="${esc(n)}"${on?" disabled":""}>${on?"✓":"+"} ${esc(n)}${c?"<small>своё</small>":""}${on?"<small>в тренировке</small>":""}</button>${c?`<button class="gyx" data-a="delc" data-v="${esc(n)}" aria-label="Убрать «${esc(n)}» из списка">×</button>`:""}</div>`}).join("")}</div>
+    <div class="gyl">${lib.map(({n,c})=>{const on=w.ex.some(e=>e.n===n);return `<div class="gyli"><button class="gya" data-a="add" data-v="${esc(n)}"${on?" disabled":""}><span class="gyico sm">${gIco(g,30)}</span><span>${on?"✓":"+"} ${esc(n)}${c?"<small>своё</small>":""}${on?"<small>в тренировке</small>":""}</span></button>${c?`<button class="gyx" data-a="delc" data-v="${esc(n)}" aria-label="Убрать «${esc(n)}» из списка">×</button>`:""}</div>`}).join("")}</div>
     <form class="srch" id="gyCust" style="margin-top:10px"><input class="tin" id="gyCn" maxlength="60" placeholder="Своё упражнение (${esc(g)})" aria-label="Своё упражнение"><button>Добавить</button></form></div>`;
   const pc=$("petc");if(pc&&$("gyPet"))$("gyPet").append(pc);
   if(typeof renderPet==="function")renderPet();
