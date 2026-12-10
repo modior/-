@@ -433,7 +433,7 @@ body{padding-bottom:calc(env(safe-area-inset-bottom) + 76px)}
 .gch i{width:10px;height:10px;border-radius:50%;background:var(--c)}.gch.on{background:var(--c);border-color:var(--c);color:#fff}.gch.on i{background:#fff}
 .gchs{display:flex;flex-wrap:wrap;gap:8px}
 .gye h3{font-size:22px;margin-top:8px}.gye .gm{color:var(--mut);font-size:14px;margin-top:2px}
-.gys{display:grid;grid-template-columns:26px minmax(0,1fr) 14px minmax(0,1fr) 44px;gap:8px;align-items:center;margin-top:10px}
+.gys{display:grid;grid-template-columns:20px minmax(0,1.55fr) 10px minmax(0,1fr) 40px;gap:6px;align-items:center;margin-top:10px}.gst{display:flex;gap:4px;align-items:center}.gys .gst button{flex:none;width:30px;min-height:46px;font-size:20px;padding:0;border-radius:10px}.gst .gyin{text-align:center;padding:0 4px}
 .gys .n{font-weight:900;color:var(--mut)}.gys .x2{text-align:center;color:var(--mut)}.gys .hd{font-size:12px;color:var(--mut);font-weight:700}
 .gys button{background:var(--chip);font-size:20px;font-weight:800}
 .gyadd{width:100%;margin-top:10px;background:var(--chip);font-weight:800}
@@ -459,7 +459,9 @@ body{padding-bottom:calc(env(safe-area-inset-bottom) + 76px)}
 .gleg{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-top:8px}.gleg i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:5px;background:var(--c)}
 .gyc select{font:inherit;font-size:16px;min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px;width:100%}
 .gyc h2{font-size:24px}
-</style><div id="gyG"></div></div>
+.ghm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}.ghm figure{margin:0;background:var(--bg);border-radius:16px;padding:10px;text-align:center;color:var(--ink)}.ghm svg{width:100%;max-height:220px;display:block}.ghm figcaption{font-size:12px;color:var(--mut);font-weight:700;margin-top:4px}
+#gyMeas .prog{margin-top:6px}
+</style><div id="gyG"></div><div id="gyMeas"></div></div>
 </div>
 <style>
 .ob{position:fixed;inset:0;z-index:20;background:var(--bg);overflow-y:auto;display:none;padding:calc(env(safe-area-inset-top) + 16px) max(5vw,18px) calc(env(safe-area-inset-bottom) + 20px)}
@@ -1199,13 +1201,21 @@ renderStr();
 
 /* ---- прогресс ---- */
 
-const M=[
+const MY=[
  {k:"w",n:"Вес",u:"кг",step:"0.1",how:"Утром после туалета, до еды, на одних и тех же весах. Можно поставить цель — она будет на графике пунктиром."},
  {k:"sr",n:"Наклон сидя",u:"см",step:"0.5",how:"Сядь, ноги прямые и вместе, стопы упираются в стену или коробку. Медленно тянись руками вперёд. Пальцы дальше носков — плюс, не достаёшь — минус. Лучшая из 3 попыток."},
  {k:"sh",n:"Плечи",u:"см",step:"0.5",how:"Одна рука сверху за голову, другая снизу за спину. Расстояние между кончиками пальцев: не сошлись — минус, заходят друг за друга — плюс. Меряет кто-то другой или по зеркалу."},
  {k:"bl",n:"Баланс «аист»",u:"сек",step:"1",how:"Руки на поясе, стопу одной ноги поставь на колено другой, поднимись на носок опорной ноги. Сколько секунд держишь без потери равновесия (до 60)."},
  {k:"pl",n:"Планка",u:"сек",step:"1",how:"Классическая планка на локтях до потери правильной формы (таз проваливается или задирается)."}
 ];
+const MG=[
+ {k:"w",n:"Вес",u:"кг",step:"0.1",how:"Утром после туалета, до еды, на одних и тех же весах. Можно поставить цель — она будет на графике пунктиром."},
+ {k:"ch",n:"Грудь",u:"см",step:"0.5",how:"Сантиметр горизонтально через самые выступающие точки груди и под мышками. На спокойном выдохе, мышцы не напрягать."},
+ {k:"wa",n:"Талия",u:"см",step:"0.5",how:"На уровне пупка, на выдохе, живот не втягивать. Лента параллельно полу."},
+ {k:"bi",n:"Бицепс",u:"см",step:"0.5",how:"Самая широкая часть руки. Можно мерить напряжённую руку, согнутую под 90°, — главное, всегда одинаково."},
+ {k:"th",n:"Бедро",u:"см",step:"0.5",how:"Стоя, ноги на ширине плеч, самая широкая часть бедра под ягодицей."}
+];
+const M=GYM()?MG:MY;
 S.log=S.log||[];let met="w";
 const today=()=>ymd(new Date());
 const fmtD=s=>{const[y,m,d]=s.split("-");return d+"."+m};
@@ -1246,7 +1256,7 @@ function renderProg(){
 }
 $("chips").onclick=e=>{const b=e.target.closest("button");if(!b)return;met=b.dataset.k;renderProg()};
 $("hist").onclick=e=>{const b=e.target.closest("button");if(!b)return;const en=S.log.find(x=>x.d===b.dataset.d);if(en){delete en[met];if(!M.some(x=>en[x.k]!=null))S.log=S.log.filter(x=>x!==en)}save();renderProg()};
-$("saveM").onclick=()=>{if(S.coinDay!==today()){const any=["w","sr","sh","bl","pl"].some(k=>{const e=$("in-"+k);return e&&e.value!==""});if(any){addCoins(5,"замер");gameReward("measure");S.coinDay=today();setTimeout(()=>{const t=$("toast");t.textContent="+5 монет · замер";t.classList.add("on");setTimeout(()=>t.classList.remove("on"),2400)},300)}}
+$("saveM").onclick=()=>{if(S.coinDay!==today()){const any=M.map(x=>x.k).some(k=>{const e=$("in-"+k);return e&&e.value!==""});if(any){addCoins(5,"замер");gameReward("measure");S.coinDay=today();setTimeout(()=>{const t=$("toast");t.textContent="+5 монет · замер";t.classList.add("on");setTimeout(()=>t.classList.remove("on"),2400)},300)}}
   const d=today();let en=S.log.find(e=>e.d===d);if(!en){en={d};S.log.push(en)}let n=0;
   M.forEach(x=>{const v=$("in-"+x.k).value.replace(",",".");if(v!==""&&!isNaN(+v)){en[x.k]=+v;n++}});
   const gv=$("in-goal").value.replace(",",".");S.goal=gv!==""&&!isNaN(+gv)?+gv:null;
@@ -2290,15 +2300,25 @@ function gymNav(){if(!GYM())return;const L={today:"Зал",program:"Распис
   document.querySelectorAll(".nav a").forEach(a=>{const t=L[a.dataset.t];if(!t)return;const n=[...a.childNodes].reverse().find(x=>x.nodeType===3);if(n)n.textContent=t});
   const ti=document.querySelector('.nav a[data-t="today"] svg');if(ti)ti.innerHTML='<path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/>';}
 
-function gIco(g,sz){sz=sz||40;const c=GG[g]||"#a8a29a",back=g==="Спина"||g==="Трицепс";
-  if(g==="Кардио")return `<svg viewBox="0 0 40 60" width="${sz*2/3}" height="${sz}" aria-hidden="true"><path d="M20,46 C6,36 4,26 10,21 C14,18 18,20 20,24 C22,20 26,18 30,21 C36,26 34,36 20,46Z" fill="${c}"/><path d="M8,33 L15,33 L18,27 L22,38 L25,32 L32,32" stroke="#fff" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
-  const H={"Грудь":`<ellipse cx="16" cy="19.5" rx="4" ry="3.2"/><ellipse cx="24" cy="19.5" rx="4" ry="3.2"/>`,
+const GSH={"Грудь":`<ellipse cx="16" cy="19.5" rx="4" ry="3.2"/><ellipse cx="24" cy="19.5" rx="4" ry="3.2"/>`,
    "Спина":`<path d="M12.5,15 L27.5,15 L25,31 L20,33 L15,31Z"/>`,
    "Плечи":`<circle cx="10.6" cy="16.4" r="3.4"/><circle cx="29.4" cy="16.4" r="3.4"/>`,
    "Бицепс":`<rect x="5" y="18" width="5" height="8" rx="2.5"/><rect x="30" y="18" width="5" height="8" rx="2.5"/>`,
    "Трицепс":`<rect x="5" y="18" width="5" height="8" rx="2.5"/><rect x="30" y="18" width="5" height="8" rx="2.5"/>`,
    "Пресс":[16.3,20.3].flatMap(x=>[22,26,30].map(y=>`<rect x="${x}" y="${y}" width="3.4" height="3.2" rx="1"/>`)).join(""),
-   "Ноги":`<rect x="12" y="35" width="7" height="12" rx="3"/><rect x="21" y="35" width="7" height="12" rx="3"/><rect x="12.8" y="48.5" width="5.4" height="9" rx="2.7"/><rect x="21.8" y="48.5" width="5.4" height="9" rx="2.7"/>`}[g]||"";
+   "Ноги":`<rect x="12" y="35" width="7" height="12" rx="3"/><rect x="21" y="35" width="7" height="12" rx="3"/><rect x="12.8" y="48.5" width="5.4" height="9" rx="2.7"/><rect x="21.8" y="48.5" width="5.4" height="9" rx="2.7"/>`};
+const GBASE='<g fill="currentColor" opacity=".2"><circle cx="20" cy="7" r="5"/><path d="M11,14 Q20,11.5 29,14 L27.5,34 L12.5,34Z"/><rect x="5" y="15" width="5" height="11" rx="2.5"/><rect x="30" y="15" width="5" height="11" rx="2.5"/><rect x="4.5" y="26.5" width="4.5" height="11" rx="2.2"/><rect x="31" y="26.5" width="4.5" height="11" rx="2.2"/><rect x="12" y="34" width="7" height="13.5" rx="3"/><rect x="21" y="34" width="7" height="13.5" rx="3"/><rect x="12.8" y="48" width="5.4" height="10" rx="2.7"/><rect x="21.8" y="48" width="5.4" height="10" rx="2.7"/></g>';
+function gFig(back,v,mx){const gs=back?["Спина","Трицепс","Плечи","Ноги"]:["Грудь","Плечи","Бицепс","Пресс","Ноги"];
+  return `<svg viewBox="0 0 40 60" aria-hidden="true">${GBASE}${back?`<path d="M20,14 V33" stroke="var(--pan)" stroke-width="1"/>`:""}${gs.map(g=>{const n=v[g]||0;return n?`<g fill="var(--acc)" opacity="${(.3+.7*n/mx).toFixed(2)}">${GSH[g]}</g>`:""}).join("")}</svg>`}
+function gHeat(){const t=new Date(),f=new Date(t);f.setDate(t.getDate()-6);const fs=ymd(f),v={};
+  const td=ymd(t);gDates().filter(d=>d>=fs&&d<=td).forEach(d=>S.gym[d].ex.forEach(e=>{v[e.g]=(v[e.g]||0)+e.s.filter(x=>gNum(x.r)>0).length}));
+  const mx=Math.max(1,...Object.values(v)),miss=Object.keys(GG).filter(g=>g!=="Кардио"&&!v[g]);
+  return `<div class="gyc"><h2>Мышцы за 7 дней</h2><p class="sub" style="margin:4px 0 0">Чем ярче, тем больше подходов. ${miss.length?"Не тренировал: "+miss.join(", ").toLowerCase()+".":"Все группы проработаны — отлично!"}</p>
+   <div class="ghm"><figure>${gFig(false,v,mx)}<figcaption>Спереди</figcaption></figure><figure>${gFig(true,v,mx)}<figcaption>Сзади</figcaption></figure></div>
+   <div class="gchs">${Object.keys(GG).map(g=>`<span class="gch${v[g]?" on":""}" style="--c:${v[g]?GG[g]:"var(--line)"}"><i></i>${g} · ${v[g]?v[g]+" подх.":"0"}</span>`).join("")}</div></div>`}
+function gIco(g,sz){sz=sz||40;const c=GG[g]||"#a8a29a",back=g==="Спина"||g==="Трицепс";
+  if(g==="Кардио")return `<svg viewBox="0 0 40 60" width="${sz*2/3}" height="${sz}" aria-hidden="true"><path d="M20,46 C6,36 4,26 10,21 C14,18 18,20 20,24 C22,20 26,18 30,21 C36,26 34,36 20,46Z" fill="${c}"/><path d="M8,33 L15,33 L18,27 L22,38 L25,32 L32,32" stroke="#fff" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
+  const H=GSH[g]||"";
   return `<svg viewBox="0 0 40 60" width="${sz*2/3}" height="${sz}" aria-hidden="true"><g fill="currentColor" opacity=".28"><circle cx="20" cy="7" r="5"/><path d="M11,14 Q20,11.5 29,14 L27.5,34 L12.5,34Z"/><rect x="5" y="15" width="5" height="11" rx="2.5"/><rect x="30" y="15" width="5" height="11" rx="2.5"/><rect x="4.5" y="26.5" width="4.5" height="11" rx="2.2"/><rect x="31" y="26.5" width="4.5" height="11" rx="2.2"/><rect x="12" y="34" width="7" height="13.5" rx="3"/><rect x="21" y="34" width="7" height="13.5" rx="3"/><rect x="12.8" y="48" width="5.4" height="10" rx="2.7"/><rect x="21.8" y="48" width="5.4" height="10" rx="2.7"/></g>${back?`<path d="M20,14 V33" stroke="var(--bg)" stroke-width="1.2"/>`:`<path d="M17,10 Q20,12 23,10" stroke="var(--bg)" stroke-width="1" fill="none" opacity=".6"/>`}<g fill="${c}">${H}</g></svg>`}
 function gymToday(){
   const el=$("gyT");if(!el)return;if(!S.gsch){S.gsch=JSON.parse(JSON.stringify(GSCH0))}
@@ -2311,11 +2331,11 @@ function gymToday(){
    <div class="gyc gyd"><div class="gyrow"><button class="gyic" data-a="day" data-v="-1" aria-label="Предыдущий день">‹</button><div class="gysp"><h2>${gCur===td?"Сегодня, ":""}${gNice(gCur)}</h2><p>${GWDF[gWd(gCur)]} · ${pl.length?"по плану: "+pl.join(", "):"по плану отдых"}</p></div><button class="gyic" data-a="day" data-v="1" aria-label="Следующий день">›</button></div>
    <input type="date" class="gyin" id="gyDate" value="${gCur}" style="margin-top:10px" aria-label="Выбрать дату"></div>
    ${w.fin?`<div class="gyok"><b>Тренировка завершена ✓</b><span>Награда получена. Можно дописать подходы — они сохранятся.</span></div>`:""}
-   ${w.ex.length?"":`<div class="gyc gyempty">Ещё нет упражнений за этот день.<br>Выбери группу мышц ниже и нажми на упражнение.</div>`}
+   ${w.ex.length?"":(()=>{const src=gLastFor(gCur);return `<div class="gyc gyempty">Ещё нет упражнений за этот день.<br>${src?"Повтори прошлую тренировку или выбери":"Выбери"} упражнения ниже.${src?`<button class="go" data-a="rep" style="width:100%;margin-top:12px;font-size:16px">Повторить тренировку от ${gNice(src)}<small style="display:block;font-size:13px;font-weight:600;opacity:.85">${esc([...new Set(S.gym[src].ex.map(e=>e.g))].join(", "))} · ${S.gym[src].ex.length} упр.</small></button>`:""}</div>`})()}
    ${w.ex.map((e,i)=>{const m=gMeta(e,gCur);return `<div class="gyc gye"><div class="gyrow"><span class="gyico">${gIco(e.g,48)}</span><span class="gch on" style="--c:${GG[e.g]||"#a8a29a"}"><i></i>${esc(e.g)}</span><span class="gysp"></span><button class="gyic" data-a="delex" data-i="${i}" aria-label="Удалить упражнение">×</button></div>
     <h3>${esc(e.n)}<span class="gpr" id="gyPr${i}" ${m.pr?"":"hidden"}>Рекорд</span></h3><div class="gm">${esc(m.t)}</div>
-    <div class="gys"><span></span><span class="hd">Вес, кг</span><span></span><span class="hd">Повторы</span><span></span>
-    ${e.s.map((s,j)=>`<span class="n">${j+1}</span><input class="gyin" type="number" inputmode="decimal" step="any" min="0" data-f="w" data-i="${i}" data-j="${j}" value="${esc(s.w)}" aria-label="Вес, подход ${j+1}"><span class="x2">×</span><input class="gyin" type="number" inputmode="numeric" min="0" data-f="r" data-i="${i}" data-j="${j}" value="${esc(s.r)}" aria-label="Повторы, подход ${j+1}"><button data-a="delset" data-i="${i}" data-j="${j}" aria-label="Удалить подход">−</button>`).join("")}</div>
+    <div class="gys"><span></span><span class="hd" style="text-align:center">Вес, кг (±2,5)</span><span></span><span class="hd">Повторы</span><span></span>
+    ${e.s.map((s,j)=>`<span class="n">${j+1}</span><span class="gst"><button data-a="ws" data-v="-2.5" data-i="${i}" data-j="${j}" aria-label="Минус 2,5 кг">−</button><input class="gyin" type="number" inputmode="decimal" step="any" min="0" data-f="w" data-i="${i}" data-j="${j}" value="${esc(s.w)}" aria-label="Вес, подход ${j+1}"><button data-a="ws" data-v="2.5" data-i="${i}" data-j="${j}" aria-label="Плюс 2,5 кг">+</button></span><span class="x2">×</span><input class="gyin" type="number" inputmode="numeric" min="0" data-f="r" data-i="${i}" data-j="${j}" value="${esc(s.r)}" aria-label="Повторы, подход ${j+1}"><button data-a="delset" data-i="${i}" data-j="${j}" aria-label="Удалить подход">−</button>`).join("")}</div>
     <button class="gyadd" data-a="addset" data-i="${i}">+ Подход</button></div>`}).join("")}
    ${w.ex.length&&!w.fin?`<button class="go" data-a="fin" style="width:100%;margin-bottom:12px">Завершить тренировку · +10 монет</button>`:""}
    <div class="gyc"><h3 style="font-size:22px">Добавить упражнение</h3><div class="gchs" style="margin:10px 0">${groups.map(x=>gChip(x,x===g,`data-a="g" data-v="${x}"`)).join("")}</div>
@@ -2324,6 +2344,9 @@ function gymToday(){
   const pc=$("petc");if(pc&&$("gyPet"))$("gyPet").append(pc);
   if(typeof renderPet==="function")renderPet();
 }
+function gLastFor(d){const pl=gPlan(d),ds=gDates().filter(x=>x<d).reverse();if(!ds.length)return null;
+  const same=pl.length?ds.find(x=>{const gs=new Set(S.gym[x].ex.map(e=>e.g));return pl.every(g=>gs.has(g))||pl.some(g=>gs.has(g))&&S.gym[x].ex.every(e=>pl.includes(e.g))}):null;return same||ds[0]}
+function gRepeat(){const src=gLastFor(gCur);if(!src)return;const w=gW(gCur);if(w.ex.length)return;w.ex=S.gym[src].ex.map(e=>({n:e.n,g:e.g,s:e.s.map(x=>({w:x.w,r:x.r}))}));save();gymToday();toastMsg("Перенёс тренировку от "+gNice(src))}
 function gAddEx(n){const w=gW(gCur);if(w.ex.some(e=>e.n===n))return;const p=gPrev(n,gCur);w.ex.push({n,g:gAddG,s:p?p.s.map(s=>({w:s.w,r:s.r})):[{w:"",r:""}]});save();gymToday()}
 function gymFinish(){const w=gW(gCur);if(w.fin)return;if(!gHasSets(w)){toastMsg("Запиши хотя бы один подход с повторами");return}
   w.fin=true;coinMsg=null;addCoins(10,"тренировка в зале");gameReward("workout");save();toastMsg((coinMsg||"Тренировка записана")+" · питомец растёт");beep(880,.12);gymToday()}
@@ -2335,6 +2358,8 @@ function gymFinish(){const w=gW(gCur);if(w.fin)return;if(!gHasSets(w)){toastMsg(
   else if(a==="delex"){gW(gCur).ex.splice(i,1);save();gymToday()}
   else if(a==="addset"){const s=gW(gCur).ex[i].s,l=s[s.length-1]||{w:"",r:""};s.push({w:l.w,r:l.r});save();gymToday();const ins=r.querySelectorAll(`[data-i="${i}"][data-f="w"]`);if(ins.length)ins[ins.length-1].focus()}
   else if(a==="delset"){const ex=gW(gCur).ex,s=ex[i].s;s.splice(j,1);if(!s.length)ex.splice(i,1);save();gymToday()}
+  else if(a==="ws"){const st=gW(gCur).ex[i].s[j];st.w=String(Math.max(0,gF(gNum(st.w)+ +v)));save();gymToday()}
+  else if(a==="rep"){gRepeat()}
   else if(a==="delc"){const c=(S.gcust||{})[gAddG]||[],k=c.indexOf(v);if(k>=0){c.splice(k,1);save();gymToday();toastMsg("Убрано из списка, записи тренировок остались")}}
   else if(a==="fin")gymFinish()});
  r.addEventListener("input",ev=>{const t=ev.target;
@@ -2361,12 +2386,14 @@ $("gyP").addEventListener("click",ev=>{const b=ev.target.closest("[data-a]");if(
 
 function gymProg(){
   const el=$("gyG");if(!el)return;const ds=gDates();if(gRO){gRO.disconnect();gRO=null}
+  const ps=$("progressSec");if(ps&&$("gyMeas")&&ps.parentNode!==$("gyMeas")){$("gyMeas").append(ps);const h=ps.querySelector(".ph");if(h)h.textContent="Замеры тела";const pp=ps.querySelector(":scope>p");if(pp)pp.textContent="Меряй раз в неделю, утром, в одно и то же время. Так рост мышц и изменения веса видны честно.";}
+  setTimeout(()=>{try{renderProg()}catch(e){}},0);
   const names=[...new Set(ds.flatMap(d=>S.gym[d].ex.map(e=>e.n)))].sort();
-  if(!names.length){el.innerHTML=`<h2 class="ph">Прогресс</h2><div class="gyc gyempty">Запиши первую тренировку — здесь появятся графики и рекорды.</div>`;return}
+  if(!names.length){el.innerHTML=`<h2 class="ph">Прогресс</h2>${gHeat()}<div class="gyc gyempty">Запиши первую тренировку — здесь появятся графики и рекорды.</div>`;return}
   if(!names.includes(gEx))gEx=names[0];
   const ss=gSess(gEx),bw=Math.max(...ss.map(x=>x.bw)),be=Math.max(...ss.map(x=>x.be)),bv=Math.max(...ss.map(x=>x.vol)),f0=ss[0],l0=ss[ss.length-1],gain=l0.be-f0.be;
   const t=new Date(),fr=new Date(t);fr.setDate(t.getDate()-27);const fs=ymd(fr),gv={};ds.filter(d=>d>=fs).forEach(d=>S.gym[d].ex.forEach(e=>{gv[e.g]=(gv[e.g]||0)+e.s.length}));const mx=Math.max(1,...Object.values(gv));
-  el.innerHTML=`<h2 class="ph">Прогресс</h2>
+  el.innerHTML=`<h2 class="ph">Прогресс</h2>${gHeat()}
    <div class="gyc"><label class="sub" for="gySel">Упражнение</label><select id="gySel">${names.map(n=>`<option${n===gEx?" selected":""}>${esc(n)}</option>`).join("")}</select>
    <h2 style="margin-top:14px">${ss.length>1?(gain>=0?"+":"")+gF(gain)+" кг к расчётному максимуму":"Пока одна тренировка"}</h2>
    <p class="sub" style="margin:4px 0 0">${ss.length>1?"С "+gNice(f0.d)+" по "+gNice(l0.d)+" · "+ss.length+" тренировок":"Нужно минимум две, чтобы увидеть рост"}</p>
