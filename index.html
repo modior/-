@@ -441,9 +441,21 @@ body{padding-bottom:calc(env(safe-area-inset-bottom) + 76px)}
 .gyli{display:flex;align-items:center;border-bottom:1px solid var(--line)}.gyli:last-child{border:0}.gyl .gya{flex:1;text-align:left;padding:10px 12px;background:none;font-weight:600;border-radius:0}.gyl .gya:disabled{opacity:.6;cursor:default}.gyl small{color:var(--mut);font-weight:600;font-size:13px;margin-left:6px}.gyx{min-width:44px;background:none;color:var(--mut);font-size:20px}
 .gyok{display:flex;flex-direction:column;gap:4px;background:var(--okbg);border:1px solid var(--ok);border-radius:16px;padding:12px;margin-bottom:12px}.gyok b{color:var(--ok);font-size:18px}.gyok span{color:var(--mut);font-size:14px}
 .gyempty{text-align:center;color:var(--mut);padding:22px 8px}
+.gmus{background:var(--pan);border:1px solid var(--line);border-radius:18px;padding:0 14px;margin:0 0 12px}
+.gmus summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;cursor:pointer}.gmus summary::-webkit-details-marker{display:none}
+.gml{font-weight:800}.gmc{color:var(--acc);font-weight:700;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:55%}
+.gmus h4{margin:12px 0 6px;font-size:15px}.gmus .sub{font-size:13px;margin:6px 0}
+.gmt{display:flex;flex-wrap:wrap;gap:6px}.gmt button{min-height:40px;padding:0 14px;border-radius:99px;font-weight:700;font-size:14px;background:var(--chip);color:var(--ink)}.gmt button[aria-pressed=true]{background:var(--acc);color:#fff}
+.gpl{display:flex;flex-direction:column;gap:4px;margin-bottom:8px}.gpi{display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:center;background:var(--chip);border-radius:12px}.gpi.on{outline:2px solid var(--acc)}
+.gpi button{background:none;min-height:42px;text-align:left;padding:0 12px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gpi button+button{text-align:center;color:var(--mut);font-size:20px;padding:0}
+.gadd{width:100%;min-height:46px;margin-top:6px;border:2px dashed var(--line);background:none;font-weight:800;color:var(--ink)}
+.gmus .vol{display:flex;align-items:center;gap:10px;margin:12px 0 0;font-size:14px;color:var(--mut)}.gmus .vol input{flex:1;accent-color:var(--acc)}
+.gext{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.gext a{display:grid;place-items:center;min-height:44px;border-radius:12px;background:var(--chip);color:var(--ink);font-weight:800;font-size:13px;text-decoration:none;text-align:center}
+.gmus>*:last-child{margin-bottom:14px}
+
 .gpr[hidden]{display:none}
 .gyico{display:inline-grid;place-items:center;width:52px;height:56px;border-radius:14px;background:var(--chip);color:var(--ink);flex:none}.gyico.sm{width:34px;height:38px;border-radius:10px}.gyl .gya{display:flex;align-items:center;gap:10px}
-</style><header class="gyh"><div><h1>Дневник зала</h1><p>Подходы, веса и прогресс. Каждая тренировка растит питомца.</p></div></header><div id="gyPet"></div><div id="gyT"></div></div>
+</style><header class="gyh"><div><h1>Дневник зала</h1><p>Подходы, веса и прогресс. Каждая тренировка растит питомца.</p></div></header><div id="gyPet"></div><div id="gyMus"></div><div id="gyT"></div></div>
 <div class="tab" id="g-program"><style>
 .gwk{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid var(--line);align-items:start}.gwk:last-child{border:0}.gwk b{padding-top:7px}
 @media(max-width:520px){.gwk{grid-template-columns:1fr}}
@@ -910,7 +922,7 @@ const first=c=>c.split(/(?<=\.)\s/)[0];
 
 /* ---- медитативная музыка (генерируется в браузере) ---- */
 const TR=[["off","Выкл"],["tibet","Тибет"],["hz432","432 Гц"],["bowl","Чаша"],["ocean","Океан"],["rain","Дождь"]];
-let mus={tr:"off",vol:.5,master:null,nodes:[],timers:[]};
+let mus={tr:"off",vol:.5,master:null,nodes:[],timers:[]},extAudio=false;
 try{const m=JSON.parse(LS.get(KEY+"-m"));if(m){mus.tr=m.tr;mus.vol=m.vol}}catch(e){}
 if(!TR.some(t=>t[0]===mus.tr))mus.tr="tibet";
 let musOn=false;
@@ -918,7 +930,7 @@ let unlocked=false;
 const SIL=(()=>{try{const sr=8000,n=sr,buf=new ArrayBuffer(44+n*2),v=new DataView(buf),w=(o,t)=>{for(let i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i))};
   w(0,"RIFF");v.setUint32(4,36+n*2,true);w(8,"WAVE");w(12,"fmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,"data");v.setUint32(40,n*2,true);
   return URL.createObjectURL(new Blob([buf],{type:"audio/wav"}))}catch(e){return ""}})();
-function unlockAudio(){try{if(navigator.audioSession)navigator.audioSession.type="playback"}catch(e){}
+function unlockAudio(){if(extAudio&&!musOn){try{if(navigator.audioSession)navigator.audioSession.type="ambient"}catch(e){}if(silentEl)try{silentEl.pause()}catch(e){}return}try{if(navigator.audioSession)navigator.audioSession.type="playback"}catch(e){}
   try{actx()}catch(e){}
   if(!silentEl){try{silentEl=document.createElement("audio");silentEl.src=SIL;silentEl.loop=true;silentEl.setAttribute("playsinline","");silentEl.volume=0.01}catch(e){}}
   if(silentEl&&silentEl.paused){try{silentEl.play().catch(()=>{})}catch(e){}}
@@ -943,11 +955,12 @@ const actx=()=>{ac=ac||new (window.AudioContext||window.webkitAudioContext)();tr
 function noise(kind){const c=actx(),n=c.sampleRate*4,b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);let l=0;
   for(let i=0;i<n;i++){const w=Math.random()*2-1;if(kind==="brown"){l=(l+.02*w)/1.02;d[i]=l*3.5}else d[i]=w}
   const s=c.createBufferSource();s.buffer=b;s.loop=true;return s}
-function musStop(){mus.timers.forEach(clearInterval);mus.timers=[];mus.cur=null;if(ownEl){try{ownEl.pause()}catch(e){}}
+function musStop(){mus.timers.forEach(clearInterval);mus.timers=[];mus.cur=null;if(ownEl){try{ownEl.pause()}catch(e){}}if(gplEl){try{gplEl.pause()}catch(e){}}
   if(mus.master){const g=mus.master,ns=mus.nodes;try{g.gain.setTargetAtTime(0,ac.currentTime,.4)}catch(e){}setTimeout(()=>{ns.forEach(n=>{try{n.stop()}catch(e){}});try{g.disconnect()}catch(e){}},1500)}
   mus.master=null;mus.nodes=[];musOn=false}
 function musPlay(force){
   musStop();const tr=force||mus.tr;if(tr==="off")return;
+  if(tr==="gpl"){if(gplEl&&gplEl.src){gplEl.play().catch(()=>{});musOn=true;mus.cur="gpl"}return}
   if(tr==="own"){if(!ownURL){pickOwn();return}ownPrep();ownEl.volume=mus.vol;ownEl.currentTime=ownEl.currentTime||0;ownEl.play().catch(()=>{});musOn=true;mus.cur="own";return}
   const c=actx(),M=c.createGain();M.gain.value=0;M.connect(c.destination);
   M.gain.setTargetAtTime(mus.vol*.9,c.currentTime,1);mus.master=M;musOn=true;mus.cur=tr;const N=mus.nodes,t0=c.currentTime;
@@ -964,6 +977,7 @@ function musPlay(force){
     const notes=[293.66,440,220,349.23];let b=0;
     const bowl=()=>{const t=c.currentTime,f=notes[b++%notes.length];[[1,.12],[2.71,.04],[5.2,.015]].forEach(([r,a])=>{const o=c.createOscillator(),g=c.createGain();o.frequency.value=f*r;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(a,t+.05);g.gain.exponentialRampToValueAtTime(.0001,t+(r===1?12:6));o.connect(g);g.connect(rv);g.connect(M);o.start(t);o.stop(t+12.5)})};
     setTimeout(()=>{if(mus.cur==="tibet")bowl()},4000);mus.timers.push(setInterval(bowl,17000));
+  }else if(GSEQ[tr]){seqPlay(c,M,tr);
   }else if(tr==="hz432"){
     const lp=c.createBiquadFilter();lp.type="lowpass";lp.frequency.value=1400;lp.connect(M);
     [[108,.16,"sine"],[216,.11,"sine"],[432,.05,"sine"]].forEach(([f,g,t],i)=>{const o=c.createOscillator(),gg=c.createGain(),l=c.createOscillator(),lg=c.createGain();
@@ -1014,11 +1028,99 @@ function renderMusic(){
   const p=$("mPl");if(p){const cur=musOn?(TR.find(t=>t[0]===mus.cur)||[0,"…"])[1]:"выкл";
     p.innerHTML=`<div class="pq">${vb}<button data-pp="1" aria-expanded="${ppOpen}">♪ ${cur} · громкость ${ppOpen?"▴":"▾"}</button></div>
      <div class="pp2${ppOpen?" on":""}"><div class="tw">${btns}</div><label class="vol">Громкость ${vol}</label></div>`}
+  try{renderGymMus()}catch(e){}
 }
 document.addEventListener("click",e=>{const b=e.target.closest(".mbar button");if(!b)return;if(b.dataset.own){pickOwn();return}if(b.dataset.pp){ppOpen=!ppOpen;renderMusic();return}if(b.dataset.vt){const was=voiceOn;voiceOn=true;say("Привет! Так звучат подсказки во время тренировки. Первая поза: кошка-корова.");voiceOn=was;return}if(b.dataset.v){voiceOn=!voiceOn;musSave();renderMusic();if(voiceOn)say("Голосовые подсказки включены");else try{speechSynthesis.cancel()}catch(x){}return}mus.tr=b.dataset.t;musSave();musPlay();renderMusic()});
 document.addEventListener("input",e=>{if(!e.target.matches(".mbar input"))return;mus.vol=+e.target.value;musSave();
   if(mus.master)mus.master.gain.setTargetAtTime(mus.vol*.9,ac.currentTime,.1);if(ownEl)ownEl.volume=mus.vol;document.querySelectorAll(".mbar input").forEach(i=>{if(i!==e.target)i.value=mus.vol})});
 renderMusic();
+
+/* ================= МУЗЫКА ДЛЯ ЗАЛА: фонк и мотивация ================= */
+/* биты генерируются в браузере (свои, без чужих треков); можно добавить свои mp3 или слушать в Spotify/Apple Music */
+const GTR=[["off","Выкл"],["phonk","Дрифт-фонк"],["dphonk","Тёмный фонк"],["trap","Эпик-трэп"],["hard","Хардстайл"]];
+const GSEQ={phonk:1,dphonk:1,trap:1,hard:1};
+let gpl=[],gplI=0,gplEl=null,gmOpen=false;
+try{const m=JSON.parse(LS.get(KEY+"-gm"));if(m){mus.gtr=m.gtr;extAudio=!!m.ext}}catch(e){}
+function gmSave(){LS.set(KEY+"-gm",JSON.stringify({gtr:mus.gtr,ext:extAudio}))}
+function seqPlay(c,M,tr){
+  const comp=c.createDynamicsCompressor();comp.threshold.value=-14;comp.ratio.value=4;comp.connect(M);
+  const out=c.createGain();out.gain.value=.8;out.connect(comp);mus.nodes.push({stop(){try{out.disconnect()}catch(e){}}});
+  const nb=c.createBuffer(1,c.sampleRate,c.sampleRate),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
+  const curve=k=>{const n=1024,a=new Float32Array(n);for(let i=0;i<n;i++){const x=i*2/n-1;a[i]=(1+k)*x/(1+k*Math.abs(x))}return a};
+  const sh=c.createWaveShaper();sh.curve=curve(30);const shg=c.createGain();shg.gain.value=.45;sh.connect(shg);shg.connect(out);
+  const nf=m=>440*Math.pow(2,(m-69)/12);
+  const env=(g,t,a,pk,d)=>{g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(pk,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+a+d)};
+  const osc=(type,f,t,dur,dest,pk,a=.005)=>{const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t);env(g,t,a,pk,dur);o.connect(g);g.connect(dest);o.start(t);o.stop(t+a+dur+.05)};
+  const kick=(t,g=1,f0=150,f1=42,d=.32,dist)=>{const o=c.createOscillator(),gg=c.createGain();o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+.12);env(gg,t,.002,g,d);o.connect(gg);gg.connect(dist?sh:out);o.start(t);o.stop(t+d+.05)};
+  const nz=(t,g,d,type,f,q=1)=>{const s=c.createBufferSource(),fl=c.createBiquadFilter(),gg=c.createGain();s.buffer=nb;fl.type=type;fl.frequency.value=f;fl.Q.value=q;env(gg,t,.001,g,d);s.connect(fl);fl.connect(gg);gg.connect(out);s.start(t,Math.random()*.5);s.stop(t+d+.05)};
+  const snare=(t,g=.5)=>{nz(t,g,.18,"bandpass",1800,.8);osc("triangle",190,t,.08,out,g*.5)};
+  const clap=(t,g=.5)=>{[0,.012,.024].forEach(x=>nz(t+x,g*.7,.09,"bandpass",1200,1.2))};
+  const hat=(t,g=.15,d=.04)=>nz(t,g,d,"highpass",8000);
+  const cow=(t,m,g=.18,d=.22)=>{const f=nf(m),bp=c.createBiquadFilter(),gg=c.createGain();bp.type="bandpass";bp.frequency.value=f*1.25;bp.Q.value=2.5;env(gg,t,.002,g,d);bp.connect(gg);gg.connect(out);
+    [1,1.48].forEach(r=>{const o=c.createOscillator();o.type="square";o.frequency.value=f*r;o.connect(bp);o.start(t);o.stop(t+d+.05)})};
+  const b808=(t,m,dur,g=.6,to)=>{const o=c.createOscillator(),gg=c.createGain(),f=nf(m);o.type="sine";o.frequency.setValueAtTime(f*1.6,t);o.frequency.exponentialRampToValueAtTime(f,t+.04);
+    if(to)o.frequency.exponentialRampToValueAtTime(nf(to),t+dur*.8);gg.gain.setValueAtTime(.0001,t);gg.gain.exponentialRampToValueAtTime(g,t+.01);gg.gain.setValueAtTime(g,t+dur*.7);gg.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    o.connect(gg);gg.connect(sh);o.start(t);o.stop(t+dur+.05)};
+  const chord=(t,ms,dur,g=.06,type="sawtooth",cut=1800,a=.02)=>{const lp=c.createBiquadFilter();lp.type="lowpass";lp.frequency.value=cut;const gg=c.createGain();
+    gg.gain.setValueAtTime(.0001,t);gg.gain.exponentialRampToValueAtTime(g,t+a);gg.gain.setValueAtTime(g,t+dur*.8);gg.gain.exponentialRampToValueAtTime(.0001,t+dur);lp.connect(gg);gg.connect(out);
+    ms.forEach(m=>[-8,8].forEach(dt=>{const o=c.createOscillator();o.type=type;o.frequency.value=nf(m);o.detune.value=dt;o.connect(lp);o.start(t);o.stop(t+dur+.05)}))};
+  const TRK={
+   phonk:{bpm:128,step:(s,t,d)=>{const i=s%16,bar=(s>>4)%4,mel=[[73,0,0,76,0,0,73,0,80,0,78,0,76,0,73,0],[73,0,0,76,0,0,73,0,71,0,73,0,76,0,78,0]][bar%2],r=[37,37,33,35][bar];
+     if([0,6,10].includes(i)||(bar===3&&i===14))kick(t,.9);if(i===4||i===12)clap(t,.55);
+     if(i%2===0)hat(t,i%4===2?.12:.07);if(bar%2===1&&i>=14)hat(t+d/2,.08);
+     if(mel[i])cow(t,mel[i],.16);if(i===0)b808(t,r,d*6,.55);if(i===8)b808(t,r,d*6,.5,bar===3?r+2:0)}},
+   dphonk:{bpm:90,step:(s,t,d)=>{const i=s%16,bar=(s>>4)%4,mel=[[77,0,0,0,80,0,77,0,0,0,75,0,72,0,0,0],[77,0,0,0,80,0,82,0,80,0,77,0,75,0,72,0]][bar%2],r=[29,29,32,27][bar];
+     if([0,7,10].includes(i))kick(t,1,140,40,.4,true);if(i===4||i===12)snare(t,.5);
+     if(i%2===0)hat(t,.06);if(i===15)hat(t,.1,.12);if(mel[i])cow(t,mel[i],.13,.35);
+     if(i===0){b808(t,r+12,d*14,.6);chord(t,[r+36,r+39,r+43],d*16,.035,"triangle",900,.4)}}},
+   trap:{bpm:140,step:(s,t,d)=>{const i=s%16,bar=(s>>4)%4,r=[45,41,48,43][bar],tri=[[0,3,7],[0,4,7],[0,4,7],[0,4,7]][bar];
+     if(i===0||i===7||i===10)kick(t,.9,160,45,.3);if(i===8){snare(t,.6);clap(t,.4)}
+     if(i<12||bar%2===0)hat(t,i%4===0?.1:.06);else for(let k=0;k<3;k++)hat(t+k*d/3,.07,.025);
+     if(i===0){chord(t,tri.map(x=>r+12+x),d*16,.04,"sawtooth",1400,.25);b808(t,r-12,d*7,.55);chord(t,tri.map(x=>r+24+x),d*2,.06,"sawtooth",3000,.005)}
+     if(i===8)b808(t,r-12,d*7,.5);if(i===6||i===14)chord(t,tri.map(x=>r+24+x),d*1.5,.045,"square",2400,.005)}},
+   hard:{bpm:150,step:(s,t,d)=>{const i=s%16,bar=(s>>4)%4,r=[40,40,36,38][bar],ar=[0,7,12,7,3,7,12,15];
+     if(i%4===0)kick(t,1,220,48,.42,true);if(i%4===2){osc("sawtooth",nf(r),t,d*1.6,sh,.25,.03);hat(t,.12,.05)}
+     if(i===4||i===12)clap(t,.5);if(bar>=2&&i%2===0)osc("sawtooth",nf(r+24+ar[(i>>1)%8]),t,d*1.6,out,.05,.005)}}};
+  const P=TRK[tr],spb=60/P.bpm/4;let step=0,next=c.currentTime+.15;
+  const tick=()=>{if(mus.cur!==tr)return;while(next<c.currentTime+.25){P.step(step,next,spb);next+=spb;step++}};
+  mus.timers.push(setInterval(tick,25));tick()}
+async function gplLoad(){try{const db=await idb();const v=await new Promise(r=>{const q=db.transaction("f").objectStore("f").get("gpl");q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)});
+  if(Array.isArray(v)){gpl=v.map(x=>({name:x.name,blob:x.blob,url:URL.createObjectURL(x.blob)}));renderGymMus()}}catch(e){}}
+async function gplSave(){try{const db=await idb();await new Promise((r,j)=>{const tx=db.transaction("f","readwrite");tx.objectStore("f").put(gpl.map(x=>({name:x.name,blob:x.blob})),"gpl");tx.oncomplete=r;tx.onerror=()=>j(tx.error)})}catch(e){toastMsg("Не хватило места для трека")}}
+const gplInput=document.createElement("input");gplInput.type="file";gplInput.accept="audio/*";gplInput.multiple=true;
+gplInput.onchange=()=>{const fs=[...(gplInput.files||[])];fs.forEach(f=>gpl.push({name:f.name,blob:f,url:URL.createObjectURL(f)}));gplInput.value="";
+  if(fs.length){gplSave();extAudio=false;gmSave();gplPlay(gpl.length-fs.length)}renderGymMus()};
+const gName=x=>x.name.replace(/\.[^.]+$/,"");
+function gplPlay(i){musStop();if(!gpl.length)return;gplI=(i+gpl.length)%gpl.length;
+  if(!gplEl){gplEl=document.createElement("audio");gplEl.setAttribute("playsinline","");gplEl.onended=()=>gplPlay(gplI+1)}
+  unlockAudio();gplEl.src=gpl[gplI].url;gplEl.volume=mus.vol;gplEl.play().catch(()=>{});musOn=true;mus.cur="gpl";mus.gtr="gpl";gmSave();renderGymMus();
+  try{if("mediaSession" in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:gName(gpl[gplI]),artist:"Гибкая сила · зал"});
+    navigator.mediaSession.setActionHandler("nexttrack",()=>gplPlay(gplI+1));navigator.mediaSession.setActionHandler("previoustrack",()=>gplPlay(gplI-1))}}catch(e){}}
+const GEXT=[["Spotify","https://open.spotify.com/search/phonk%20gym"],["YouTube Music","https://music.youtube.com/search?q=phonk+gym+motivation"],["Apple Music","https://music.apple.com/search?term=phonk%20gym"]];
+function renderGymMus(){const el=$("gyMus");if(!el)return;const cur=musOn?mus.cur:(extAudio?"ext":"off"),
+  lbl=cur==="gpl"&&gpl[gplI]?gName(gpl[gplI]):cur==="ext"?"из другого приложения":(GTR.find(x=>x[0]===cur)||[0,"выкл"])[1];
+  el.innerHTML=`<details class="gmus" id="gmD"${gmOpen?" open":""}><summary><span class="gml">♪ Музыка для зала</span><span class="gmc">${esc(lbl)}</span></summary>
+   <div class="gmt">${GTR.map(([k,n])=>`<button data-gm="${k}" aria-pressed="${k==="off"?cur==="off":cur===k}">${n}</button>`).join("")}</div>
+   <p class="sub">Биты в стиле фонка и мотивации создаются прямо в приложении и работают без интернета.</p>
+   <h4>Мои треки</h4>
+   ${gpl.length?`<div class="gpl">${gpl.map((x,i)=>`<div class="gpi${cur==="gpl"&&i===gplI?" on":""}"><button data-gp="${i}">${cur==="gpl"&&i===gplI?"▶ ":""}${esc(gName(x))}</button><button data-gx="${i}" aria-label="Удалить трек ${esc(gName(x))}">×</button></div>`).join("")}</div>
+    ${cur==="gpl"?`<div class="gmt"><button data-gn="-1" aria-label="Предыдущий">⏮</button><button data-gn="0" aria-label="Пауза или play">${gplEl&&!gplEl.paused?"⏸":"▶"}</button><button data-gn="1" aria-label="Следующий">⏭</button></div>`:""}`:`<p class="sub">Загрузи свои любимые треки — они сохранятся в приложении и будут играть по очереди, даже при выключенном экране.</p>`}
+   <button class="gadd" data-ga="1">+ Добавить свои треки</button>
+   <label class="vol">Громкость <input type="range" min="0" max="1" step="0.05" value="${mus.vol}" id="gmVol" aria-label="Громкость музыки"></label>
+   <h4>Слушать в другом приложении</h4>
+   <div class="gext">${GEXT.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener" data-ge="1">${n}</a>`).join("")}</div>
+   <p class="sub">${extAudio?"Режим включён: приложение не будет перебивать музыку из Spotify или Apple Music.":"Откроется подборка фонка в выбранном приложении. Музыка оттуда будет играть, а приложение не станет её перебивать."}</p></details>`;
+  $("gmD").ontoggle=()=>{gmOpen=$("gmD").open}}
+document.addEventListener("click",e=>{const b=e.target.closest(".gmus [data-gm],.gmus [data-gp],.gmus [data-gx],.gmus [data-gn],.gmus [data-ga],.gmus [data-ge]");if(!b)return;
+  if(b.dataset.ge){musStop();extAudio=true;gmSave();try{if(navigator.audioSession)navigator.audioSession.type="ambient"}catch(x){}if(silentEl)try{silentEl.pause()}catch(x){}renderGymMus();return}
+  if(b.dataset.ga){gplInput.click();return}
+  if(b.dataset.gm){const k=b.dataset.gm;extAudio=false;if(k==="off"){musStop();mus.gtr="off"}else{mus.gtr=k;unlockAudio();musPlay(k)}gmSave();renderGymMus();return}
+  if(b.dataset.gp){extAudio=false;gplPlay(+b.dataset.gp);return}
+  if(b.dataset.gx){const i=+b.dataset.gx,playing=mus.cur==="gpl"&&i===gplI;URL.revokeObjectURL(gpl[i].url);gpl.splice(i,1);gplSave();if(playing){musStop();if(gpl.length)gplPlay(i)}else if(i<gplI)gplI--;renderGymMus();return}
+  if(b.dataset.gn){const n=+b.dataset.gn;if(n)gplPlay(gplI+n);else if(gplEl){if(gplEl.paused){gplEl.play().catch(()=>{});musOn=true;mus.cur="gpl"}else{gplEl.pause();musOn=false}renderGymMus()}}});
+document.addEventListener("input",e=>{if(e.target.id!=="gmVol")return;mus.vol=+e.target.value;musSave();if(mus.master)mus.master.gain.setTargetAtTime(mus.vol*.9,ac.currentTime,.1);if(gplEl)gplEl.volume=mus.vol});
+gplLoad();
+
 
 let chestsAtStart=0;
 function start(d){chestsAtStart=S.g?S.g.chests:0;ownUnlock();d={...d,steps:d.steps.map(x=>({...x,s:sc(x)}))};day=d;idx=0;shown="";paused=false;beep(660,.15);if(mus.tr!=="off"&&!musOn)musPlay();renderMusic();$("pl").classList.add("on");$("ctl").style.display="";document.body.style.overflow="hidden";wake(true);load();clearInterval(tick);tick=setInterval(step,1000)}
@@ -2334,7 +2436,7 @@ function gIco(g,sz){sz=sz||40;const c=GG[g]||"#a8a29a",back=g==="Спина"||g=
   const H=GSH[g]||"";
   return `<svg viewBox="0 0 40 60" width="${sz*2/3}" height="${sz}" aria-hidden="true"><g fill="currentColor" opacity=".28"><circle cx="20" cy="7" r="5"/><path d="M11,14 Q20,11.5 29,14 L27.5,34 L12.5,34Z"/><rect x="5" y="15" width="5" height="11" rx="2.5"/><rect x="30" y="15" width="5" height="11" rx="2.5"/><rect x="4.5" y="26.5" width="4.5" height="11" rx="2.2"/><rect x="31" y="26.5" width="4.5" height="11" rx="2.2"/><rect x="12" y="34" width="7" height="13.5" rx="3"/><rect x="21" y="34" width="7" height="13.5" rx="3"/><rect x="12.8" y="48" width="5.4" height="10" rx="2.7"/><rect x="21.8" y="48" width="5.4" height="10" rx="2.7"/></g>${back?`<path d="M20,14 V33" stroke="var(--bg)" stroke-width="1.2"/>`:`<path d="M17,10 Q20,12 23,10" stroke="var(--bg)" stroke-width="1" fill="none" opacity=".6"/>`}<g fill="${c}">${H}</g></svg>`}
 function gymToday(){
-  const el=$("gyT");if(!el)return;if(!S.gsch){S.gsch=JSON.parse(JSON.stringify(GSCH0))}
+  const el=$("gyT");if(!el)return;try{renderGymMus()}catch(e){}if(!S.gsch){S.gsch=JSON.parse(JSON.stringify(GSCH0))}
   const w=gW(gCur),pl=gPlan(gCur),td=ymd(new Date()),g=gAddG||pl[0]||"Грудь";gAddG=g;
   const wk=new Date();wk.setDate(wk.getDate()-(wk.getDay()+6)%7);const ws=ymd(wk);let vol=0;
   gDates().filter(d=>d>=ws).forEach(d=>S.gym[d].ex.forEach(e=>e.s.forEach(s=>vol+=gNum(s.w)*gNum(s.r))));
