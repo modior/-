@@ -438,7 +438,7 @@ body{padding-bottom:calc(env(safe-area-inset-bottom) + 76px)}
 .gys button{background:var(--chip);font-size:20px;font-weight:800}
 .gyadd{width:100%;margin-top:10px;background:var(--chip);font-weight:800}
 .gpr{display:inline-block;background:var(--acc);color:#fff;font-size:12px;font-weight:800;padding:2px 8px;border-radius:6px;margin-left:6px;vertical-align:middle}
-.gyl button{display:block;width:100%;text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);border-radius:0;background:none;font-weight:600}.gyl button:last-child{border:0}
+.gyli{display:flex;align-items:center;border-bottom:1px solid var(--line)}.gyli:last-child{border:0}.gyl .gya{flex:1;text-align:left;padding:10px 12px;background:none;font-weight:600;border-radius:0}.gyl .gya:disabled{opacity:.6;cursor:default}.gyl small{color:var(--mut);font-weight:600;font-size:13px;margin-left:6px}.gyx{min-width:44px;background:none;color:var(--mut);font-size:20px}
 .gyok{display:flex;flex-direction:column;gap:4px;background:var(--okbg);border:1px solid var(--ok);border-radius:16px;padding:12px;margin-bottom:12px}.gyok b{color:var(--ok);font-size:18px}.gyok span{color:var(--mut);font-size:14px}
 .gyempty{text-align:center;color:var(--mut);padding:22px 8px}
 .gpr[hidden]{display:none}
@@ -2275,7 +2275,7 @@ function gymToday(){
   const w=gW(gCur),pl=gPlan(gCur),td=ymd(new Date()),g=gAddG||pl[0]||"Грудь";gAddG=g;
   const wk=new Date();wk.setDate(wk.getDate()-(wk.getDay()+6)%7);const ws=ymd(wk);let vol=0;
   gDates().filter(d=>d>=ws).forEach(d=>S.gym[d].ex.forEach(e=>e.s.forEach(s=>vol+=gNum(s.w)*gNum(s.r))));
-  const lib=[...(GLIB[g]||[]),...((S.gcust||{})[g]||[])].filter(n=>!w.ex.some(e=>e.n===n));
+  const lib=(GLIB[g]||[]).map(n=>({n,c:0})).concat(((S.gcust||{})[g]||[]).map(n=>({n,c:1})));
   const groups=[...pl,...Object.keys(GG).filter(x=>!pl.includes(x))];
   el.innerHTML=`   <div class="stats"><div class="st"><b>${streak()}</b><span>дней подряд</span></div><div class="st"><b>${gymFin().length}</b><span>тренировок</span></div><div class="st"><b>${Math.round(vol).toLocaleString("ru-RU")}</b><span>кг за неделю</span></div></div>
    <div class="gyc gyd"><div class="gyrow"><button class="gyic" data-a="day" data-v="-1" aria-label="Предыдущий день">‹</button><div class="gysp"><h2>${gCur===td?"Сегодня, ":""}${gNice(gCur)}</h2><p>${GWDF[gWd(gCur)]} · ${pl.length?"по плану: "+pl.join(", "):"по плану отдых"}</p></div><button class="gyic" data-a="day" data-v="1" aria-label="Следующий день">›</button></div>
@@ -2289,7 +2289,7 @@ function gymToday(){
     <button class="gyadd" data-a="addset" data-i="${i}">+ Подход</button></div>`}).join("")}
    ${w.ex.length&&!w.fin?`<button class="go" data-a="fin" style="width:100%;margin-bottom:12px">Завершить тренировку · +10 монет</button>`:""}
    <div class="gyc"><h3 style="font-size:22px">Добавить упражнение</h3><div class="gchs" style="margin:10px 0">${groups.map(x=>gChip(x,x===g,`data-a="g" data-v="${x}"`)).join("")}</div>
-    <div class="gyl">${lib.map(n=>`<button data-a="add" data-v="${esc(n)}">+ ${esc(n)}</button>`).join("")||'<p class="sub">Все упражнения группы уже добавлены</p>'}</div>
+    <div class="gyl">${lib.map(({n,c})=>{const on=w.ex.some(e=>e.n===n);return `<div class="gyli"><button class="gya" data-a="add" data-v="${esc(n)}"${on?" disabled":""}>${on?"✓":"+"} ${esc(n)}${c?"<small>своё</small>":""}${on?"<small>в тренировке</small>":""}</button>${c?`<button class="gyx" data-a="delc" data-v="${esc(n)}" aria-label="Убрать «${esc(n)}» из списка">×</button>`:""}</div>`}).join("")}</div>
     <form class="srch" id="gyCust" style="margin-top:10px"><input class="tin" id="gyCn" maxlength="60" placeholder="Своё упражнение (${esc(g)})" aria-label="Своё упражнение"><button>Добавить</button></form></div>`;
   const pc=$("petc");if(pc&&$("gyPet"))$("gyPet").append(pc);
   if(typeof renderPet==="function")renderPet();
@@ -2305,6 +2305,7 @@ function gymFinish(){const w=gW(gCur);if(w.fin)return;if(!gHasSets(w)){toastMsg(
   else if(a==="delex"){gW(gCur).ex.splice(i,1);save();gymToday()}
   else if(a==="addset"){const s=gW(gCur).ex[i].s,l=s[s.length-1]||{w:"",r:""};s.push({w:l.w,r:l.r});save();gymToday();const ins=r.querySelectorAll(`[data-i="${i}"][data-f="w"]`);if(ins.length)ins[ins.length-1].focus()}
   else if(a==="delset"){const ex=gW(gCur).ex,s=ex[i].s;s.splice(j,1);if(!s.length)ex.splice(i,1);save();gymToday()}
+  else if(a==="delc"){const c=(S.gcust||{})[gAddG]||[],k=c.indexOf(v);if(k>=0){c.splice(k,1);save();gymToday();toastMsg("Убрано из списка, записи тренировок остались")}}
   else if(a==="fin")gymFinish()});
  r.addEventListener("input",ev=>{const t=ev.target;
   if(t.id==="gyDate"){if(t.value){gCur=t.value;gAddG=null;gymToday()}return}
