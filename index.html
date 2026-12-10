@@ -61,8 +61,8 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 body{padding-bottom:calc(env(safe-area-inset-bottom) + 76px)}
 .nav{position:fixed;left:0;right:0;bottom:0;z-index:5;grid-template-columns:repeat(5,minmax(0,1fr))!important;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:6px max(env(safe-area-inset-left),8px,calc((100vw - 760px)/2)) calc(env(safe-area-inset-bottom) + 6px) max(env(safe-area-inset-right),8px,calc((100vw - 760px)/2))}
 .nav a{display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--mut);text-decoration:none;font-size:12px;font-weight:700;min-height:48px;justify-content:center;border-radius:12px}
-.nav a svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.nav a[aria-current=page]{color:var(--ink)}.nav a[aria-current=page] svg{stroke:var(--accd)}
+.nav a svg{width:24px;height:24px;padding:4px 16px;box-sizing:content-box;border-radius:99px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:background .2s}
+.nav a[aria-current=page]{color:var(--ink)}.nav a[aria-current=page] svg{stroke:var(--accd);background:color-mix(in srgb,var(--acc) 18%,transparent)}
 .nav a:focus-visible{outline:3px solid var(--acc)}
 </style>
 <svg width="0" height="0" style="position:absolute"><symbol id="dbI" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></g></symbol></svg>
@@ -295,7 +295,7 @@ body{padding-bottom:calc(env(safe-area-inset-bottom) + 76px)}
 .chf{display:grid;grid-template-columns:minmax(0,1fr) 52px;gap:8px;margin-top:8px}.chf input{font:inherit;font-size:16px;min-height:48px;border-radius:24px;border:1px solid var(--line);background:var(--pan);color:var(--ink);padding:0 16px}.chf button{border-radius:50%;background:var(--acc);color:#fff;font-size:18px}
 .pbgg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0}.pbgt{background:var(--pan);border:2px solid var(--line);border-radius:16px;padding:6px;display:flex;flex-direction:column;gap:3px;text-align:left;min-height:0}
 .pbgt.on{border-color:var(--ok)}.pbgp{height:64px;border-radius:10px;overflow:hidden;position:relative}.pbgp .pbgs{width:100%;height:100%;display:block}.pbgt b{font-size:13px}.pbgt span{font-size:12px;color:var(--mut);display:flex;align-items:center;gap:4px}
-.nav a{position:relative}.nav a.dot::after{content:"";position:absolute;top:4px;left:calc(50% + 8px);width:9px;height:9px;border-radius:50%;background:#e5484d}
+.nav a{position:relative}.nav a.dot::after{content:"";position:absolute;top:4px;left:calc(50% + 12px);width:9px;height:9px;border-radius:50%;background:#e5484d}
 
 .lockd{background:#1d2a22;border:1px solid #2f5a40;border-radius:14px;padding:12px;margin:10px 0;display:flex;flex-direction:column;gap:4px}.lockd b{color:#7fe0a4}.lockd span{color:var(--mut);font-size:14px}
 .go:disabled{opacity:.45}
@@ -461,11 +461,11 @@ button:disabled{opacity:.6}
 <div id="boot" style="position:fixed;inset:0;z-index:50;background:#111110;display:none;place-items:center;color:#9d958a;font:600 16px Archivo,system-ui,sans-serif">Загружаю прогресс…</div>
 <div id="cloudNew" hidden style="position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top) + 10px);z-index:45;background:#14291c;border:1px solid #3dbb72;color:#e9f7ee;border-radius:14px;padding:12px;font:600 15px Archivo,system-ui,sans-serif">В облаке есть более свежий прогресс. <a href="#today" onclick="location.reload();return false" style="color:#3dbb72">Загрузить</a></div>
 <nav class="nav" aria-label="Разделы">
-  <a href="#today" data-t="today"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>Сегодня</a>
-  <a href="#program" data-t="program"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Программа</a>
-  <a href="#poses" data-t="poses"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path d="M12 8v6M7 11l5 1 5-1M9 21l3-7 3 7"/></svg>Тело</a>
-  <a href="#arena" data-t="arena"><svg viewBox="0 0 24 24"><path d="M14.5 3H21v6.5L10 20.5 6 21l.5-4z"/><path d="M4 15l5 5M3 21l3-3"/></svg>Арена</a>
-  <a href="#profile" data-t="profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4-6.5 8-6.5s7 2 8 6.5"/></svg>Профиль</a>
+  <a href="#today" data-t="today"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5c1.9 2 2.9 4.4 2.9 7s-1 5-2.9 6.5c-1.9-1.5-2.9-3.9-2.9-6.5s1-5 2.9-7z"/><path d="M8.6 9.3C6.5 9.1 4.6 9.7 3 11c.7 3.8 4 6.7 9 7"/><path d="M15.4 9.3c2.1-.2 4 .4 5.6 1.7-.7 3.8-4 6.7-9 7"/><path d="M6 21h12"/></svg>Сегодня</a>
+  <a href="#program" data-t="program"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M9 15.2l2 2 4-4"/></svg>Программа</a>
+  <a href="#poses" data-t="poses"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.3" r="2"/><path d="M5 3.5l4.5 5h5L19 3.5"/><path d="M9.5 8.5l.8 5.5h3.4l.8-5.5"/><path d="M10.3 14l-2 7M13.7 14l2 7"/></svg>Тело</a>
+  <a href="#arena" data-t="arena"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6M16 16l4 4M19 21l2-2"/><path d="M14.5 6.5L18 3h3v3l-3.5 3.5"/><path d="M5 14l4 4M7 17l-3 3M3 19l2 2"/></svg>Арена</a>
+  <a href="#profile" data-t="profile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.3"/><circle cx="12" cy="10" r="3.2"/><path d="M6.3 18.5a7 7 0 0 1 11.4 0"/></svg>Профиль</a>
 </nav>
 
 <style>
@@ -1681,8 +1681,9 @@ function renderArena(){
     ${nodes.map(([x,y],i)=>{const done=i<prog,lk=i===prog&&lockLeft()&&G.lock.w===w&&G.lock.i===i,cur=i===prog&&!lk,boss=i===5,r=boss?20:14;
       return `<g class="node${cur?" cur":""}" data-n="${i}" style="cursor:${done||cur?"pointer":"default"}"><circle cx="${x}" cy="${y}" r="${r+4}" fill="#000" opacity=".25"/><circle cx="${x}" cy="${y}" r="${r}" fill="${done?"#3dbb72":cur?"#ef6a3c":lk?"#8a3a3a":"#5a544c"}" stroke="#fff" stroke-width="2.5"/>
        ${boss?`<path d="M${x-9},${y+4} L${x-9},${y-6} L${x-4},${y-1} L${x},${y-8} L${x+4},${y-1} L${x+9},${y-6} L${x+9},${y+4}Z" fill="#fff"/>`:done?`<path d="M${x-6},${y} l4,4 l8,-8" stroke="#fff" stroke-width="3" fill="none"/>`:`<text x="${x}" y="${y+5}" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">${i+1}</text>`}</g>`}).join("")}</svg></div>
-   <p class="sub">${prog>=6?"Мир пройден! Можно переигрывать бои за монеты.":lockLeft()&&G.lock.w===w&&G.lock.i===prog?`🔒 ${esc(G.lock.name)}: реванш через ${Math.ceil(lockLeft()/60000)} мин или после короткой тренировки.`:`Следующий бой: ${prog===5?"БОСС — "+W.boss[1]:W.en[prog][1]}. Нажми на оранжевую точку.`}</p>`;
-  renderTB();
+   <p class="sub">${prog>=6?"Мир пройден! Можно переигрывать бои за монеты.":lockLeft()&&G.lock.w===w&&G.lock.i===prog?`🔒 ${esc(G.lock.name)}: реванш через ${Math.ceil(lockLeft()/60000)} мин или после короткой тренировки.`:`Следующий бой: ${prog===5?"БОСС — "+W.boss[1]:W.en[prog][1]}. Нажми на оранжевую точку.`}</p>
+   <h3 class="lh">Рейтинг игроков</h3>${SOCB?(myName()?`<div id="lbx"></div>`:`<p class="sub">Укажи имя в «Профиле», чтобы попасть в рейтинг.</p>`):`<p class="sub">${typeof window.firebase!=="undefined"?"Войди в аккаунт, чтобы соревноваться в рейтинге недели и месяца.":"Рейтинг работает в версии на сайте с аккаунтом."}</p>`}`;
+  renderTB();if($("lbx"))renderLB();
   if($("openCh"))$("openCh").onclick=()=>openChest();
   $("gShop").onclick=()=>openForge();$("gInv").onclick=()=>openInv();
   el.querySelectorAll(".slot").forEach(b=>b.onclick=()=>openInv(b.dataset.slot));
@@ -2049,7 +2050,6 @@ function renderProfile(){
   el.innerHTML=`<h2 class="ph">Профиль</h2>${hero(me,true)}
    ${S.av?"":`<button class="go" id="avNew" style="width:100%;margin-top:10px">Создать аватар</button>`}
    ${statRow(me)}
-   ${SOCB&&myName()?`<h3 class="lh">Рейтинг игроков</h3><div id="lbx"></div>`:""}
    ${SOCB?`<h3 class="lh">Друзья</h3>${myName()?"":`<p class="sub">Сначала укажи своё имя — по нему друзья найдут тебя.</p>`}
     <div class="ftabs" id="frTabs" role="group"><button data-t="fr" aria-pressed="${frTab==="fr"}">Друзья${lists?" · "+lists.fr.length:""}</button><button data-t="req" aria-pressed="${frTab==="req"}">Заявки${lists&&lists.req.length?` <i class="cnt">${lists.req.length}</i>`:""}</button><button data-t="out" aria-pressed="${frTab==="out"}">Отправленные</button></div>
     <div class="ulist" id="fList">${!lists?`<p class="sub">Загружаю…</p>`:lists[frTab].length?lists[frTab].map(d=>uRow(d)).join(""):`<p class="sub">${frTab==="fr"?"Пока нет друзей. Найди их по имени ниже — когда друг примет заявку, сможете переписываться и устраивать бои питомцев.":frTab==="req"?"Новых заявок нет.":"Ты пока никому не отправлял заявок."}</p>`}</div>
@@ -2064,7 +2064,6 @@ function renderProfile(){
     $("nmI").focus();$("nmOk").onclick=()=>{const v=$("nmI").value.trim().replace(/\s+/g," ");if(v.length<2){$("nmM").textContent="Минимум 2 буквы.";return}S.nick=v;save();sheetClose();renderProfile()}};
   if($("socIn"))$("socIn").onclick=async()=>{const u=await window.__showAuth(false);if(u){try{localStorage.removeItem(KEY0+"-guest")}catch(e){}location.reload()}};
   if(!SOCB)return;
-  renderLB();
   if(!SOCD)loadSoc().then(()=>{if($("t-profile").classList.contains("on"))renderProfile()});
   el.querySelectorAll("#frTabs button").forEach(b=>b.onclick=()=>{frTab=b.dataset.t;renderProfile()});
   if(lists)bindRows($("fList"),lists[frTab],renderProfile);
