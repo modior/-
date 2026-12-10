@@ -1317,9 +1317,28 @@ function openMode(){$("ob").classList.add("on");document.body.style.overflow="hi
   $("obw").innerHTML=`<h2>Для чего тебе приложение?</h2><p class="hint">Арена, питомцы, монеты и профиль с друзьями есть в обоих вариантах. Режим можно поменять в любой момент во вкладке «Профиль».</p>
    <div class="opts"><button class="opt" id="mdY">Йога и растяжка<small>программа на 4 недели с таймером поз и силовыми без инвентаря</small></button><button class="opt" id="mdG">Дневник зала<small>расписание по группам мышц, подходы, веса и прогресс по упражнениям</small></button></div>`;
   $("mdY").onclick=openSurvey;
-  $("mdG").onclick=()=>{$("obw").innerHTML=`<h2>Твой пол?</h2><p class="hint">От этого зависит начальный вид аватара.</p><div class="opts"><button class="opt" data-sx="m">Мужской</button><button class="opt" data-sx="f">Женский</button></div><div class="obn"><button id="obp">Назад</button></div>`;
-    $("obp").onclick=openMode;
-    $("obw").querySelectorAll("[data-sx]").forEach(b=>b.onclick=()=>{S.prof={mode:"gym",sex:b.dataset.sx,cycle:1,created:ymd(new Date())};if(!S.gsch)S.gsch={0:["Грудь","Трицепс"],2:["Спина","Бицепс"],4:["Ноги","Плечи"]};S.done=S.done||{};save();cloudFlush().then(()=>location.reload())})}}
+  $("mdG").onclick=()=>gymSurvey()}
+let GA=null,gq=0;
+function gymSurvey(){$("ob").classList.add("on");document.body.style.overflow="hidden";GA={sex:(PROF&&PROF.sex)||null,days:[1,0,1,0,1,0,0],sch:{0:["Грудь","Трицепс"],2:["Спина","Бицепс"],4:["Ноги","Плечи"]}};gq=0;drawGym()}
+function drawGym(){
+  const GR=["Грудь","Спина","Ноги","Плечи","Бицепс","Трицепс","Пресс","Кардио"],WF=["Понедельник","Вторник","Среда","Четверг","Пятница","Суббота","Воскресенье"],on=GA.days.map((v,i)=>v?i:-1).filter(i=>i>=0);
+  const ok=gq===0?!!GA.sex:gq===1?on.length>=1:gq===2?on.every(i=>(GA.sch[i]||[]).length):true;let b="";
+  if(gq===0)b=`<h2>Твой пол?</h2><p class="hint">От этого зависит начальный вид аватара.</p><div class="opts g2"><button class="opt" data-sx="m" aria-pressed="${GA.sex==="m"}">Мужской</button><button class="opt" data-sx="f" aria-pressed="${GA.sex==="f"}">Женский</button></div>`;
+  else if(gq===1)b=`<h2>В какие дни ходишь в зал?</h2><p class="hint">Остальные дни будут днями отдыха. Поменять можно потом во вкладке «Расписание».</p><div class="opts g7">${WD.map((n,i)=>`<button class="opt" data-d="${i}" aria-pressed="${!!GA.days[i]}">${n}</button>`).join("")}</div><p class="hint">Выбрано: ${on.length} в неделю</p>`;
+  else if(gq===2)b=`<h2>Какие группы мышц в какой день?</h2><p class="hint">Отметь для каждого дня одну или несколько групп.</p>${on.map(i=>`<div class="gwk"><b>${WF[i]}</b><div class="gchs">${GR.map(g=>`<button class="gch${(GA.sch[i]||[]).includes(g)?" on":""}" style="--c:${GG[g]}" data-gd="${i}" data-g="${g}"><i></i>${g}</button>`).join("")}</div></div>`).join("")}`;
+  else b=`<h2>Твоё расписание готово</h2><p class="hint">В дни тренировок приложение покажет нужные группы мышц. Записывай подходы и вес — питомец будет расти, а в «Прогрессе» появятся графики.</p><div class="sumr"><div><span>Пол</span><b>${GA.sex==="f"?"Женский":"Мужской"}</b></div>${on.map(i=>`<div><span>${WF[i]}</span><b>${GA.sch[i].join(", ")}</b></div>`).join("")}<div><span>В неделю</span><b>${on.length} ${on.length===1?"тренировка":on.length<5?"тренировки":"тренировок"}</b></div></div>`;
+  $("obw").innerHTML=`<div class="obt"><span>${gq<3?"Вопрос "+(gq+1)+" из 3":"Готово"}</span>${PROF?'<button class="x" id="obx" aria-label="Закрыть" style="background:var(--chip)">×</button>':""}</div><div class="obb"><i style="width:${(gq+1)/4*100}%"></i></div>${b}
+   <div class="obn"><button id="obp">Назад</button><button class="nx" id="obnx" ${ok?"":"disabled"}>${gq<3?"Далее":"Начать"}</button></div>`;
+  $("ob").scrollTo(0,0);
+  if($("obx"))$("obx").onclick=closeSurvey;
+  $("obp").onclick=()=>{if(gq===0){PROF?closeSurvey():openMode()}else{gq--;drawGym()}};
+  $("obnx").onclick=()=>{if(!ok)return;if(gq<3){gq++;drawGym();return}
+    const sch={};on.forEach(i=>sch[i]=GA.sch[i].slice());S.gsch=sch;
+    const P0=PROF||{};S.prof=Object.assign(P0,{mode:"gym",sex:GA.sex,cycle:P0.cycle||1,created:P0.created||ymd(new Date())});S.done=S.done||{};save();cloudFlush().then(()=>location.reload())};
+  $("obw").querySelectorAll("[data-sx]").forEach(x=>x.onclick=()=>{GA.sex=x.dataset.sx;drawGym()});
+  $("obw").querySelectorAll("[data-d]").forEach(x=>x.onclick=()=>{const d=+x.dataset.d;GA.days[d]=GA.days[d]?0:1;drawGym()});
+  $("obw").querySelectorAll("[data-gd]").forEach(x=>x.onclick=()=>{const d=x.dataset.gd,a=GA.sch[d]||(GA.sch[d]=[]),k=a.indexOf(x.dataset.g);k<0?a.push(x.dataset.g):a.splice(k,1);drawGym()});
+}
 if(!PROF)openMode();
 
 /* ---- мотивация дня ---- */
@@ -2355,6 +2374,7 @@ function gymProg(){
   gRO=new ResizeObserver(draw);gRO.observe(s);
 }
 function setMode(m){
+  if(m==="gym"&&!GYM()&&!S.gsch){gymSurvey();return}
   if(m==="gym"&&!GYM()){PROF.mode="gym";S.prof=PROF;if(!S.gsch)S.gsch=JSON.parse(JSON.stringify(GSCH0));save();cloudFlush().then(()=>location.reload())}
   else if(m==="yoga"&&GYM()){if(PROF.focus){PROF.mode="yoga";S.prof=PROF;save();cloudFlush().then(()=>location.reload())}else openSurvey()}
 }
