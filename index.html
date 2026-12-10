@@ -441,6 +441,41 @@ body{padding-bottom:calc(env(safe-area-inset-bottom) + 76px)}
 .gyli{display:flex;align-items:center;border-bottom:1px solid var(--line)}.gyli:last-child{border:0}.gyl .gya{flex:1;text-align:left;padding:10px 12px;background:none;font-weight:600;border-radius:0}.gyl .gya:disabled{opacity:.6;cursor:default}.gyl small{color:var(--mut);font-weight:600;font-size:13px;margin-left:6px}.gyx{min-width:44px;background:none;color:var(--mut);font-size:20px}
 .gyok{display:flex;flex-direction:column;gap:4px;background:var(--okbg);border:1px solid var(--ok);border-radius:16px;padding:12px;margin-bottom:12px}.gyok b{color:var(--ok);font-size:18px}.gyok span{color:var(--mut);font-size:14px}
 .gyempty{text-align:center;color:var(--mut);padding:22px 8px}
+.hi{position:fixed;inset:0;z-index:45;display:none;overflow:hidden;color:#f6f1ea;font-family:inherit}
+.hi.on{display:block;animation:hiIn .45s ease both}.hi.out{animation:hiOut .5s ease both}
+@keyframes hiIn{from{opacity:0}}@keyframes hiOut{to{opacity:0;transform:scale(1.04)}}
+.hibg{position:absolute;inset:-20%;background:radial-gradient(60% 45% at 50% 32%,#ef6a3c55,transparent 70%),radial-gradient(70% 60% at 15% 90%,#3dbb7233,transparent 70%),radial-gradient(70% 60% at 90% 85%,#a35cf044,transparent 70%),linear-gradient(170deg,#1d1226,#0f1418 55%,#0c0b0a);animation:hiBg 14s ease-in-out infinite alternate}
+@keyframes hiBg{to{transform:translate3d(-4%,3%,0) scale(1.06)}}
+.hibg i{position:absolute;bottom:-10px;width:6px;height:6px;border-radius:50%;background:#ffd9a8;opacity:0;transform:scale(var(--s));box-shadow:0 0 10px #ffb070;animation:hiSp linear infinite}
+@keyframes hiSp{10%{opacity:.8}80%{opacity:.5}to{opacity:0;transform:translateY(-105vh) scale(var(--s))}}
+.hiw{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:calc(env(safe-area-inset-top) + 16px) 18px calc(env(safe-area-inset-bottom) + 18px);max-width:520px;margin:0 auto}
+.hibub{position:relative;background:#fffaf3;color:#1d1b18;border-radius:22px;padding:14px 18px;min-height:76px;width:min(100%,360px);box-shadow:0 10px 30px #0006;display:flex;flex-direction:column;gap:2px;animation:hiPop .5s .25s cubic-bezier(.2,1.4,.4,1) both}
+.hibub::after{content:"";position:absolute;left:50%;bottom:-10px;margin-left:-10px;border:10px solid transparent;border-bottom:0;border-top-color:#fffaf3}
+.hibub b{font-size:19px;line-height:1.25;min-height:1.25em}.hibub span{font-size:16px;color:#5f574d;min-height:1.3em}
+@keyframes hiPop{from{opacity:0;transform:scale(.6) translateY(20px)}}
+.hipet{position:relative;width:min(58vw,250px);aspect-ratio:1;background:none;padding:0;min-height:0;border-radius:50%;animation:hiRise .7s .1s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes hiRise{from{opacity:0;transform:translateY(60px) scale(.7)}}
+.higlow{position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle,#ffcf8a55,#ef6a3c22 55%,transparent 70%);animation:hiGlow 3s ease-in-out infinite}
+@keyframes hiGlow{50%{transform:scale(1.1);opacity:.7}}
+.hisv{position:absolute;inset:0;display:block;animation:hiBob 2.6s ease-in-out infinite}.hisv svg{width:100%;height:100%;display:block;transform:scale(1.3);transform-origin:50% 75%}
+@keyframes hiBob{50%{transform:translateY(-12px) rotate(-1.5deg)}}
+.hipet.egg .hisv{animation:hiWob 1.6s ease-in-out infinite;transform-origin:50% 90%}@keyframes hiWob{25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+.hish{position:absolute;left:28%;right:28%;bottom:6%;height:7%;border-radius:50%;background:#0008;filter:blur(4px);animation:hiSh 2.6s ease-in-out infinite}@keyframes hiSh{50%{transform:scaleX(.8);opacity:.6}}
+.hipet.jump .hisv{animation:hiJump .6s cubic-bezier(.3,1.6,.5,1)}@keyframes hiJump{40%{transform:translateY(-40px) scale(1.06,.95)}70%{transform:translateY(0) scale(1.05,.92)}}
+.hiheart{position:absolute;top:20%;font-size:28px;pointer-events:none;animation:hiHeart 1.2s ease-out forwards}@keyframes hiHeart{to{transform:translateY(-90px) scale(1.4);opacity:0}}
+.hinm{font-weight:800;font-size:16px;color:#e9dfd2;text-shadow:0 1px 4px #000;animation:hiPop .5s .4s both}.hinm span{color:#ffc58a}
+.hich{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;margin-top:8px}
+.hic{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:14px 14px 16px;border-radius:22px;min-height:0;color:#fff;border:1px solid #ffffff26;opacity:0;transform:translateY(30px);transition:transform .25s,box-shadow .25s}
+.hi.ready .hic{animation:hiCard .55s cubic-bezier(.2,1.2,.4,1) forwards}.hi.ready .hic.g{animation-delay:.12s}
+@keyframes hiCard{to{opacity:1;transform:none}}
+.hic.y{background:linear-gradient(150deg,#3dbb72,#1f7a5a 70%,#155a44)}.hic.g{background:linear-gradient(150deg,#ef6a3c,#b8401e 70%,#8a2e14)}
+.hic:active{transform:scale(.96)}.hic.pick{transform:scale(1.06)!important;box-shadow:0 0 0 3px #fff,0 16px 40px #0008}
+.hic.prev::before{content:"в прошлый раз";position:absolute;top:10px;right:10px;font-size:10px;font-weight:800;background:#0000004d;padding:3px 7px;border-radius:99px}
+.hii{width:46px;height:46px;border-radius:14px;background:#ffffff2e;display:grid;place-items:center;margin-bottom:4px}.hii svg{width:28px;height:28px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.hic b{font-size:22px;line-height:1.1}.hic small{font-size:13px;line-height:1.3;opacity:.9}.hic em{font-style:normal;font-size:12px;font-weight:700;background:#0000003a;border-radius:8px;padding:4px 7px;margin-top:4px}
+@media (max-height:700px){.hipet{width:min(44vw,190px)}.hic small{display:none}}
+@media (prefers-reduced-motion:reduce){.hi *{animation-duration:.01s!important;animation-iteration-count:1!important}}
+
 .gmus{background:var(--pan);border:1px solid var(--line);border-radius:18px;padding:0 14px;margin:0 0 12px}
 .gmus summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;cursor:pointer}.gmus summary::-webkit-details-marker{display:none}
 .gml{font-weight:800}.gmc{color:var(--acc);font-weight:700;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:55%}
@@ -511,6 +546,7 @@ button:disabled{opacity:.6}
 </style>
 <div class="auth" id="auth" role="dialog" aria-modal="true" aria-label="Вход"></div>
 <div class="sh" id="sh"><div class="shc" id="shc" role="dialog" aria-modal="true"></div></div><div class="toast" id="toast"></div><div class="bt" id="bt" role="dialog" aria-modal="true" aria-label="Бой"></div>
+<div id="hi" class="hi" role="dialog" aria-modal="true" aria-label="Привет от питомца"></div>
 <div id="boot" style="position:fixed;inset:0;z-index:50;background:#111110;display:none;place-items:center;color:#9d958a;font:600 16px Archivo,system-ui,sans-serif">Загружаю прогресс…</div>
 <div id="cloudNew" hidden style="position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top) + 10px);z-index:45;background:#14291c;border:1px solid #3dbb72;color:#e9f7ee;border-radius:14px;padding:12px;font:600 15px Archivo,system-ui,sans-serif">В облаке есть более свежий прогресс. <a href="#today" onclick="location.reload();return false" style="color:#3dbb72">Загрузить</a></div>
 <nav class="nav" aria-label="Разделы">
@@ -2044,7 +2080,7 @@ function renderTB(){
 /* ================= ЕЖЕДНЕВНЫЙ БОНУС ================= */
 const DAILY=[[10,0],[15,0],[15,1],[25,0],[30,0],[20,2],[60,1]];
 function dailyCheck(){
-  if(!PROF||!S.pet||$("sh").classList.contains("on")||$("ob").classList.contains("on")||$("pl").classList.contains("on"))return;
+  if(!PROF||!S.pet||$("hi").classList.contains("on")||$("sh").classList.contains("on")||$("ob").classList.contains("on")||$("pl").classList.contains("on"))return;
   const td=ymd(new Date()),y=new Date();y.setDate(y.getDate()-1);const d=S.daily||{d:"",n:0};if(d.d===td)return;
   const n=d.d===ymd(y)?d.n%7+1:1;
   sheet(`<h2>Бонус за вход</h2><p class="hint">Заходи каждый день — награда растёт. Пропустил день — серия начнётся заново.</p>
@@ -2342,6 +2378,44 @@ function applyTheme(){const m=S.theme||"dark",lt=m==="light"||(m==="auto"&&windo
   document.documentElement.dataset.theme=lt?"light":"dark";const mt=document.querySelector('meta[name="theme-color"]');if(mt)mt.content=lt?"#f6f2ec":"#111110"}
 applyTheme();try{matchMedia("(prefers-color-scheme: light)").addEventListener("change",applyTheme)}catch(e){}
 setTimeout(dailyCheck,1600);document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(dailyCheck,800)});
+/* ================= ПРИВЕТСТВИЕ ПИТОМЦА ПРИ ОТКРЫТИИ ================= */
+let hiHiddenAt=0;
+function hiShow(){
+  const el=$("hi");if(!el||!PROF||!S.pet||!S.av)return;
+  if($("ob").classList.contains("on")||$("pl").classList.contains("on")||(typeof BT!=="undefined"&&BT))return;
+  try{sessionStorage.setItem("gs-hi","1")}catch(e){}
+  const p=S.pet,st=petStage(),nm=myName(),h=new Date().getHours(),f=PROF.sex==="f",gym=GYM(),sk=streak();
+  const hello=(h<5?"Доброй ночи":h<12?"Доброе утро":h<18?"Добрый день":"Добрый вечер")+(nm?", "+nm.split(" ")[0]:"")+"!";
+  const ask=`С какой целью ${f?"пришла":"пришёл"} сегодня?`;
+  const td=ymd(new Date()),yd=Object.values(S.done||{}).includes(td),gd=!!(S.gym&&S.gym[td]&&S.gym[td].fin);
+  const yHint=yd?"Сегодня уже сделано ✓":(()=>{try{const d=DAYS.find(x=>!S.done[x.n]);if(!DAYS.length)return "Растяжка и гибкость";return d?"Следующая: день "+d.n:"Программа пройдена"}catch(e){return "Растяжка и гибкость"}})();
+  const gHint=gd?"Сегодня уже записано ✓":(()=>{try{const pl=gPlan(td);return pl&&pl.length?"По плану: "+pl.join(", "):"Подходы, веса, рекорды"}catch(e){return "Подходы, веса, рекорды"}})();
+  const sp=Array.from({length:18},(_,i)=>`<i style="left:${(i*53)%100}%;animation-delay:${(i*.37)%6}s;animation-duration:${6+(i%5)}s;--s:${.5+(i%4)*.25}"></i>`).join("");
+  el.innerHTML=`<div class="hibg">${sp}</div>
+   <div class="hiw">
+    <div class="hibub" role="status"><b id="hiT1"></b><span id="hiT2"></span></div>
+    <button class="hipet${st?"":" egg"}" id="hiPet" aria-label="Погладить питомца"><span class="higlow"></span><span class="hisv">${petSVG(p,st,"happy","",true)}</span><span class="hish"></span></button>
+    <div class="hinm">${esc(st?p.name||SPEC[p.sp].n:"Яйцо "+SPEC[p.sp].n)}${sk?` · <span>🔥 ${sk} ${plural(sk,["день","дня","дней"])} подряд</span>`:""}</div>
+    <div class="hich">
+     <button class="hic y${gym?"":" prev"}" data-hm="yoga"><span class="hii"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5c1.9 2 2.9 4.4 2.9 7s-1 5-2.9 6.5c-1.9-1.5-2.9-3.9-2.9-6.5s1-5 2.9-7z"/><path d="M8.6 9.3C6.5 9.1 4.6 9.7 3 11c.7 3.8 4 6.7 9 7"/><path d="M15.4 9.3c2.1-.2 4 .4 5.6 1.7-.7 3.8-4 6.7-9 7"/><path d="M6 21h12"/></svg></span>
+      <b>Йога</b><small>Гибкость, растяжка, спокойствие</small><em>${esc(yHint)}</em></button>
+     <button class="hic g${gym?" prev":""}" data-hm="gym"><span class="hii"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg></span>
+      <b>Зал</b><small>Дневник: подходы, веса, рекорды</small><em>${esc(gHint)}</em></button>
+    </div>
+   </div>`;
+  el.classList.add("on");document.body.style.overflow="hidden";
+  const type=(id,txt,d)=>new Promise(r=>{const e=$(id);let i=0;const t=setInterval(()=>{if(!e){clearInterval(t);return r()}e.textContent=txt.slice(0,++i);if(i>=txt.length){clearInterval(t);r()}},d)});
+  setTimeout(()=>type("hiT1",hello,32).then(()=>type("hiT2",ask,26)).then(()=>el.classList.add("ready")),550);
+  $("hiPet").onclick=()=>{const b=$("hiPet");b.classList.remove("jump");void b.offsetWidth;b.classList.add("jump");
+    const hrt=document.createElement("span");hrt.className="hiheart";hrt.textContent=["❤","✨","💪","⭐"][Math.floor(Math.random()*4)];hrt.style.left=(35+Math.random()*30)+"%";b.append(hrt);setTimeout(()=>hrt.remove(),1200);try{beep(880,.06)}catch(e){}};
+  el.querySelectorAll("[data-hm]").forEach(b=>b.onclick=()=>{const m=b.dataset.hm;b.classList.add("pick");el.classList.add("out");
+    setTimeout(()=>{el.classList.remove("on","out","ready");el.innerHTML="";document.body.style.overflow="";
+      if((m==="gym")!==GYM())setMode(m);else{location.hash="today";setTimeout(dailyCheck,500)}},520)});
+}
+document.addEventListener("visibilitychange",()=>{if(document.hidden){hiHiddenAt=Date.now();return}
+  if(hiHiddenAt&&Date.now()-hiHiddenAt>30*60e3&&!$("sh").classList.contains("on"))setTimeout(hiShow,300)});
+(()=>{let seen=false;try{seen=!!sessionStorage.getItem("gs-hi")}catch(e){}if(!seen)setTimeout(hiShow,250)})();
+
 /* ================= РЕЙТИНГ: ТОП НЕДЕЛИ И МЕСЯЦА ================= */
 const lbKeys=()=>({w:"w"+wkKey().replace(/-/g,""),m:"m"+ymd(new Date()).slice(0,7).replace("-","")});
 function lbState(){const k=lbKeys();
