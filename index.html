@@ -290,6 +290,7 @@ body{padding-bottom:calc(env(safe-area-inset-bottom) + 76px)}
 .chh{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;margin-bottom:8px}.duelb{background:var(--acc);color:#fff;font-weight:800;min-height:40px;padding:0 12px}
 .msgs{height:min(52vh,460px);overflow-y:auto;display:flex;flex-direction:column;gap:6px;background:#0e0d0c;border-radius:16px;padding:10px}
 .msg{align-self:flex-start;max-width:80%;background:var(--chip);border-radius:16px 16px 16px 4px;padding:8px 12px;font-size:15px;line-height:1.35;white-space:pre-wrap;word-break:break-word}
+.tk{font-weight:900;font-size:12px;letter-spacing:-4px;margin-left:3px;padding-right:4px;opacity:.6}.tk.rd{color:#fff;opacity:1}.duelm .tk.rd{color:#7fc8ff}.tk.pend{letter-spacing:0;font-size:9px}
 .msg.me{align-self:flex-end;background:var(--acc);color:#fff;border-radius:16px 16px 4px 16px}.msg small{display:block;font-size:10px;opacity:.65;margin-top:2px;text-align:right}
 .duelm{background:#2a1f3e!important;color:#f1ece4!important;border:1px solid #6a3fa0}.duelm b{display:block;color:#f2c14e}.mday{align-self:center;font-size:11px;color:var(--mut);margin:4px 0}
 .chf{display:grid;grid-template-columns:minmax(0,1fr) 52px;gap:8px;margin-top:8px}.chf input{font:inherit;font-size:16px;min-height:48px;border-radius:24px;border:1px solid var(--line);background:var(--pan);color:var(--ink);padding:0 16px}.chf button{border-radius:50%;background:var(--acc);color:#fff;font-size:18px}
@@ -589,6 +590,8 @@ if(FB&&FB.initializeApp){
        incoming:async u=>m(await c.where("fr","array-contains",u).limit(300).get()),
        send:(cid,msg)=>fs.collection("chats").doc(cid).collection("msgs").add(msg),
        msgs:async cid=>m(await fs.collection("chats").doc(cid).collection("msgs").orderBy("t","desc").limit(80).get()).reverse(),
+       markRead:(cid,t)=>fs.collection("chats").doc(cid).collection("read").doc(uid).set({t}),
+       readOf:async(cid,u)=>{const x=await fs.collection("chats").doc(cid).collection("read").doc(u).get();return x.exists?+(x.data().t)||0:0},
        last:async cid=>{const x=m(await fs.collection("chats").doc(cid).collection("msgs").orderBy("t","desc").limit(1).get());return x[0]||null}}})();
     const ref={get:async()=>{const sn=await dref.get();return{exists:sn.exists,data:()=>sn.data()}},set:d=>dref.set(d)};
     const go=(async()=>{try{
@@ -839,7 +842,7 @@ function render(){
 $("grid").onclick=e=>{const b=e.target.closest(".d");if(!b)return;sel=+b.dataset.n;render();location.hash="today"};
 let armed=false;
 if($("reset"))$("reset").onclick=()=>{const b=$("reset");if(!armed){armed=true;b.textContent="Точно сбросить? Нажми ещё раз";setTimeout(()=>{armed=false;b.textContent="Сбросить прогресс"},4000);return}
-  const wasL2=false;if(S.pet)S.pet.seen=0;S={done:{},log:[],str:[],part:{},prof:PROF,pet:S.pet,coins:S.coins,own:S.own,col:S.col,g:S.g,nick:S.nick,av:S.av,fr:S.fr,frHide:S.frHide,pbg:S.pbg,pbgOwn:S.pbgOwn,read:S.read,ses:[]};renderStr();save();renderProg&&renderProg();armed=false;b.textContent="Сбросить прогресс";sel=1;render()};
+  const wasL2=false;if(S.pet)S.pet.seen=0;S={done:{},log:[],str:[],part:{},prof:PROF,pet:S.pet,coins:S.coins,own:S.own,col:S.col,g:S.g,nick:S.nick,nickCh:S.nickCh,av:S.av,fr:S.fr,frHide:S.frHide,pbg:S.pbg,pbgOwn:S.pbgOwn,read:S.read,ses:[]};renderStr();save();renderProg&&renderProg();armed=false;b.textContent="Сбросить прогресс";sel=1;render()};
 
 /* ---- player ---- */
 let day,idx,left,prep,paused,tick,ac,lock;
@@ -2008,7 +2011,7 @@ function profCard(d){
    <div class="slots" style="margin-top:8px">${sl("weapon")}${sl("armor")}${sl("amulet")}</div>`}
 const statRow=d=>`<div class="pst"><div><b>${d.lvl}</b><span>уровень</span></div><div><b>${d.world}</b><span>мир</span></div><div><b>${d.boss}</b><span>боссов</span></div><div><b>${d.done}</b><span>тренировок</span></div><div><b>${d.streak}</b><span>серия</span></div></div>`;
 const hero=(d,mine)=>`<div class="phero${d.pbg&&d.pbg!=="none"?" hasbg":""}">${pbgSVG(d.pbg)}<div class="phin">${mine?`<button class="avb" id="avEdit" aria-label="Изменить аватар">${avSVG(d.av,88)}<i>✎</i></button>`:avSVG(d.av,84)}
-  <div class="pnm"><b>${esc(d.name||"Без имени")}</b>${mine?`<button class="lnk" id="nmEdit">${myName()?"Изменить имя":"Указать имя"}</button>`:`<span>${d.pet&&d.pet.stage?esc(d.pet.name||SPEC[d.pet.sp].n)+" · ур. "+d.lvl:"уровень "+d.lvl}</span>`}</div></div>${mine?`<button class="pbgb" id="pbgB">Фон</button>`:""}</div>`;
+  <div class="pnm"><b>${esc(d.name||"Без имени")}</b>${mine?(!S.nick?`<button class="lnk" id="nmEdit">${myName()?"Изменить имя":"Указать имя"}</button>`:(S.nickCh||0)<1?`<button class="lnk" id="nmEdit">Изменить имя · 1 раз</button>`:""):`<span>${d.pet&&d.pet.stage?esc(d.pet.name||SPEC[d.pet.sp].n)+" · ур. "+d.lvl:"уровень "+d.lvl}</span>`}</div></div>${mine?`<button class="pbgb" id="pbgB">Фон</button>`:""}</div>`;
 
 /* ---- друзья ---- */
 let SOCD=null,socLoading=null,frTab="fr";
@@ -2060,8 +2063,8 @@ function renderProfile(){
    <h3 class="lh">Оформление</h3><div class="ftabs" id="thm" role="group" aria-label="Тема">${[["dark","Тёмная"],["light","Светлая"],["auto","Как в системе"]].map(([k,n])=>`<button data-th="${k}" aria-pressed="${(S.theme||"dark")===k}">${n}</button>`).join("")}</div>`;
   el.querySelectorAll("[data-th]").forEach(b=>b.onclick=()=>{S.theme=b.dataset.th;save();applyTheme();renderProfile()});
   $("avEdit").onclick=()=>openAvatar();if($("avNew"))$("avNew").onclick=()=>openAvatar();$("pbgB").onclick=openPbg;
-  $("nmEdit").onclick=()=>{sheet(`<h2>Твоё имя</h2><p class="hint">Его увидят друзья. По нему тебя можно будет найти.</p><input id="nmI" class="tin" maxlength="30" value="${esc(myName())}" autocomplete="nickname"><p class="hint" id="nmM"></p><button class="go" id="nmOk">Сохранить</button>`);
-    $("nmI").focus();$("nmOk").onclick=()=>{const v=$("nmI").value.trim().replace(/\s+/g," ");if(v.length<2){$("nmM").textContent="Минимум 2 буквы.";return}S.nick=v;save();sheetClose();renderProfile()}};
+  if($("nmEdit"))$("nmEdit").onclick=()=>{const chg=!!S.nick;sheet(`<h2>Твоё имя</h2><p class="hint">Его увидят друзья. По нему тебя можно будет найти.</p>${chg?`<p class="hint" style="color:#ff9b7a"><b>Изменить имя можно только один раз.</b> После этого поменять его уже не получится.</p>`:`<p class="hint">Потом имя можно будет изменить только один раз — выбирай внимательно.</p>`}<input id="nmI" class="tin" maxlength="30" value="${esc(myName())}" autocomplete="nickname"><p class="hint" id="nmM"></p><button class="go" id="nmOk">Сохранить</button>`);
+    $("nmI").focus();$("nmOk").onclick=()=>{const v=$("nmI").value.trim().replace(/\s+/g," ");if(v.length<2){$("nmM").textContent="Минимум 2 буквы.";return}if(chg&&v===S.nick){sheetClose();return}if(chg&&(S.nickCh||0)>=1)return;if(chg)S.nickCh=(S.nickCh||0)+1;S.nick=v;save();sheetClose();renderProfile()}};
   if($("socIn"))$("socIn").onclick=async()=>{const u=await window.__showAuth(false);if(u){try{localStorage.removeItem(KEY0+"-guest")}catch(e){}location.reload()}};
   if(!SOCB)return;
   if(!SOCD)loadSoc().then(()=>{if($("t-profile").classList.contains("on"))renderProfile()});
@@ -2085,20 +2088,25 @@ function openFriend(d){if(!d)return;
 
 /* ---- сообщения ---- */
 let chatT=null;
-function openChat(f){if(!f||!SOCB)return;const c=cidOf(f.uid);let lastJ="";
+function openChat(f){if(!f||!SOCB)return;const c=cidOf(f.uid);let lastJ="",myMark=0;
   sheet(`<div class="chh"><button class="uopen" id="chP">${avSVG(f.av,40)}<span><b>${esc(f.name)}</b><small>Уровень ${f.lvl} · мир ${f.world}</small></span></button><button class="duelb" id="chD">⚔ Бой</button><button class="x" id="chX" aria-label="Закрыть">×</button></div>
    <div class="msgs" id="msgs" aria-live="polite"><p class="hint">Загружаю…</p></div>
    <form class="chf" id="chF"><input id="chI" maxlength="500" placeholder="Сообщение" autocomplete="off" enterkeyhint="send" aria-label="Сообщение"><button aria-label="Отправить">➤</button></form>`);
   const stop=()=>{clearInterval(chatT);chatT=null};
   const load=async()=>{if(!$("msgs")||!$("sh").classList.contains("on")||$("msgs").dataset.c!==c)return stop();
-    try{const l=await SOCB.msgs(c);const j=l.map(m=>m.t).join(",");if(j===lastJ)return;lastJ=j;drawMsgs(l,f);S.read=S.read||{};S.read[c]=Date.now();if(SOCD&&l.length)SOCD.last[f.uid]=l[l.length-1];save();updBadge()}
+    try{const [l,or]=await Promise.all([SOCB.msgs(c),SOCB.readOf(c,f.uid).catch(()=>0)]);const j=l.map(m=>m.t).join(",")+"|"+or;if(j===lastJ)return;lastJ=j;drawMsgs(l,f,or);
+      const lastIn=l.filter(m=>m.from!==SOCB.uid).map(m=>+m.t||0).reduce((a,b)=>Math.max(a,b),0);
+      if(lastIn&&lastIn>myMark){myMark=lastIn;SOCB.markRead(c,lastIn).catch(()=>{})}
+      S.read=S.read||{};S.read[c]=Date.now();if(SOCD&&l.length)SOCD.last[f.uid]=l[l.length-1];save();updBadge()}
     catch(e){$("msgs").innerHTML=`<p class="hint" style="color:#ff9b7a">Не получилось загрузить: ${esc(e&&e.code||e)}</p>`}};
   $("msgs").dataset.c=c;stop();chatT=setInterval(load,4000);load();
   $("chF").onsubmit=async e=>{e.preventDefault();const t=$("chI").value.trim();if(!t)return;$("chI").value="";
-    try{await SOCB.send(c,{from:SOCB.uid,t:Date.now(),text:t.slice(0,500)});lastJ="";load()}catch(err){toastMsg("Не отправилось: "+(err&&err.code||err))}};
+    const pd=document.createElement("div");pd.className="msg me";pd.textContent=t.slice(0,500);const ps=document.createElement("small");ps.innerHTML='<span class="tk pend" aria-label="отправляется">🕓</span>';pd.append(ps);
+    const ms=$("msgs");if(ms.querySelector("p.hint"))ms.innerHTML="";ms.append(pd);ms.scrollTop=ms.scrollHeight;
+    try{await SOCB.send(c,{from:SOCB.uid,t:Date.now(),text:t.slice(0,500)});lastJ="";load()}catch(err){pd.remove();$("chI").value=t;toastMsg("Не отправилось: "+(err&&err.code||err))}};
   $("chD").onclick=()=>duelStart(f);$("chP").onclick=()=>openFriend(f);$("chX").onclick=()=>{stop();sheetClose();renderProfile()};
 }
-function drawMsgs(l,f){const el=$("msgs");el.innerHTML="";
+function drawMsgs(l,f,or){const el=$("msgs");el.innerHTML="";or=+or||0;
   if(!l.length){const p=document.createElement("p");p.className="hint";p.textContent="Напиши первым или вызови "+f.name+" на бой питомцев!";el.append(p);return}
   let lastDay="";
   l.forEach(m=>{const dt=new Date(+m.t||0),dy=dt.toLocaleDateString("ru-RU",{day:"numeric",month:"long"});
@@ -2107,7 +2115,9 @@ function drawMsgs(l,f){const el=$("msgs");el.innerHTML="";
     if(m.duel&&typeof m.duel==="object"){d.className+=" duelm";const b=document.createElement("b");b.textContent="⚔ Бой питомцев";const s=document.createElement("span");
       const w=m.duel.wu===SOCB.uid;s.textContent=`${m.duel.an||"?"} против ${m.duel.bn||"?"} — победа: ${m.duel.wn||"?"}${w?" 🏆":""}`;d.append(b,s)}
     else d.textContent=String(m.text||"");
-    const tm=document.createElement("small");tm.textContent=dt.toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"});d.append(tm);el.append(d)});
+    const tm=document.createElement("small");tm.textContent=dt.toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"});
+    if(me){const k=document.createElement("span"),rd=or>=(+m.t||0);k.className="tk"+(rd?" rd":"");k.textContent=rd?"✓✓":"✓";k.setAttribute("aria-label",rd?"прочитано":"доставлено");tm.append(" ",k)}
+    d.append(tm);el.append(d)});
   el.scrollTop=el.scrollHeight}
 
 /* ---- бой питомцев с другом ---- */
@@ -2145,7 +2155,7 @@ function mkSocClaude(db,id){const col=db.collection("profiles");
   const msgs=async c=>arr(await mc(c).limit(500).get()).sort((a,b)=>a.t-b.t).slice(-80);
   return{uid:id,put:d=>col.doc(id).set(d),get:async u=>{const s=await col.doc(u).get();return s&&s.exists?s.data():null},
    search:async q=>(await all()).filter(d=>String(d.nl||"").includes(q)),top:async(f,k)=>(await all()).filter(d=>d[f]&&+d[f][k]>0).sort((a,b)=>b[f][k]-a[f][k]).slice(0,50),incoming:async u=>(await all()).filter(d=>(d.fr||[]).includes(u)),
-   send:(c,m)=>mc(c).doc(Date.now().toString(36)+Math.random().toString(36).slice(2,6)).set(m),msgs,last:async c=>(await msgs(c)).slice(-1)[0]||null}}
+   send:(c,m)=>mc(c).doc(Date.now().toString(36)+Math.random().toString(36).slice(2,6)).set(m),markRead:(c,t)=>db.collection("chats/"+c+"/read").doc(id).set({t}),readOf:async(c,u)=>{const s=await db.collection("chats/"+c+"/read").doc(u).get();return s&&s.exists?+(s.data().t)||0:0},msgs,last:async c=>(await msgs(c)).slice(-1)[0]||null}}
 setInterval(()=>{if(SOCB&&!document.hidden&&!socLoading)loadSoc().then(()=>{if($("t-profile")&&$("t-profile").classList.contains("on")&&!$("sh").classList.contains("on"))renderProfile()})},60000);
 setTimeout(()=>{if(SOCB)loadSoc()},4000);
 
