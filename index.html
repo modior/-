@@ -340,7 +340,7 @@ body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area
 .pcard{display:grid;grid-template-columns:clamp(96px,28vw,130px) minmax(0,1fr);gap:12px;align-items:center;background:var(--pan);border:1px solid var(--line);border-radius:20px;padding:10px}.ppet svg{width:100%;display:block}.pinf{display:flex;flex-direction:column;gap:6px}.pinf b{font-size:18px}.pinf>span{color:var(--mut);font-size:13px}
 .abtn .pri{background:var(--acc);color:#fff}.abtn .go{background:var(--acc);color:#fff}
 .avprev{display:flex;justify-content:center;margin:6px 0 10px}.avprev svg{border-radius:50%}
-.avpre{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:4px 0 12px}.avpre button{padding:0;min-height:0;line-height:0;border-radius:18px;border:3px solid transparent;background:none;overflow:hidden}.avpre button svg{width:100%;height:auto}.avpre.v4{grid-template-columns:repeat(4,1fr);gap:8px}.avfc{grid-column:1/-1;display:flex;gap:8px}.avfc button{border-radius:50%!important}.avpre button[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.avpre{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:4px 0 12px}.avpre button{padding:0;min-height:0;line-height:0;border-radius:18px;border:3px solid transparent;background:none;overflow:hidden}.avpre button svg{width:100%;height:auto}.avpre.v4{grid-template-columns:repeat(4,1fr);gap:8px}.avfc{grid-column:1/-1;display:flex;gap:8px}.avfc button{display:flex;align-items:center;gap:8px;padding:4px 14px 4px 4px!important;border-radius:99px!important;background:var(--pan)!important;border:2px solid var(--line)!important;color:var(--ink);font-weight:800;font-size:14px;line-height:1!important}.avfc button svg{width:34px!important}.avfc button[aria-pressed=true]{border-color:var(--acc)!important;box-shadow:none!important}.avpre button[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
 .avcats{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}.avcats button{flex:none;min-height:38px;padding:0 12px;background:var(--chip);color:var(--mut);font-weight:700;font-size:14px}.avcats button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .avopts{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px;margin:8px 0 12px}.avopts button{padding:4px;background:var(--pan);border:2px solid transparent;border-radius:50%;min-height:0;line-height:0;aspect-ratio:1}.avopts button svg{width:100%;height:100%;border-radius:50%}.avopts button[aria-pressed=true]{border-color:var(--ok)}
 #t-profile .reset{margin-top:28px}
@@ -2487,7 +2487,7 @@ const AVK=[["bg","Фон",12],["skin","Кожа",8],["hair","Причёска",1
 const AVDEF={m:{bg:0,skin:2,hair:1,hc:1,eyes:0,brows:1,beard:0,mouth:1,det:0,acc:0,outfit:0,shirt:3},f:{bg:8,skin:2,hair:9,hc:2,eyes:3,brows:2,beard:0,mouth:4,det:1,acc:7,outfit:0,shirt:6}};
 function avNorm(a){a=a&&typeof a==="object"?a:{};if(a.p&&AVP.includes(a.p))return{p:a.p};const o={};AVK.forEach(([k,,n])=>{const v=Math.floor(+a[k]);o[k]=v>=0&&v<n?v:0});return o}
 let avN=0;
-const AVH=["m1","m2","m3","m4","m5","m6","m7","m8","m9"],AVF=[{k:"a",n:20}],AVV=AVF.flatMap(f=>Array.from({length:f.n},(_,i)=>f.k+(i+1))),AVP=AVH.concat(AVV);
+const AVH=["m1","m2","m3","m4","m5","m6","m7","m8","m9"],AVF=[{k:"a",n:20,sx:"m",t:"Парень"},{k:"b",n:20,sx:"f",t:"Девушка"}],AVV=AVF.flatMap(f=>Array.from({length:f.n},(_,i)=>f.k+(i+1))),AVP=AVH.concat(AVV);
 function avSVG(a0,sz,nb){
   sz=sz||64;
   if(a0&&a0.p&&AVP.includes(a0.p)){const id="avp"+(++avN);return `<svg viewBox="0 0 100 100" width="${sz}" height="${sz}" class="avs avimg"><defs><clipPath id="${id}">${nb?'<rect width="100" height="100" rx="22"/>':'<circle cx="50" cy="50" r="50"/>'}</clipPath></defs><image href="img/av/${a0.p}.webp" width="100" height="100" clip-path="url(#${id})" preserveAspectRatio="xMidYMid slice"/></svg>`}
@@ -2548,14 +2548,14 @@ function avSVG(a0,sz,nb){
    <circle cx="30" cy="49" r="5" fill="${sk}"/><circle cx="70" cy="49" r="5" fill="${sk}"/><ellipse cx="50" cy="47" rx="20" ry="23" fill="${sk}"/>
    ${det}${beard}${eye(42)}${eye(58)}${brow}<path d="M50,49 L48,55 L51,55" stroke="${sd}" stroke-width="1.6" fill="none" stroke-linecap="round"/>${mouth}${hatOn?"":H[1]}${acc}</g></svg>`}
 function openAvatar(first){
-  const sex=(PROF&&PROF.sex)||"m",pre=!!(S.av&&S.av.p&&AVP.includes(S.av.p));let a=avNorm(pre?null:(S.av||Object.assign({},AVDEF[sex],{bg:Math.floor(Math.random()*12)}))),cat="hair",mode=pre&&AVV.includes(S.av.p)?"var":pre||!S.av?"pre":"own",pick=pre?S.av.p:null,face=(pre&&AVV.includes(S.av.p)?S.av.p.replace(/\d+$/,""):AVF[0].k);
+  const sex=(PROF&&PROF.sex)||"m",pre=!!(S.av&&S.av.p&&AVP.includes(S.av.p));let a=avNorm(pre?null:(S.av||Object.assign({},AVDEF[sex],{bg:Math.floor(Math.random()*12)}))),cat="hair",mode=pre&&AVV.includes(S.av.p)?"var":pre||!S.av?"pre":"own",pick=pre?S.av.p:null,face=(pre&&AVV.includes(S.av.p)?S.av.p.replace(/\d+$/,""):(AVF.find(f=>f.sx===sex)||AVF[0]).k);
   if(!S.av)a=avNorm(Object.assign({},AVDEF[sex],{bg:Math.floor(Math.random()*12)}));
   const cur=()=>mode!=="own"&&pick?{p:pick}:a;
   const draw=()=>{$("avPrev").innerHTML=avSVG(cur(),150);
     $("avMode").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===mode));
     $("avOwn").hidden=mode!=="own";$("avPre").hidden=mode==="own";$("avRnd").hidden=mode!=="own";
     if(mode!=="own"){const L=mode==="pre"?AVH:AVF.find(f=>f.k===face).n&&Array.from({length:AVF.find(f=>f.k===face).n},(_,i)=>face+(i+1));
-      $("avPre").className="avpre"+(mode==="var"?" v4":"");$("avPre").innerHTML=(mode==="var"&&AVF.length>1?`<div class="avfc">${AVF.map(f=>`<button data-f="${f.k}" aria-pressed="${f.k===face}">${avSVG({p:f.k+"1"},44)}</button>`).join("")}</div>`:"")+L.map(k=>`<button data-p="${k}" aria-pressed="${pick===k}" aria-label="Портрет">${avSVG({p:k},72,1)}</button>`).join("");
+      $("avPre").className="avpre"+(mode==="var"?" v4":"");$("avPre").innerHTML=(mode==="var"&&AVF.length>1?`<div class="avfc">${AVF.map(f=>`<button data-f="${f.k}" aria-pressed="${f.k===face}">${avSVG({p:f.k+"1"},34)}<span>${f.t||""}</span></button>`).join("")}</div>`:"")+L.map(k=>`<button data-p="${k}" aria-pressed="${pick===k}" aria-label="Портрет">${avSVG({p:k},72,1)}</button>`).join("");
       $("avPre").querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{face=b.dataset.f;draw()});
       $("avPre").querySelectorAll("button").forEach(b=>b.onclick=()=>{pick=b.dataset.p;draw()});return}
     const k=AVK.find(x=>x[0]===cat);
