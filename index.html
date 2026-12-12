@@ -2210,7 +2210,7 @@ function openMini(){
 /* ---- бой ---- */
 let BT=null;
 /* фоны локаций: img/loc/w{мир}_{бой}.webp */
-const LOC={1:6};
+const LOC={1:6,2:6};
 function locBg(el,w,i){const b=((w-1)%WORLDS.length)+1,ok=LOC[b]&&i<LOC[b];el.classList.toggle("hasloc",!!ok);
   el.style.backgroundImage=ok?`linear-gradient(180deg,#000a 0,#0000 22%,#0000 55%,#000c 100%),url(img/loc/w${b}_${i}.webp)`:"";}
 /* ---- навыки питомцев ---- */
@@ -2670,7 +2670,7 @@ function duelStart(f){
   eTick();if(G.energy<1){toastMsg("Нужна 1 энергия: "+eTxt()+" или потренируйся");return}
   clearInterval(chatT);chatT=null;G.energy--;save();$("sh").classList.remove("on");
   const ms=petStats(),A={...ms,n:S.pet.name||SPEC[S.pet.sp].n,cur:ms.hp},B={...f.st,n:f.pet.name||SPEC[f.pet.sp].n,cur:f.st.hp};
-  const el=$("bt");el.classList.add("on");el.style.setProperty("--b1","#6a3fa0");el.style.setProperty("--b2","#1b1430");locBg(el,1,Math.floor(Math.random()*5));document.body.style.overflow="hidden";
+  const el=$("bt");el.classList.add("on");el.style.setProperty("--b1","#6a3fa0");el.style.setProperty("--b2","#1b1430");{const ks=Object.keys(LOC);locBg(el,+ks[Math.floor(Math.random()*ks.length)],Math.floor(Math.random()*5))}document.body.style.overflow="hidden";
   const bar=(x,col)=>`<div class="hpb"><i style="width:${Math.max(0,x.cur/x.hp*100)}%;background:${col}"></i></div><small>${Math.max(0,x.cur)} / ${x.hp}</small>`;
   el.innerHTML=`<div class="btop"><span>Дружеский бой · ${esc(f.name)}</span><span></span></div>
    <div class="scene"><div class="fighter" id="fP"><div class="nm">${esc(A.n)}</div><div id="hpP"></div><div class="fsvg"><div class="f3">${petSVG(S.pet,petStage(),"normal","",true)}</div></div><div class="dmg" id="dP"></div></div>
