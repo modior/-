@@ -277,6 +277,7 @@ body{padding-bottom:calc(env(safe-area-inset-bottom) + 76px)}
 .atart{width:64px;height:58px;align-self:center}.atart svg,.atart img{width:100%;height:100%;object-fit:contain}.atbig{font-size:40px;line-height:58px;align-self:center}
 .lbrow{width:100%;display:flex;align-items:center;gap:12px;margin-top:14px;background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:10px 14px;color:var(--ink);text-align:left;min-height:0;font:inherit}.lbrow span:nth-child(2){flex:1;display:flex;flex-direction:column}.lbrow small{color:var(--mut);font-size:13px}.lbrow i{font-style:normal;font-size:24px;color:var(--mut)}.atbig2{font-size:28px}
 #arena .tbc{margin:4px 0 12px}.tbs{margin:4px 0 2px!important;font-size:13px}
+.bt.hasloc{background-size:cover;background-position:center 78%;background-repeat:no-repeat}.bt.hasloc .scene::before{opacity:.45}.bt.hasloc .blog{text-shadow:0 1px 4px #000,0 0 10px #000}
 .chq{width:100%;min-height:48px;border-radius:14px;background:#3a2a12;border:1px solid #f2c14e66;color:#f2c14e;font-weight:800;margin-bottom:6px}
 .setbox{background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:10px}
 .hlp{background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:0 14px;margin:0 0 10px;font-size:15px}.hlp>summary{min-height:50px;display:flex;align-items:center;font-weight:800;cursor:pointer}.hlp ul{padding-left:18px;margin:0 0 12px}.hlp li{margin-bottom:6px}
@@ -2208,6 +2209,10 @@ function openMini(){
 }
 /* ---- бой ---- */
 let BT=null;
+/* фоны локаций: img/loc/w{мир}_{бой}.webp */
+const LOC={1:6};
+function locBg(el,w,i){const b=((w-1)%WORLDS.length)+1,ok=LOC[b]&&i<LOC[b];el.classList.toggle("hasloc",!!ok);
+  el.style.backgroundImage=ok?`linear-gradient(180deg,#000a 0,#0000 22%,#0000 55%,#000c 100%),url(img/loc/w${b}_${i}.webp)`:"";}
 /* ---- навыки питомцев ---- */
 const SKILL={
  dragon:{n:"Огненное дыхание",d:"Урон ×2.2, пламя проходит сквозь броню"},
@@ -2323,7 +2328,7 @@ function startBattle(w,i){
   G.energy--;save();
   const W=world(w),boss=i===5,[type,name,col]=boss?W.boss:W.en[i],es=enemyStats(w,i),ps=petStats();
   BT={w,i,boss,type,name,col,e:{...es,cur:es.hp,crit:.12},p:{...ps,cur:ps.hp},busy:false,pots:0,cd:ps.haste?0:1,log:"Твой ход!"};
-  const el=$("bt");el.classList.add("on");el.style.setProperty("--b1",W.bg[0]);el.style.setProperty("--b2",W.bg[1]);document.body.style.overflow="hidden";
+  const el=$("bt");el.classList.add("on");el.style.setProperty("--b1",W.bg[0]);el.style.setProperty("--b2",W.bg[1]);locBg(el,w,i);document.body.style.overflow="hidden";
   drawBattle(true);say((boss?"Босс! ":"")+name);
 }
 function drawBattle(full){
@@ -2665,7 +2670,7 @@ function duelStart(f){
   eTick();if(G.energy<1){toastMsg("Нужна 1 энергия: "+eTxt()+" или потренируйся");return}
   clearInterval(chatT);chatT=null;G.energy--;save();$("sh").classList.remove("on");
   const ms=petStats(),A={...ms,n:S.pet.name||SPEC[S.pet.sp].n,cur:ms.hp},B={...f.st,n:f.pet.name||SPEC[f.pet.sp].n,cur:f.st.hp};
-  const el=$("bt");el.classList.add("on");el.style.setProperty("--b1","#6a3fa0");el.style.setProperty("--b2","#1b1430");document.body.style.overflow="hidden";
+  const el=$("bt");el.classList.add("on");el.style.setProperty("--b1","#6a3fa0");el.style.setProperty("--b2","#1b1430");locBg(el,1,Math.floor(Math.random()*5));document.body.style.overflow="hidden";
   const bar=(x,col)=>`<div class="hpb"><i style="width:${Math.max(0,x.cur/x.hp*100)}%;background:${col}"></i></div><small>${Math.max(0,x.cur)} / ${x.hp}</small>`;
   el.innerHTML=`<div class="btop"><span>Дружеский бой · ${esc(f.name)}</span><span></span></div>
    <div class="scene"><div class="fighter" id="fP"><div class="nm">${esc(A.n)}</div><div id="hpP"></div><div class="fsvg"><div class="f3">${petSVG(S.pet,petStage(),"normal","",true)}</div></div><div class="dmg" id="dP"></div></div>
