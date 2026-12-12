@@ -1,5 +1,5 @@
 // Гибкая сила — офлайн-кэш. Меняй VERSION при обновлении сайта.
-const VERSION = "gs-v37";
+const VERSION = "gs-v38";
 const SHELL = ["./", "index.html", "manifest.json", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 
 self.addEventListener("install", e => {
