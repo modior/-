@@ -286,6 +286,10 @@ body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area
 .fdh{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.fdh b{font-size:15px}.fdh span{font-size:12px;color:var(--mut);white-space:nowrap}.fdb p{margin:2px 0 6px;font-size:15px}
 .fdr{display:flex;gap:6px}.fdr button{min-height:32px;padding:0 10px;border-radius:99px;background:#ffffff10;border:1px solid var(--line);font-size:15px;color:var(--ink)}.fdr button[aria-pressed=true]{background:color-mix(in srgb,var(--acc) 25%,transparent);border-color:var(--acc)}.fdr i{font-style:normal;font-size:12px;font-weight:800}
 #frTabs button{font-size:13px;padding:0 4px}
+.fdc1{margin-top:6px;font-size:14px;color:var(--ink);cursor:pointer}.fdc1 span{color:var(--mut)}
+.fdcs{margin-top:8px;border-top:1px solid var(--line);padding-top:8px;display:flex;flex-direction:column;gap:8px}.fdc{display:flex;gap:8px}.fdca{line-height:0;flex:none}.fdc b{font-size:13px}.fdc small{color:var(--mut);font-size:11px}.fdc p{margin:1px 0 0;font-size:14px;word-break:break-word}
+.fdx{background:none;border:0;color:var(--mut);min-height:0;padding:0 4px;font-size:15px}
+.fdf{display:flex;gap:6px;margin-top:2px}.fdf input{flex:1;min-width:0;min-height:40px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 14px;font:inherit;font-size:16px}.fdf button{width:40px;min-height:40px;border-radius:50%;background:var(--acc);color:#fff;border:0;padding:0}
 .chq{width:100%;min-height:48px;border-radius:14px;background:#3a2a12;border:1px solid #f2c14e66;color:#f2c14e;font-weight:800;margin-bottom:6px}
 .setbox{background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:10px}
 .hlp{background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:0 14px;margin:0 0 10px;font-size:15px}.hlp>summary{min-height:50px;display:flex;align-items:center;font-weight:800;cursor:pointer}.hlp ul{padding-left:18px;margin:0 0 12px}.hlp li{margin-bottom:6px}
@@ -2630,7 +2634,8 @@ const myName=()=>(S.nick||SOCNAME||"").trim();
 function totalDone(){return Object.keys(S.done||{}).length+(S.hist||[]).length+gymFin().length}
 S.fr=S.fr||S.fol||[];delete S.fol;
 function myPubLocal(){const p=S.pet;return{uid:SOCB?SOCB.uid:"",name:myName(),av:S.av||null,pbg:S.pbg||"none",lvl:petLvl(),world:G.maxWorld,boss:G.boss||0,done:totalDone(),streak:streak(),
-  pet:p?{sp:p.sp,name:String(p.name||"").slice(0,30),eq:p.eq||{},bgv:p.bgv||null,stage:petStage()}:null,gear:["weapon","armor","amulet","art1","art2"].map(t=>G.gear.find(x=>x.id===G.eq[t])).filter(Boolean).map(({t,r,w,v,k,a})=>a?{t,r,w,v,k,a}:{t,r,w,v,k}),st:petStats(),fr:(S.fr||[]).slice(0,500),tb:{wk:tbState().wk,dmg:tbState().dmg},lw:{[lbState().w.k]:lbState().w.p},lm:{[lbState().m.k]:lbState().m.p},ev:(S.ev||[]).slice(-20),rx:rxPub()}}
+  pet:p?{sp:p.sp,name:String(p.name||"").slice(0,30),eq:p.eq||{},bgv:p.bgv||null,stage:petStage()}:null,gear:["weapon","armor","amulet","art1","art2"].map(t=>G.gear.find(x=>x.id===G.eq[t])).filter(Boolean).map(({t,r,w,v,k,a})=>a?{t,r,w,v,k,a}:{t,r,w,v,k}),st:petStats(),fr:(S.fr||[]).slice(0,500),tb:{wk:tbState().wk,dmg:tbState().dmg},lw:{[lbState().w.k]:lbState().w.p},lm:{[lbState().m.k]:lbState().m.p},ev:(S.ev||[]).slice(-20),rx:rxPub(),cm:cmPub()}}
+function cmPub(){const t=Date.now();S.cm=(S.cm||[]).filter(c=>t-c.t<14*864e5).slice(-40);return S.cm}
 function rxPub(){const o={},t=Date.now();Object.entries(S.rx||{}).forEach(([k,v])=>{const ts=+k.split("_").pop();if(t-ts<14*864e5)o[k]=v});S.rx=o;return o}
 function myPub(){const d=myPubLocal();d.name=d.name.slice(0,30);d.nl=d.name.toLowerCase();if(d.av)d.av=avNorm(d.av);return d}
 let pubT=null,pubLast="",socErr="";
@@ -2642,6 +2647,7 @@ function cleanPub(d){if(!d||typeof d!=="object")return null;const o={uid:String(
   o.gear=(Array.isArray(d.gear)?d.gear:[]).filter(x=>x&&GT[x.t]&&(x.t!=="artifact"||ART[x.a])).map(x=>{const g={t:x.t,r:Math.min(3,Math.max(0,+x.r|0)),w:Math.max(1,+x.w|0),v:+x.v|0,k:Math.min(2,Math.max(0,+x.k|0))};if(x.t==="artifact"){g.a=x.a;g.v=ART[x.a].v[g.r]}return g});
   o.ev=(Array.isArray(d.ev)?d.ev:[]).filter(e=>e&&["wo","sk","boss","leg","st"].includes(e.k)&&+e.t>0).slice(-25).map(e=>({t:+e.t,k:e.k,q:String(e.q||"").slice(0,10),g:+e.g?1:0,n:Math.max(0,+e.n|0),st:Math.min(4,Math.max(0,+e.st|0)),sp:SPEC[e.sp]?e.sp:"",nm:String(e.nm||"").slice(0,40),w:Math.max(0,+e.w|0)}));
   o.rx={};if(d.rx&&typeof d.rx==="object")Object.entries(d.rx).slice(0,300).forEach(([k,v])=>{if(/^[\w-]+_\d+$/.test(k)&&RXE.includes(v))o.rx[k]=v});
+  o.cm=(Array.isArray(d.cm)?d.cm:[]).filter(c=>c&&typeof c.k==="string"&&/^[\w-]+_\d+$/.test(c.k)&&+c.t>0&&typeof c.x==="string").slice(-40).map(c=>({k:c.k,t:+c.t,x:c.x.slice(0,200)}));
   return o}
 function profCard(d,short){
   const sl=t=>{const it=d.gear.find(x=>x.t===t);return `<div class="slot" style="--rc:${it?RAR[it.r].c:"#3a3632"}">${it?itemIcon(it,40):`<svg viewBox="0 0 40 40" width="40" height="40"><rect width="40" height="40" rx="10" fill="#2a2724"/></svg>`}<b>${it?esc(gearName(it)):GT[t].n}</b><span style="color:${it?RAR[it.r].c:"var(--mut)"}">${it?RAR[it.r].n+" · +"+it.v:"пусто"}</span></div>`};
@@ -2666,16 +2672,23 @@ function evText(e){switch(e.k){
   case"leg":return "Легендарная находка: "+e.nm+" ✨";
   case"st":return "Питомец вырос: "+(e.nm||SPEC[e.sp]&&SPEC[e.sp].n||"")+" — "+(STG[e.st]||"").toLowerCase()+" 🐣";}return""}
 const ago=t=>{const m=Math.floor((Date.now()-t)/6e4);return m<1?"только что":m<60?m+" мин назад":m<1440?Math.floor(m/60)+" ч назад":Math.floor(m/1440)+" дн назад"};
+let fdOpen="";
 function renderFeed(el){
   const me=cleanPub(myPub());me.mine=1;
-  const ppl=[me,...(SOCD?SOCD.friends:[])],items=[];
-  ppl.forEach(p=>(p.ev||[]).forEach(e=>items.push({p,e,key:p.uid+"_"+e.t})));
+  const ppl=[me,...(SOCD?SOCD.friends:[])],items=[],cms={};
+  ppl.forEach(p=>{(p.ev||[]).forEach(e=>items.push({p,e,key:p.uid+"_"+e.t}));(p.cm||[]).forEach(c=>(cms[c.k]=cms[c.k]||[]).push({p,c}))});
   items.sort((a,b)=>b.e.t-a.e.t);
   if(!items.length){el.innerHTML=`<p class="sub">Здесь будут тренировки, победы над боссами и находки — твои и друзей. Пройди тренировку, чтобы появилась первая запись.</p>`;return}
-  el.innerHTML=items.slice(0,40).map(({p,e,key})=>{const cnt={};ppl.forEach(q=>{const v=q.mine?(S.rx||{})[key]:q.rx&&q.rx[key];if(v)cnt[v]=(cnt[v]||0)+1});const mine=(S.rx||{})[key];
+  el.innerHTML=items.slice(0,40).map(({p,e,key})=>{const cnt={};ppl.forEach(q=>{const v=q.mine?(S.rx||{})[key]:q.rx&&q.rx[key];if(v)cnt[v]=(cnt[v]||0)+1});const mine=(S.rx||{})[key],cl=(cms[key]||[]).sort((a,b)=>a.c.t-b.c.t),op=fdOpen===key;
     return `<div class="fdi"><div class="fda">${avSVG(p.av,42)}</div><div class="fdb"><div class="fdh"><b>${p.mine?"Ты":esc(p.name)}</b><span>${ago(e.t)}</span></div><p>${esc(evText(e))}</p>
-     <div class="fdr">${RXE.map(r=>`<button data-rx="${r}" data-k="${key}" aria-pressed="${mine===r}">${r}${cnt[r]?` <i>${cnt[r]}</i>`:""}</button>`).join("")}</div></div></div>`}).join("");
+     <div class="fdr">${RXE.map(r=>`<button data-rx="${r}" data-k="${key}" aria-pressed="${mine===r}">${r}${cnt[r]?` <i>${cnt[r]}</i>`:""}</button>`).join("")}<button data-cm="${key}" aria-pressed="${op}">💬${cl.length?` <i>${cl.length}</i>`:""}</button></div>
+     ${cl.length&&!op?`<div class="fdc1"><b>${cl[cl.length-1].p.mine?"Ты":esc(cl[cl.length-1].p.name)}:</b> ${esc(cl[cl.length-1].c.x)}${cl.length>1?` <span>· ещё ${cl.length-1}</span>`:""}</div>`:""}
+     ${op?`<div class="fdcs">${cl.map(({p:q,c})=>`<div class="fdc"><span class="fdca">${avSVG(q.av,24)}</span><div><b>${q.mine?"Ты":esc(q.name)}</b> <small>${ago(c.t)}</small>${q.mine?` <button class="fdx" data-del="${c.t}" aria-label="Удалить">×</button>`:""}<p>${esc(c.x)}</p></div></div>`).join("")||`<p class="sub" style="margin:0">Комментариев пока нет</p>`}
+       <form class="fdf" data-f="${key}"><input maxlength="200" placeholder="Написать комментарий…" enterkeyhint="send" aria-label="Комментарий"><button aria-label="Отправить">➤</button></form></div>`:""}</div></div>`}).join("");
   el.querySelectorAll("[data-rx]").forEach(b=>b.onclick=()=>{S.rx=S.rx||{};const k=b.dataset.k;if(S.rx[k]===b.dataset.rx)delete S.rx[k];else S.rx[k]=b.dataset.rx;save();renderFeed(el)});
+  el.querySelectorAll("[data-cm],.fdc1").forEach(b=>b.onclick=()=>{const k=b.dataset.cm||b.closest(".fdb").querySelector("[data-cm]").dataset.cm;fdOpen=fdOpen===k?"":k;renderFeed(el);const i=el.querySelector(".fdf input");if(i)i.focus()});
+  el.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{S.cm=(S.cm||[]).filter(c=>c.t!==+b.dataset.del);save();renderFeed(el)});
+  el.querySelectorAll(".fdf").forEach(f=>f.onsubmit=e=>{e.preventDefault();const v=f.querySelector("input").value.trim().replace(/\s+/g," ");if(!v)return;S.cm=S.cm||[];S.cm.push({k:f.dataset.f,t:Date.now(),x:v.slice(0,200)});save();renderFeed(el)});
 }
 function loadSoc(){if(!SOCB)return Promise.resolve();if(socLoading)return socLoading;
   socLoading=(async()=>{try{
