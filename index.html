@@ -2589,7 +2589,9 @@ function openAvatar(first){
 /* ---- фон профиля ---- */
 const PBG=[["none","Обычный",0],["dawn","Рассвет в степи",60],["mount","Горы Алатау",90],["ocean","Океан",90],["night","Звёздная ночь",120],["forest","Лес",120],["dunes","Барханы",150],["aurora","Северное сияние",200],["space","Космос",250],["gold","Золотой храм",300]];
 if(!S.pbgRef){let rf=0;(S.pbgOwn||[]).forEach(id=>{const x=PBG.find(q=>q[0]===id);if(x)rf+=x[2]});S.pbgRef=1;S.pbgOwn=["none"];if(rf){S.coins=(S.coins||0)+rf;setTimeout(()=>{try{toastMsg("Фоны профиля теперь бесплатные — вернули "+rf+" монет")}catch(e){}},2600)}try{save()}catch(e){}}
+const PBGIMG=["aurora","dunes","forest","night","ocean","mount","dawn","space","gold"];
 function pbgSVG(id){
+  if(PBGIMG.includes(id))return `<img class="pbgs" src="img/prof/${id}.webp" alt="" style="object-fit:cover;object-position:center 60%">`;
   const W=(c)=>`<svg class="pbgs" viewBox="0 0 400 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${c}</svg>`,g=(i,a,b)=>`<defs><linearGradient id="${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>`;
   const st=n=>Array.from({length:n},(_,i)=>`<circle cx="${(i*97)%400}" cy="${(i*53)%150}" r="${i%3?.8:1.4}" fill="#fff" opacity="${.4+(i%4)/6}"/>`).join("");
   switch(id){
