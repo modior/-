@@ -281,6 +281,7 @@ html{min-height:100%;height:auto}body{min-height:100vh;min-height:100dvh;box-siz
 .bt.hasloc{background-size:cover;background-position:center 78%;background-repeat:no-repeat}.bt.hasloc .scene::before{opacity:.45}.bt.hasloc .blog{text-shadow:0 1px 4px #000,0 0 10px #000}
 body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top);background:var(--bg);z-index:30;pointer-events:none}
 .bgrew{display:flex;align-items:center;gap:12px;background:#2a2412;border:1px solid #f2c14e66;border-radius:16px;padding:10px;margin:8px 0;text-align:left}.bgrew img{width:56px;height:56px;border-radius:12px}.bgrew span{display:flex;flex-direction:column;font-size:13px;color:#f2c14e}.bgrew b{font-size:16px;color:var(--ink)}
+.uico{display:inline-block;vertical-align:-3px;object-fit:contain}
 .chq{width:100%;min-height:48px;border-radius:14px;background:#3a2a12;border:1px solid #f2c14e66;color:#f2c14e;font-weight:800;margin-bottom:6px}
 .setbox{background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:10px}
 .hlp{background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:0 14px;margin:0 0 10px;font-size:15px}.hlp>summary{min-height:50px;display:flex;align-items:center;font-weight:800;cursor:pointer}.hlp ul{padding-left:18px;margin:0 0 12px}.hlp li{margin-bottom:6px}
@@ -1895,7 +1896,7 @@ const petNext=()=>{const{n,d}=petProg(),st=petStage();if(st>=4)return "Дост�
 const plural=(n,f)=>f[n%10===1&&n%100!==11?0:n%10>=2&&n%10<=4&&(n%100<12||n%100>14)?1:2];
 function petMood(){const all=Object.values(S.done).concat(S.hist||[]).concat(S.ses.map(x=>x.d)).concat(gymFin()).sort();const last=all[all.length-1];if(!last)return "normal";
   const days=Math.round((new Date(ymd(new Date()))-new Date(last))/864e5);return days<=1?"happy":days<=3?"normal":"sleepy"}
-const coinIco=`<svg viewBox="0 0 24 24" width="16" height="16" style="vertical-align:-3px"><circle cx="12" cy="12" r="10" fill="#f2c14e"/><circle cx="12" cy="12" r="7" fill="none" stroke="#c9952b" stroke-width="2"/></svg>`;
+const coinIco=`<img src="img/ui/coin_s.webp" width="16" height="16" class="uico" alt="" style="vertical-align:-3px">`;
 let coinMsg=null;
 function addCoins(n,why){S.coins=(S.coins||0)+n;coinMsg="+"+n+" монет · "+why}
 
@@ -2030,8 +2031,8 @@ const ICO={
  hp:`<svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 21s-7.5-4.6-9.4-9.2C1.3 8.6 3.4 5 7 5c2 0 3.3 1.1 5 3 1.7-1.9 3-3 5-3 3.6 0 5.7 3.6 4.4 6.8C19.5 16.4 12 21 12 21z" fill="#e5484d"/></svg>`,
  atk:`<svg viewBox="0 0 24 24" width="16" height="16"><path d="M14.5 3H21v6.5L10 20.5 7 21l.5-3z" fill="#d8d2c8"/><path d="M4 16l4 4-2 2-4-4z" fill="#a2733a"/><path d="M3 13l8 8" stroke="#f2c14e" stroke-width="2.4"/></svg>`,
  def:`<svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 2l8 3v6c0 5-3.4 9.2-8 11-4.6-1.8-8-6-8-11V5z" fill="#4b8ef0"/><path d="M12 4.5l5.8 2.2V11c0 3.8-2.4 7-5.8 8.6z" fill="#7aaef5"/></svg>`,
- en:`<svg viewBox="0 0 24 24" width="16" height="16"><path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="#f2c14e"/></svg>`,
- pot:`<svg viewBox="0 0 24 24" width="16" height="16"><path d="M9 2h6v3l-1 1v2.5c3 1 5 3.6 5 6.5a7 7 0 01-14 0c0-2.9 2-5.5 5-6.5V6L9 5z" fill="#e5484d"/><path d="M6 15h12a6 6 0 01-12 0z" fill="#ff7b80"/></svg>`};
+ en:`<img src="img/ui/en_s.webp" width="16" height="16" class="uico" alt="">`,
+ pot:`<img src="img/ui/pot_s.webp" width="16" height="16" class="uico" alt="">`};
 let gearN=0;
 function gearIcon(t,r,sz,w,k){
   const rc=RAR[r].c,id="gi"+(++gearN),tier=((Math.max(1,w||1)-1)%5)+1;sz=sz||40;
@@ -2208,7 +2209,7 @@ function openForge(){
   sheet(`<div class="shoph"><h2>Кузница</h2><b class="coins">${coinIco} ${S.coins}</b></div><p class="hint">Вещи уровня мира ${w}. Эпические и легендарные — только из сундуков и боссов.</p>
    <div class="inv">${offers.map((o,i)=>`<div class="iv" style="--rc:${RAR[o.r].c}">${gearIcon(o.t,o.r,44,o.w)}<div><b>${GT[o.t].names[Math.min(w,5)-1]}</b><span style="color:${RAR[o.r].c}">${RAR[o.r].n}</span><span>+${gearVal(o.t,o.r,w)} ${GT[o.t].st}</span></div><div class="ivb"><button data-buy="${i}">${coinIco} ${o.price}</button></div></div>`).join("")}
    ${artOffers().map((o,i)=>{const it={t:"artifact",a:o.a,r:o.r,w,v:ART[o.a].v[o.r]};return `<div class="iv" style="--rc:${RAR[o.r].c}">${artIcon(it,44)}<div><b>${artName(it)}</b><span style="color:${RAR[o.r].c}">${RAR[o.r].n} артефакт · товар дня</span><span>${artDesc(it)}</span></div><div class="ivb"><button data-art="${i}">${coinIco} ${o.price}</button></div></div>`}).join("")}
-   <div class="iv" style="--rc:#e5484d"><svg viewBox="0 0 40 40" width="44" height="44"><rect width="40" height="40" rx="10" fill="#e5484d" opacity=".16"/><g transform="translate(8 8)">${ICO.pot.replace('width="16" height="16"','width="24" height="24"')}</g></svg><div><b>Зелье здоровья</b><span>Лечит 40% здоровья в бою · есть ${G.potions}</span></div><div class="ivb"><button data-pot="1">${coinIco} 25</button></div></div></div>
+   <div class="iv" style="--rc:#e5484d"><img src="img/ui/pot.webp" width="44" height="44" alt="" style="border-radius:10px;background:#e5484d22"><div><b>Зелье здоровья</b><span>Лечит 40% здоровья в бою · есть ${G.potions}</span></div><div class="ivb"><button data-pot="1">${coinIco} 25</button></div></div></div>
    <p class="hint" id="fmsg"></p><button class="go" id="fOk">Готово</button>`);
   $("shc").querySelectorAll("[data-buy]").forEach(b=>b.onclick=()=>{const o=offers[+b.dataset.buy];if(S.coins<o.price){$("fmsg").textContent="Не хватает "+(o.price-S.coins)+" монет. Монеты дают тренировки и победы.";return}
     confirmBuy(GT[o.t].names[Math.min(w,5)-1]+" · "+RAR[o.r].n,o.price,gearIcon(o.t,o.r,56,o.w),()=>{if(S.coins<o.price)return;S.coins-=o.price;const it=mkGear(o.t,o.r,o.w);G.gear.push(it);if(!G.eq[o.t]||(G.gear.find(x=>x.id===G.eq[o.t])||{v:0}).v<it.v)G.eq[o.t]=it.id;save();openForge()})});
@@ -2223,14 +2224,14 @@ function rollRarity(boss){const x=Math.random();return boss?(x<.15?3:x<.5?2:1):(
 function openChest(boss){
   if(!boss){if(!G.chests)return;G.chests--}
   const w=G.maxWorld,x=Math.random();let prize,html;
-  if(!boss&&x<.35){const c=Math.round((15+Math.random()*25)*WS(w));S.coins+=c;html=`<div class="prize">${coinIco.replace('width="16" height="16"','width="64" height="64"')}<b>${c} монет</b></div>`}
+  if(!boss&&x<.35){const c=Math.round((15+Math.random()*25)*WS(w));S.coins+=c;html=`<div class="prize">${coinIco.replace('width="16" height="16"','width="72" height="72"').replace('coin_s','coin')}<b>${c} монет</b></div>`}
   else if(Math.random()<.3){const it=mkArt(rollRarity(boss),w);G.gear.push(it);const fr=!G.eq.art1?"art1":!G.eq.art2&&!artEq().some(x=>x.a===it.a)?"art2":null;if(fr)G.eq[fr]=it.id;
     html=`<div class="prize" style="--rc:${RAR[it.r].c}">${artIcon(it,96)}<b>${artName(it)}</b><span style="color:${RAR[it.r].c};font-weight:800">${RAR[it.r].n} артефакт</span><span>${artDesc(it)}${fr?" · надет":""}</span></div>`}
   else{const t=["weapon","armor","amulet"][Math.floor(Math.random()*3)],it=mkGear(t,rollRarity(boss),w);G.gear.push(it);
     if(!G.eq[t]||(G.gear.find(y=>y.id===G.eq[t])||{v:0}).v<it.v)G.eq[t]=it.id;
     html=`<div class="prize" style="--rc:${RAR[it.r].c}">${itemIcon(it,96)}<b>${gearName(it)}</b><span style="color:${RAR[it.r].c};font-weight:800">${RAR[it.r].n}</span><span>${itemStat(it)}${G.eq[t]===it.id?" · надето":""}</span></div>`}
   const bonus=Math.random()<.25;if(bonus)G.potions++;save();
-  sheet(`<div class="chest shake"><svg viewBox="0 0 120 100" width="150"><rect x="14" y="40" width="92" height="52" rx="8" fill="#a2733a"/><path d="M14 46 Q60 4 106 46Z" fill="#c98b4a"/><rect x="14" y="40" width="92" height="8" fill="#f2c14e"/><rect x="52" y="44" width="16" height="20" rx="3" fill="#f2c14e"/><rect x="56" y="52" width="8" height="8" fill="#7a5226"/></svg></div>
+  sheet(`<div class="chest shake"><img src="img/ui/${boss?"bchest":"chest"}.webp" width="150" height="150" alt=""></div>
    <h2 style="text-align:center">${boss?"Сундук босса!":"Сундук!"}</h2><div id="prz" class="przw" hidden>${html}${bonus?`<p class="hint" style="text-align:center">+ зелье здоровья</p>`:""}</div>
    <button class="go" id="chOpen">Открыть</button>`);
   say(boss?"Сундук босса!":"Выпал сундук!");
@@ -2239,17 +2240,13 @@ function openChest(boss){
 }
 
 /* ---- мини-сундук после тренировки: монетки, зелье или простая вещь ---- */
-const MINI_SVG=`<svg viewBox="0 0 120 100" width="120" aria-hidden="true"><ellipse cx="60" cy="92" rx="40" ry="5" fill="#000" opacity=".25"/>
- <rect x="24" y="48" width="72" height="40" rx="6" fill="#8a5a2e" stroke="#3a220e" stroke-width="2.5"/><path d="M24 62h72" stroke="#5a3618" stroke-width="2"/>
- <g class="mlid"><path d="M24 50 Q60 20 96 50Z" fill="#a8703a" stroke="#3a220e" stroke-width="2.5" stroke-linejoin="round"/><path d="M40 36 Q60 28 80 36" stroke="#d9a066" stroke-width="2" fill="none" opacity=".7"/></g>
- <path d="M38 34v54M82 34v54" stroke="#6e7480" stroke-width="5"/><path d="M38 34v54M82 34v54" stroke="#b7bcc6" stroke-width="1.6"/>
- <rect x="54" y="52" width="12" height="13" rx="2.5" fill="#c9cdd6" stroke="#3a3f4a" stroke-width="1.6"/><circle cx="60" cy="58" r="2" fill="#3a3f4a"/></svg>`;
+const MINI_SVG=`<img src="img/ui/mini.webp" width="130" height="130" alt="">`;
 function openMini(){
   if(!G.mini)return;G.mini--;const w=G.maxWorld,x=Math.random();let html;
   if(x>=.95){const it=mkArt(0,w);G.gear.push(it);const fr=!G.eq.art1?"art1":!G.eq.art2&&!artEq().some(y=>y.a===it.a)?"art2":null;if(fr)G.eq[fr]=it.id;
     html=`<div class="prize">${artIcon(it,84)}<b>${artName(it)}</b><span>Обычный артефакт · ${artDesc(it)}${fr?" · надет":""}</span></div>`}
-  else if(x<.45){const c=Math.round((6+Math.random()*9)*WS(w));S.coins+=c;html=`<div class="prize">${coinIco.replace('width="16" height="16"','width="56" height="56"')}<b>${c} монет</b></div>`}
-  else if(x<.75){const n=Math.random()<.15?2:1;G.potions+=n;html=`<div class="prize"><svg viewBox="0 0 24 24" width="56" height="56">${ICO.pot.replace(/<\/?svg[^>]*>/g,"")}</svg><b>Зелье здоровья${n>1?" ×2":""}</b><span>Лечит 40% здоровья в бою · всего ${G.potions}</span></div>`}
+  else if(x<.45){const c=Math.round((6+Math.random()*9)*WS(w));S.coins+=c;html=`<div class="prize">${coinIco.replace('width="16" height="16"','width="64" height="64"').replace('coin_s','coin')}<b>${c} монет</b></div>`}
+  else if(x<.75){const n=Math.random()<.15?2:1;G.potions+=n;html=`<div class="prize"><img src="img/ui/pot.webp" width="64" height="64" alt=""><b>Зелье здоровья${n>1?" ×2":""}</b><span>Лечит 40% здоровья в бою · всего ${G.potions}</span></div>`}
   else{const t=["weapon","armor","amulet"][Math.floor(Math.random()*3)],it=mkGear(t,0,w);G.gear.push(it);let on=false;
     if(!G.eq[t]||(G.gear.find(y=>y.id===G.eq[t])||{v:0}).v<it.v){G.eq[t]=it.id;on=true}
     html=`<div class="prize" style="--rc:${RAR[0].c}">${itemIcon(it,84)}<b>${gearName(it)}</b><span>Обычный · +${it.v} ${GT[it.t].st}${on?" · надето":""}</span></div>`}
