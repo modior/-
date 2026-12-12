@@ -59,6 +59,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .snd summary::after{content:"";width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-right:6px}
 .snd[open] summary::after{transform:rotate(-135deg)}.snd .mbar{margin:0 0 14px}
 body{padding-bottom:calc(env(safe-area-inset-bottom) + 76px)}
+html{min-height:100%;height:auto}body{min-height:100vh;min-height:100dvh;box-sizing:border-box}
 .nav{position:fixed;left:0;right:0;bottom:0;z-index:5;grid-template-columns:repeat(5,minmax(0,1fr))!important;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:6px max(env(safe-area-inset-left),8px,calc((100vw - 760px)/2)) calc(env(safe-area-inset-bottom) + 6px) max(env(safe-area-inset-right),8px,calc((100vw - 760px)/2))}
 .nav a{display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--mut);text-decoration:none;font-size:12px;font-weight:700;min-height:48px;justify-content:center;border-radius:12px}
 .nav a svg{width:24px;height:24px;padding:4px 16px;box-sizing:content-box;border-radius:99px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:background .2s}
@@ -3034,7 +3035,7 @@ function showTab(){let h=location.hash.slice(1);if(h==="progress")h="poses";cons
   const nv=NAVOF[t]||t;document.querySelectorAll(".nav a").forEach(a=>{if(a.dataset.t===nv)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
   if(t==="today")renderTop();
   if(gy){if(t==="today")gymToday();else if(t==="program")gymPlan();else gymProg()}else if(t==="poses"){renderBody();bSub(bTab)}
-  if(t==="profile")renderProfile();if(t==="friends")renderFriends();if(t==="settings")renderSettings();if(t==="arena")renderArena();window.scrollTo(0,0)}
+  if(t==="profile")renderProfile();if(t==="friends")renderFriends();if(t==="settings")renderSettings();if(t==="arena")renderArena();window.scrollTo(0,0);requestAnimationFrame(()=>window.scrollTo(0,0))}
 /* верх «Сегодня»: режим и неделя */
 function renderTop(){
   ["modeSw","modeSwG"].forEach(id=>{const e=$(id);if(!e)return;e.innerHTML=`<button data-md="yoga" aria-pressed="${!GYM()}">Йога</button><button data-md="gym" aria-pressed="${GYM()}">Зал</button>`;e.querySelectorAll("button").forEach(b=>b.onclick=()=>{if((b.dataset.md==="gym")!==GYM())setMode(b.dataset.md)})});
