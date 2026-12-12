@@ -1999,6 +1999,7 @@ const eLeft=()=>G.energy>=EMAX?0:Math.max(0,36e5-(Date.now()-G.eT));
 try{eTick()}catch(e){}
 setInterval(()=>{if(document.hidden)return;const a=eTick();const t=$("t-arena");if(t&&t.classList.contains("on")&&!$("sh").classList.contains("on")&&!(typeof BT!=="undefined"&&BT)){const e=$("enT");if(a)renderArena();else if(e)e.textContent=eTxt()}},30000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)try{eTick()}catch(e){}});
+if(!S.gift1){S.gift1=1;G.energy=(G.energy||0)+5;try{save()}catch(e){}setTimeout(()=>{try{toastMsg("🎁 Подарок: +5 энергии для боёв!")}catch(e){}},3500)}
 const eTxt=()=>G.energy>=EMAX?"энергия полная":"+1 через "+Math.ceil(eLeft()/6e4)+" мин";
 const RAR=[{n:"Обычный",c:"#a8a29a",m:1},{n:"Редкий",c:"#4b8ef0",m:1.6},{n:"Эпический",c:"#a35cf0",m:2.4},{n:"Легендарный",c:"#f2b13e",m:3.5}];
 const GT={weapon:{n:"Оружие",st:"урон",names:["Деревянный меч","Бронзовая секира","Стальной клинок","Ледяное копьё","Звёздный меч"],leg:["Коготь Самрука","Клинок Тэнгри","Жало Мантикоры"]},
