@@ -287,6 +287,7 @@ body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area
 .fdr{display:flex;gap:6px}.fdr button{min-height:32px;padding:0 10px;border-radius:99px;background:#ffffff10;border:1px solid var(--line);font-size:15px;color:var(--ink)}.fdr button[aria-pressed=true]{background:color-mix(in srgb,var(--acc) 25%,transparent);border-color:var(--acc)}.fdr i{font-style:normal;font-size:12px;font-weight:800}
 #frTabs button{font-size:13px;padding:0 4px}
 .fdp{display:flex;gap:8px;align-items:flex-end;background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:10px;margin-bottom:10px}.fdp textarea{flex:1;min-width:0;min-height:40px;resize:none;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:9px 12px;font:inherit;font-size:16px;line-height:1.35}.fdp button{width:40px;min-height:40px;border-radius:50%;background:var(--acc);color:#fff;border:0;padding:0;flex:none}
+.fdmore{width:100%;min-height:44px;border-radius:14px;background:var(--pan);border:1px solid var(--line);color:var(--ink);font-weight:800}
 .fdpost{white-space:pre-wrap;word-break:break-word;font-size:16px!important}
 .fdc1{margin-top:6px;font-size:14px;color:var(--ink);cursor:pointer}.fdc1 span{color:var(--mut)}
 .fdcs{margin-top:8px;border-top:1px solid var(--line);padding-top:8px;display:flex;flex-direction:column;gap:8px}.fdc{display:flex;gap:8px}.fdca{line-height:0;flex:none}.fdc b{font-size:13px}.fdc small{color:var(--mut);font-size:11px}.fdc p{margin:1px 0 0;font-size:14px;word-break:break-word}
@@ -2034,7 +2035,7 @@ function petStats(){const L=petLvl(),st=typeof petStage==="function"?petStage():
   const o={hp:Math.round(hp),atk:Math.round(atk),def:Math.round(def),crit:Math.min(.6,crit)};["vamp","thorn","dodge","berserk","focus","first","haste","regen"].forEach(k=>{if(f[k])o[k]=f[k]});return o}
 const lockLeft=()=>G.lock&&G.lock.until>Date.now()?G.lock.until-Date.now():0;
 /* ---- лента активности ---- */
-function logEv(k,x){S.ev=S.ev||[];const t=Date.now();S.ev.push(Object.assign({t,k},x||{}));S.ev=S.ev.filter(e=>t-e.t<14*864e5).slice(-30);try{save()}catch(e){}}
+function logEv(k,x){S.ev=S.ev||[];const t=Date.now();S.ev.push(Object.assign({t,k},x||{}));const ps=S.ev.filter(e=>e.k==="post").slice(-200),ot=S.ev.filter(e=>e.k!=="post"&&t-e.t<14*864e5).slice(-30);S.ev=ps.concat(ot).sort((a,b)=>a.t-b.t);try{save()}catch(e){}}
 function gameReward(kind){if(kind!=="measure")G.lock=null;
   if(kind==="workout"||kind==="strength"||kind==="quick"){try{logEv("wo",{q:kind,g:GYM()?1:0,n:totalDone()});const sk=streak();if([3,7,14,21,30,50,100].includes(sk)&&S.evSk!==sk){S.evSk=sk;logEv("sk",{n:sk})}}catch(e){}}
   const r={workout:[10,3,0,6,"тренировка",1],strength:[5,1,0,3,"силовая",0],quick:[4,1,0,2,"короткая",.3],measure:[0,1,0,0,"",0]}[kind];if(!r)return;if(r[3])tbHit(r[3],r[4]);lbAdd(r[0]);
@@ -2636,9 +2637,9 @@ const myName=()=>(S.nick||SOCNAME||"").trim();
 function totalDone(){return Object.keys(S.done||{}).length+(S.hist||[]).length+gymFin().length}
 S.fr=S.fr||S.fol||[];delete S.fol;
 function myPubLocal(){const p=S.pet;return{uid:SOCB?SOCB.uid:"",name:myName(),av:S.av||null,pbg:S.pbg||"none",lvl:petLvl(),world:G.maxWorld,boss:G.boss||0,done:totalDone(),streak:streak(),
-  pet:p?{sp:p.sp,name:String(p.name||"").slice(0,30),eq:p.eq||{},bgv:p.bgv||null,stage:petStage()}:null,gear:["weapon","armor","amulet","art1","art2"].map(t=>G.gear.find(x=>x.id===G.eq[t])).filter(Boolean).map(({t,r,w,v,k,a})=>a?{t,r,w,v,k,a}:{t,r,w,v,k}),st:petStats(),fr:(S.fr||[]).slice(0,500),tb:{wk:tbState().wk,dmg:tbState().dmg},lw:{[lbState().w.k]:lbState().w.p},lm:{[lbState().m.k]:lbState().m.p},ev:(S.ev||[]).slice(-25),rx:rxPub(),cm:cmPub()}}
-function cmPub(){const t=Date.now();S.cm=(S.cm||[]).filter(c=>t-c.t<14*864e5).slice(-40);return S.cm}
-function rxPub(){const o={},t=Date.now();Object.entries(S.rx||{}).forEach(([k,v])=>{const ts=+k.split("_").pop();if(t-ts<14*864e5)o[k]=v});S.rx=o;return o}
+  pet:p?{sp:p.sp,name:String(p.name||"").slice(0,30),eq:p.eq||{},bgv:p.bgv||null,stage:petStage()}:null,gear:["weapon","armor","amulet","art1","art2"].map(t=>G.gear.find(x=>x.id===G.eq[t])).filter(Boolean).map(({t,r,w,v,k,a})=>a?{t,r,w,v,k,a}:{t,r,w,v,k}),st:petStats(),fr:(S.fr||[]).slice(0,500),tb:{wk:tbState().wk,dmg:tbState().dmg},lw:{[lbState().w.k]:lbState().w.p},lm:{[lbState().m.k]:lbState().m.p},ev:(S.ev||[]).filter(e=>e.k==="post").slice(-200).concat((S.ev||[]).filter(e=>e.k!=="post").slice(-25)),rx:rxPub(),cm:cmPub()}}
+function cmPub(){S.cm=(S.cm||[]).slice(-300);return S.cm}
+function rxPub(){const o={};Object.entries(S.rx||{}).sort((a,b)=>+a[0].split("_").pop()-+b[0].split("_").pop()).slice(-400).forEach(([k,v])=>o[k]=v);S.rx=o;return o}
 function myPub(){const d=myPubLocal();d.name=d.name.slice(0,30);d.nl=d.name.toLowerCase();if(d.av)d.av=avNorm(d.av);return d}
 let pubT=null,pubLast="",socErr="";
 function pubSoon(){if(!SOCB||!myName())return;clearTimeout(pubT);pubT=setTimeout(async()=>{try{const d=myPub(),j=JSON.stringify(d);if(j===pubLast)return;pubLast=j;d.t=Date.now();await SOCB.put(d);socErr=""}catch(e){pubLast="";socErr=e&&e.code||String(e)}},1500)}
@@ -2647,9 +2648,9 @@ function cleanPub(d){if(!d||typeof d!=="object")return null;const o={uid:String(
   const st=d.st||{};o.st={hp:Math.max(1,+st.hp|0),atk:Math.max(1,+st.atk|0),def:Math.max(0,+st.def|0),crit:Math.min(.6,Math.max(0,+st.crit||.1))};{const cap={vamp:44,thorn:70,dodge:26,berserk:100,focus:100,first:250,haste:2,regen:12};Object.keys(cap).forEach(k=>{const v=+st[k];if(v>0)o.st[k]=Math.min(cap[k],v)})}
   if(d.pet&&SPEC[d.pet.sp]){const eq={};Object.entries(d.pet.eq||{}).forEach(([k,v])=>{if(typeof v==="string"&&IT[v])eq[k]=v});o.pet={sp:d.pet.sp,name:String(d.pet.name||"").slice(0,30),eq,bgv:PBGS.includes(d.pet.bgv)?d.pet.bgv:null,stage:Math.min(4,Math.max(0,+d.pet.stage|0))}}
   o.gear=(Array.isArray(d.gear)?d.gear:[]).filter(x=>x&&GT[x.t]&&(x.t!=="artifact"||ART[x.a])).map(x=>{const g={t:x.t,r:Math.min(3,Math.max(0,+x.r|0)),w:Math.max(1,+x.w|0),v:+x.v|0,k:Math.min(2,Math.max(0,+x.k|0))};if(x.t==="artifact"){g.a=x.a;g.v=ART[x.a].v[g.r]}return g});
-  o.ev=(Array.isArray(d.ev)?d.ev:[]).filter(e=>e&&["wo","sk","boss","leg","st","post"].includes(e.k)&&+e.t>0).slice(-25).map(e=>({t:+e.t,k:e.k,q:String(e.q||"").slice(0,10),g:+e.g?1:0,n:Math.max(0,+e.n|0),st:Math.min(4,Math.max(0,+e.st|0)),sp:SPEC[e.sp]?e.sp:"",nm:String(e.nm||"").slice(0,40),w:Math.max(0,+e.w|0),x:String(e.x||"").slice(0,300)}));
-  o.rx={};if(d.rx&&typeof d.rx==="object")Object.entries(d.rx).slice(0,300).forEach(([k,v])=>{if(/^[\w-]+_\d+$/.test(k)&&RXE.includes(v))o.rx[k]=v});
-  o.cm=(Array.isArray(d.cm)?d.cm:[]).filter(c=>c&&typeof c.k==="string"&&/^[\w-]+_\d+$/.test(c.k)&&+c.t>0&&typeof c.x==="string").slice(-40).map(c=>({k:c.k,t:+c.t,x:c.x.slice(0,200)}));
+  o.ev=(Array.isArray(d.ev)?d.ev:[]).filter(e=>e&&["wo","sk","boss","leg","st","post"].includes(e.k)&&+e.t>0).slice(-250).map(e=>({t:+e.t,k:e.k,q:String(e.q||"").slice(0,10),g:+e.g?1:0,n:Math.max(0,+e.n|0),st:Math.min(4,Math.max(0,+e.st|0)),sp:SPEC[e.sp]?e.sp:"",nm:String(e.nm||"").slice(0,40),w:Math.max(0,+e.w|0),x:String(e.x||"").slice(0,300)}));
+  o.rx={};if(d.rx&&typeof d.rx==="object")Object.entries(d.rx).slice(-400).forEach(([k,v])=>{if(/^[\w-]+_\d+$/.test(k)&&RXE.includes(v))o.rx[k]=v});
+  o.cm=(Array.isArray(d.cm)?d.cm:[]).filter(c=>c&&typeof c.k==="string"&&/^[\w-]+_\d+$/.test(c.k)&&+c.t>0&&typeof c.x==="string").slice(-300).map(c=>({k:c.k,t:+c.t,x:c.x.slice(0,200)}));
   return o}
 function profCard(d,short){
   const sl=t=>{const it=d.gear.find(x=>x.t===t);return `<div class="slot" style="--rc:${it?RAR[it.r].c:"#3a3632"}">${it?itemIcon(it,40):`<svg viewBox="0 0 40 40" width="40" height="40"><rect width="40" height="40" rx="10" fill="#2a2724"/></svg>`}<b>${it?esc(gearName(it)):GT[t].n}</b><span style="color:${it?RAR[it.r].c:"var(--mut)"}">${it?RAR[it.r].n+" · +"+it.v:"пусто"}</span></div>`};
@@ -2675,7 +2676,7 @@ function evText(e){switch(e.k){
   case"leg":return "Легендарная находка: "+e.nm+" ✨";
   case"st":return "Питомец вырос: "+(e.nm||SPEC[e.sp]&&SPEC[e.sp].n||"")+" — "+(STG[e.st]||"").toLowerCase()+" 🐣";}return""}
 const ago=t=>{const m=Math.floor((Date.now()-t)/6e4);return m<1?"только что":m<60?m+" мин назад":m<1440?Math.floor(m/60)+" ч назад":Math.floor(m/1440)+" дн назад"};
-let fdOpen="";
+let fdOpen="",fdN=40;
 function renderFeed(el){
   const me=cleanPub(myPub());me.mine=1;
   const ppl=[me,...(SOCD?SOCD.friends:[])],items=[],cms={};
@@ -2685,14 +2686,15 @@ function renderFeed(el){
   const bindComp=()=>{const f=$("fdP");if(!f)return;const ta=f.querySelector("textarea");ta.oninput=()=>{ta.style.height="auto";ta.style.height=Math.min(140,ta.scrollHeight)+"px"};
     f.onsubmit=e=>{e.preventDefault();const v=ta.value.trim().replace(/\n{3,}/g,"\n\n");if(!v)return;logEv("post",{x:v.slice(0,300)});renderFeed(el)}};
   if(!items.length){el.innerHTML=comp+`<p class="sub">Здесь будут тренировки, победы над боссами и находки — твои и друзей. Пройди тренировку или напиши пост, чтобы появилась первая запись.</p>`;bindComp();return}
-  el.innerHTML=comp+items.slice(0,40).map(({p,e,key})=>{const cnt={};ppl.forEach(q=>{const v=q.mine?(S.rx||{})[key]:q.rx&&q.rx[key];if(v)cnt[v]=(cnt[v]||0)+1});const mine=(S.rx||{})[key],cl=(cms[key]||[]).sort((a,b)=>a.c.t-b.c.t),op=fdOpen===key;
+  el.innerHTML=comp+items.slice(0,fdN).map(({p,e,key})=>{const cnt={};ppl.forEach(q=>{const v=q.mine?(S.rx||{})[key]:q.rx&&q.rx[key];if(v)cnt[v]=(cnt[v]||0)+1});const mine=(S.rx||{})[key],cl=(cms[key]||[]).sort((a,b)=>a.c.t-b.c.t),op=fdOpen===key;
     return `<div class="fdi"><div class="fda">${avSVG(p.av,42)}</div><div class="fdb"><div class="fdh"><b>${p.mine?"Ты":esc(p.name)}</b><span>${ago(e.t)}${p.mine&&e.k==="post"?` <button class="fdx" data-dp="${e.t}" aria-label="Удалить пост">×</button>`:""}</span></div><p class="${e.k==="post"?"fdpost":""}">${esc(evText(e))}</p>
      <div class="fdr">${RXE.map(r=>`<button data-rx="${r}" data-k="${key}" aria-pressed="${mine===r}">${r}${cnt[r]?` <i>${cnt[r]}</i>`:""}</button>`).join("")}<button data-cm="${key}" aria-pressed="${op}">💬${cl.length?` <i>${cl.length}</i>`:""}</button></div>
      ${cl.length&&!op?`<div class="fdc1"><b>${cl[cl.length-1].p.mine?"Ты":esc(cl[cl.length-1].p.name)}:</b> ${esc(cl[cl.length-1].c.x)}${cl.length>1?` <span>· ещё ${cl.length-1}</span>`:""}</div>`:""}
      ${op?`<div class="fdcs">${cl.map(({p:q,c})=>`<div class="fdc"><span class="fdca">${avSVG(q.av,24)}</span><div><b>${q.mine?"Ты":esc(q.name)}</b> <small>${ago(c.t)}</small>${q.mine?` <button class="fdx" data-del="${c.t}" aria-label="Удалить">×</button>`:""}<p>${esc(c.x)}</p></div></div>`).join("")||`<p class="sub" style="margin:0">Комментариев пока нет</p>`}
-       <form class="fdf" data-f="${key}"><input maxlength="200" placeholder="Написать комментарий…" enterkeyhint="send" aria-label="Комментарий"><button aria-label="Отправить">➤</button></form></div>`:""}</div></div>`}).join("");
+       <form class="fdf" data-f="${key}"><input maxlength="200" placeholder="Написать комментарий…" enterkeyhint="send" aria-label="Комментарий"><button aria-label="Отправить">➤</button></form></div>`:""}</div></div>`}).join("")+(items.length>fdN?`<button class="fdmore" id="fdMore">Показать ещё</button>`:"");
   el.querySelectorAll("[data-rx]").forEach(b=>b.onclick=()=>{S.rx=S.rx||{};const k=b.dataset.k;if(S.rx[k]===b.dataset.rx)delete S.rx[k];else S.rx[k]=b.dataset.rx;save();renderFeed(el)});
   el.querySelectorAll("[data-cm],.fdc1").forEach(b=>b.onclick=()=>{const k=b.dataset.cm||b.closest(".fdb").querySelector("[data-cm]").dataset.cm;fdOpen=fdOpen===k?"":k;renderFeed(el);const i=el.querySelector(".fdf input");if(i)i.focus()});
+  if($("fdMore"))$("fdMore").onclick=()=>{fdN+=40;renderFeed(el)};
   bindComp();el.querySelectorAll("[data-dp]").forEach(b=>b.onclick=()=>{if(!confirm("Удалить пост?"))return;S.ev=(S.ev||[]).filter(x=>!(x.k==="post"&&x.t===+b.dataset.dp));save();renderFeed(el)});
   el.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{S.cm=(S.cm||[]).filter(c=>c.t!==+b.dataset.del);save();renderFeed(el)});
   el.querySelectorAll(".fdf").forEach(f=>f.onsubmit=e=>{e.preventDefault();const v=f.querySelector("input").value.trim().replace(/\s+/g," ");if(!v)return;S.cm=S.cm||[];S.cm.push({k:f.dataset.f,t:Date.now(),x:v.slice(0,200)});save();renderFeed(el)});
