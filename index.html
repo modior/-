@@ -77,9 +77,7 @@ body{padding-bottom:calc(env(safe-area-inset-bottom) + 76px)}
 .st b{display:block;font-size:clamp(22px,6.6vw,28px);font-weight:900;line-height:1.1}
 .st span{font-size:13px;color:var(--mut)}
 </style>
-<header class="top">
-  <div><h1>Гибкая сила</h1><p id="sub1">Персональная программа йоги и силовых</p></div>
-</header>
+<div class="msw" id="modeSw" role="group" aria-label="Режим"></div><button class="wks" id="wkS" aria-label="Открыть программу"></button>
 <style>
 .qt{margin:0 0 16px;background:var(--pan);border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:16px;padding:12px 14px;cursor:pointer;text-align:left;width:100%;color:var(--ink);min-height:0;font:inherit}
 .qt q{display:block;font-size:17px;line-height:1.4;font-weight:500;quotes:"«" "»"}.qt span{display:block;margin-top:6px;font-size:13px;color:var(--mut);font-style:italic}
@@ -168,7 +166,6 @@ body{padding-bottom:calc(env(safe-area-inset-bottom) + 76px)}
 @media(max-width:380px){.qc b{font-size:13px}}
 </style>
 <section class="quick"><h3>Короткие тренировки</h3><p>Вне программы, когда мало времени. Дни не засчитывают.</p><div class="qg" id="qg"></div></section>
-<details class="snd"><summary>Музыка и голос</summary><div class="mbar" id="mMain"></div></details>
 
 
 </div>
@@ -193,6 +190,7 @@ body{padding-bottom:calc(env(safe-area-inset-bottom) + 76px)}
 .reset{background:none;color:var(--mut);font-size:14px;text-decoration:underline;margin-top:6px;padding:0 4px}
 </style>
 <section class="cal">
+  <a class="bk" href="#today">‹ Сегодня</a>
   <h2 class="ph">Моя программа</h2>
   <p class="sub" id="psub">Нажми на тренировку, чтобы посмотреть упражнения.</p>
   <div class="grid" id="grid"></div>
@@ -250,6 +248,29 @@ body{padding-bottom:calc(env(safe-area-inset-bottom) + 76px)}
 .pt.orb{background:radial-gradient(circle,#fff 0 22%,var(--c) 50%,transparent 74%);box-shadow:0 0 22px 8px var(--c)}
 .flash{position:absolute;inset:-20%;pointer-events:none;z-index:7}
 .dmg{z-index:8}@keyframes dm{0%{opacity:0;transform:translate(-50%,12px) scale(.35)}22%{opacity:1;transform:translate(-50%,-8px) scale(1.3)}100%{opacity:0;transform:translate(-50%,-48px) scale(1)}}
+
+/* --- новый интерфейс --- */
+.msw{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--pan);border:1px solid var(--line);border-radius:99px;padding:4px;margin:4px 0 12px}
+.msw button{min-height:40px;border-radius:99px;background:none;color:var(--mut);font-weight:800;font-size:15px}.msw button[aria-pressed=true]{background:var(--acc);color:#fff}
+.wks{width:100%;display:flex;flex-direction:column;gap:8px;background:var(--pan);border:1px solid var(--line);border-radius:18px;padding:12px;margin:0 0 12px;color:var(--ink);text-align:left;min-height:0;font:inherit}
+.wkt{display:flex;justify-content:space-between;align-items:baseline}.wkt b{font-size:15px}.wkt small{color:var(--accd);font-weight:700;font-size:13px}
+.wkd{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.wd{display:flex;flex-direction:column;align-items:center;gap:3px}.wd small{font-size:11px;color:var(--mut)}
+.wd i{font-style:normal;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;color:var(--mut)}
+.wd.tr i{background:#2a2724;color:var(--ink)}.wd.dn i{background:var(--ok);color:#fff}.wd.cu i{background:none;border:2px solid var(--acc);color:var(--ink)}.wd.td small{color:var(--accd);font-weight:800}
+.wkg{flex-direction:row;align-items:center;justify-content:space-between}.wkg span{display:flex;flex-direction:column}.wkg small{color:var(--mut);font-size:13px}.wkg i,.setl i{font-style:normal;font-size:24px;color:var(--mut)}
+.bk{display:inline-flex;align-items:center;min-height:40px;color:var(--accd);font-weight:800;text-decoration:none;font-size:16px}
+.phd2{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.gear,.qm{width:42px;height:42px;min-height:0;border-radius:50%;display:grid;place-items:center;background:var(--pan);border:1px solid var(--line);color:var(--ink);font-weight:900;font-size:18px;padding:0;text-decoration:none}
+.setl{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:18px;background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:12px 14px;color:var(--ink);text-decoration:none}.setl span{display:flex;flex-direction:column}.setl small{color:var(--mut);font-size:13px}
+.btnl{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:14px;background:var(--pan);border:1px solid var(--line);color:var(--ink);font-weight:800;text-decoration:none}
+.stabs{margin:4px 0 14px}.stabs button{font-size:14px;padding:0 4px}#aTabs button{font-size:13px}
+.arbar{position:sticky;top:env(safe-area-inset-top);z-index:3;display:flex;gap:6px;justify-content:space-between;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:8px 0;margin:0 0 6px}
+.arbar span{flex:1;display:flex;align-items:center;justify-content:center;gap:4px;background:var(--pan);border:1px solid var(--line);border-radius:99px;min-height:36px;font-size:14px;color:var(--mut)}.arbar b{color:var(--ink)}.arbar svg{width:16px;height:16px}
+.chq{width:100%;min-height:48px;border-radius:14px;background:#3a2a12;border:1px solid #f2c14e66;color:#f2c14e;font-weight:800;margin-bottom:6px}
+.setbox{background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:10px}
+.hlp{background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:0 14px;margin:0 0 10px;font-size:15px}.hlp>summary{min-height:50px;display:flex;align-items:center;font-weight:800;cursor:pointer}.hlp ul{padding-left:18px;margin:0 0 12px}.hlp li{margin-bottom:6px}
+.hlp.tips,.hlp.sci{border-top:1px solid var(--line);margin-top:0;padding-top:0}.hlp.sci{font-size:13px}
+#t-settings .acct{margin-top:0}
 .blog{color:#fff;text-align:center;font-weight:700;min-height:24px;text-shadow:0 1px 3px #000;margin:4px 0 10px}
 .bact{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.bact button{min-height:64px;font-weight:800;background:#1b1a18;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:14px;border:1px solid #ffffff22}
 .bact button small{font-size:10px;font-weight:600;color:#bdb4a8}#aHit{background:var(--acc)}
@@ -317,8 +338,32 @@ body{padding-bottom:calc(env(safe-area-inset-bottom) + 76px)}
 .go:disabled{opacity:.45}
 </style>
 <section id="profile"></section>
-  <div class="acct" id="acct"></div><div id="bakx"></div>
+</div>
+<div class="tab" id="t-friends"><section id="friends"></section></div>
+<div class="tab" id="t-settings"><a class="bk" href="#profile">‹ Профиль</a><h2 class="ph">Настройки</h2><div id="setx"></div>
+  <h3 class="lh">Музыка и голос</h3><div class="mbar setbox" id="mMain"></div>
+  <div class="acct" id="acct" style="margin-top:22px"></div><div id="bakx"></div>
   <div id="acctSlot"></div>
+  <h3 class="lh">Справка</h3><div id="helpx"><details class="hlp tips">
+  <summary>Как заниматься</summary>
+  <ul>
+    <li>Утром или вечером, на пустой желудок или через 2 часа после еды.</li>
+    <li>Колени можно сгибать всегда. Негибкость — это норма, растяжение должно быть ощутимым, но без боли.</li>
+    <li>Дыши носом и медленно. Задержал дыхание — значит, слишком глубоко зашёл в позу.</li>
+    <li>Острая боль в суставе или спине — сразу выходи из позы.</li>
+    <li>Дни 7, 14, 21 и 28 — восстановление. Не пропускай их: в эти дни тело и прибавляет.</li>
+  </ul>
+  <p class="note">Прогресс хранится в этом браузере на этом устройстве. Чтобы открывать как приложение: Safari → «Поделиться» → «На экран Домой».</p>
+</details><details class="hlp sci">
+  <summary>На чём основана программа</summary>
+  <ul>
+    <li><b>Позы и тесты.</b> Исследование 2016 года на мужчинах-спортсменах: 10 недель йоги дважды в неделю заметно улучшили гибкость (наклон сидя, плечи) и баланс, в контрольной группе изменений не было. В программе использованы его ключевые позы: собака, выпад, стул. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4728955/" target="_blank" rel="noopener">Polsgrove и др.</a></li>
+    <li><b>Время удержания и частота.</b> Американская коллегия спортивной медицины (ACSM): тянуться до ощущения натяжения, а не боли. Для большинства взрослых — 10–30 секунд на позу, лучше всего каждый день. Поэтому позы держатся сначала 20–45 секунд и не дольше минуты. <a href="https://www.acsm.org/blog-detail/acsm-certified-blog/2021/03/18/stretching-and-flexibility-guidelines-update" target="_blank" rel="noopener">ACSM</a></li>
+    <li><b>Спина.</b> Мягкие позы из протокола клинических испытаний йоги при болях в пояснице: кошка-корова, треугольник, поза ребёнка. Без перевёрнутых поз. <a href="https://nccih.nih.gov/research/results/spotlight/yoga-low-back-pain" target="_blank" rel="noopener">Saper и др., NIH</a></li>
+    <li><b>Силовой блок.</b> По рекомендациям ACSM для силы и мышечной массы: 8–10 упражнений на основные группы мышц, 2–3 раза в неделю, 8–12 повторов почти до утомления. <a href="https://www.aafp.org/pubs/afp/issues/1999/0115/p473.html" target="_blank" rel="noopener">ACSM, AAFP</a></li>
+    <li><b>Подход для негибких мужчин.</b> Как у Дина Полмана (Man Flow Yoga): гибкость приходит через силу кора, ягодиц и середины спины, колени можно сгибать, позы упрощаются. <a href="https://manflowyoga.com/blog/beginner-yoga-for-stiff-men-no-flexibility-required/" target="_blank" rel="noopener">Man Flow Yoga</a></li>
+  </ul>
+</details></div>
 </div>
 <div class="tab" id="t-poses"><style>
 .bm .figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:6px}
@@ -338,8 +383,9 @@ body{padding-bottom:calc(env(safe-area-inset-bottom) + 76px)}
 .libd{margin-top:26px;border-top:1px solid var(--line)}.libd>summary{list-style:none;cursor:pointer;min-height:52px;display:flex;align-items:center;justify-content:space-between;font-weight:800;font-size:18px}
 .libd>summary::-webkit-details-marker{display:none}.libd>summary::after{content:"";width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-right:6px}.libd[open]>summary::after{transform:rotate(-135deg)}
 </style>
-<section class="bm">
-  <h2 class="ph">Карта тела</h2>
+<h2 class="ph">Тело</h2><div class="ftabs stabs" id="bTabs" role="group" aria-label="Раздел"><button data-b="map" aria-pressed="true">Карта</button><button data-b="lib" aria-pressed="false">Позы</button><button data-b="meas" aria-pressed="false">Замеры</button></div>
+<div data-bs="map"><section class="bm">
+  <h3 class="lh" style="margin-top:4px">Карта тела</h3>
   <p class="sub">Что ты проработал за последние 7 дней. Нажми на зону.</p>
   <div class="figs"><div class="fg2"><svg id="bF" viewBox="0 0 120 262" aria-label="Тело спереди"></svg><span>спереди</span></div><div class="fg2"><svg id="bB" viewBox="0 0 120 262" aria-label="Тело сзади"></svg><span>сзади</span></div></div>
   <div class="zl"><span><i style="background:#24221f;border:1px solid var(--line)"></i>не было</span><span><i style="background:#2f5a3e"></i>немного</span><span><i style="background:#3d8f5c"></i>хорошо</span><span><i style="background:#3dbb72"></i>много</span></div>
@@ -347,7 +393,7 @@ body{padding-bottom:calc(env(safe-area-inset-bottom) + 76px)}
   <div class="zrows" id="zrows"></div>
   <div class="miss" id="miss" hidden></div>
 </section>
-<details class="libd"><summary>Все позы и упражнения</summary><style>
+</div><div data-bs="lib" hidden><details class="libd" open><summary>Все позы и упражнения</summary><style>
 .lib{margin-top:30px}
 .lib h3{font-size:22px;margin-bottom:4px}.lib>p{margin:0 0 12px;color:var(--mut)}
 .lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
@@ -361,24 +407,14 @@ body{padding-bottom:calc(env(safe-area-inset-bottom) + 76px)}
 <section class="lib" style="margin-top:0">
   <p>Нажми «Видео», чтобы открыть разбор позы на YouTube.</p>
   <div id="lib"></div>
-</section></details>
+</section></details></div>
 
 <style>
 .tips{margin-top:30px;border-top:2px solid var(--ink);padding-top:18px}
 .tips ul{margin:0;padding-left:20px}.tips li{margin-bottom:6px}
 .note{font-size:13px;color:var(--mut);margin-top:14px}
 </style>
-<section class="tips">
-  <h3>Как заниматься</h3>
-  <ul>
-    <li>Утром или вечером, на пустой желудок или через 2 часа после еды.</li>
-    <li>Колени можно сгибать всегда. Негибкость — это норма, растяжение должно быть ощутимым, но без боли.</li>
-    <li>Дыши носом и медленно. Задержал дыхание — значит, слишком глубоко зашёл в позу.</li>
-    <li>Острая боль в суставе или спине — сразу выходи из позы.</li>
-    <li>Дни 7, 14, 21 и 28 — восстановление. Не пропускай их: в эти дни тело и прибавляет.</li>
-  </ul>
-  <p class="note">Прогресс хранится в этом браузере на этом устройстве. Чтобы открывать как приложение: Safari → «Поделиться» → «На экран Домой».</p>
-</section>
+
 
 <style>
 .sci{margin-top:36px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;line-height:1.5;color:var(--mut)}
@@ -410,8 +446,8 @@ body{padding-bottom:calc(env(safe-area-inset-bottom) + 76px)}
 .hist span{color:var(--mut)}.hist button{background:none;color:var(--mut);min-height:36px;padding:0 8px}
 .ok{color:var(--accd);font-weight:700;font-size:14px;min-height:20px;margin-top:6px}
 </style>
-<section class="prog" id="progressSec">
-  <h2 class="ph">Прогресс</h2>
+<div data-bs="meas" hidden><section class="prog" id="progressSec">
+  <h3 class="lh" style="margin-top:4px">Замеры</h3>
   <p>Делай замеры раз в неделю (в дни 1, 8, 15, 22 и 29), утром и в одно время. Это те же тесты, что использовали в исследованиях йоги.</p>
   <div class="chips" id="chips" role="group" aria-label="Показатель"></div>
   <div class="pbox">
@@ -423,19 +459,10 @@ body{padding-bottom:calc(env(safe-area-inset-bottom) + 76px)}
     <div class="ok" id="okM" aria-live="polite"></div>
     <div class="hist" id="hist"></div>
   </div>
-</section>
+</section></div>
 
 
-<section class="sci">
-  <h3>Примечание: на чём основана программа</h3>
-  <ul>
-    <li><b>Позы и тесты.</b> Исследование 2016 года на мужчинах-спортсменах: 10 недель йоги дважды в неделю заметно улучшили гибкость (наклон сидя, плечи) и баланс, в контрольной группе изменений не было. В программе использованы его ключевые позы: собака, выпад, стул. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4728955/" target="_blank" rel="noopener">Polsgrove и др.</a></li>
-    <li><b>Время удержания и частота.</b> Американская коллегия спортивной медицины (ACSM): тянуться до ощущения натяжения, а не боли. Для большинства взрослых — 10–30 секунд на позу, лучше всего каждый день. Поэтому позы держатся сначала 20–45 секунд и не дольше минуты. <a href="https://www.acsm.org/blog-detail/acsm-certified-blog/2021/03/18/stretching-and-flexibility-guidelines-update" target="_blank" rel="noopener">ACSM</a></li>
-    <li><b>Спина.</b> Мягкие позы из протокола клинических испытаний йоги при болях в пояснице: кошка-корова, треугольник, поза ребёнка. Без перевёрнутых поз. <a href="https://nccih.nih.gov/research/results/spotlight/yoga-low-back-pain" target="_blank" rel="noopener">Saper и др., NIH</a></li>
-    <li><b>Силовой блок.</b> По рекомендациям ACSM для силы и мышечной массы: 8–10 упражнений на основные группы мышц, 2–3 раза в неделю, 8–12 повторов почти до утомления. <a href="https://www.aafp.org/pubs/afp/issues/1999/0115/p473.html" target="_blank" rel="noopener">ACSM, AAFP</a></li>
-    <li><b>Подход для негибких мужчин.</b> Как у Дина Полмана (Man Flow Yoga): гибкость приходит через силу кора, ягодиц и середины спины, колени можно сгибать, позы упрощаются. <a href="https://manflowyoga.com/blog/beginner-yoga-for-stiff-men-no-flexibility-required/" target="_blank" rel="noopener">Man Flow Yoga</a></li>
-  </ul>
-</section>
+
 </div>
 <div class="tab" id="g-today"><style>
 .gyh{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:14px}.gyh h1{font-size:clamp(28px,7vw,40px)}.gyh p{margin:4px 0 0;color:var(--mut)}
@@ -535,7 +562,7 @@ body{padding-bottom:calc(env(safe-area-inset-bottom) + 76px)}
 
 .gpr[hidden]{display:none}
 .gyico{display:inline-grid;place-items:center;width:52px;height:56px;border-radius:14px;background:var(--chip);color:var(--ink);flex:none}.gyico.sm{width:34px;height:38px;border-radius:10px}.gyl .gya{display:flex;align-items:center;gap:10px}
-</style><header class="gyh"><div><h1>Дневник зала</h1><p>Подходы, веса и прогресс. Каждая тренировка растит питомца.</p></div></header><div id="gyPet"></div><div id="gyMus"></div><div id="gyT"></div></div>
+</style><div class="msw" id="modeSwG" role="group" aria-label="Режим"></div><button class="wks wkg" id="wkG"><span><b>Расписание зала</b><small>Дни, упражнения и планы</small></span><i>›</i></button><div id="gyPet"></div><div id="gyMus"></div><div id="gyT"></div></div>
 <div class="tab" id="g-program"><style>
 .gwk{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid var(--line);align-items:start}.gwk:last-child{border:0}.gwk b{padding-top:7px}
 @media(max-width:520px){.gwk{grid-template-columns:1fr}}
@@ -543,7 +570,7 @@ body{padding-bottom:calc(env(safe-area-inset-bottom) + 76px)}
 .gcal button{aspect-ratio:1/1.05;min-height:0;border-radius:10px;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-weight:800;font-size:15px;border:2px solid transparent;padding:0}
 .gcal button.dn{background:var(--ok);color:#06150c}.gcal button.lg{background:var(--chip)}.gcal button.td{border-color:var(--acc)}.gcal button.o{opacity:.35}
 .gdots{display:flex;gap:2px;height:6px}.gdots i{width:6px;height:6px;border-radius:50%;background:var(--c)}
-</style><div id="gyP"></div></div>
+</style><a class="bk" href="#today">‹ Сегодня</a><div id="gyP"></div></div>
 <div class="tab" id="g-poses"><style>
 .gfig{position:relative;height:250px;margin-top:10px}.gfig>svg{position:absolute;inset:0;width:100%;height:100%}
 .gbar{display:grid;grid-template-columns:84px minmax(0,1fr) 74px;gap:10px;align-items:center;margin:6px 0;font-size:14px}.gbar div{height:14px;border-radius:7px;background:var(--c)}.gbar span:last-child{text-align:right;white-space:nowrap}
@@ -596,7 +623,7 @@ button:disabled{opacity:.6}
 <div id="cloudNew" hidden style="position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top) + 10px);z-index:45;background:#14291c;border:1px solid #3dbb72;color:#e9f7ee;border-radius:14px;padding:12px;font:600 15px Archivo,system-ui,sans-serif">В облаке есть более свежий прогресс. <a href="#today" onclick="location.reload();return false" style="color:#3dbb72">Загрузить</a></div>
 <nav class="nav" aria-label="Разделы">
   <a href="#today" data-t="today"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5c1.9 2 2.9 4.4 2.9 7s-1 5-2.9 6.5c-1.9-1.5-2.9-3.9-2.9-6.5s1-5 2.9-7z"/><path d="M8.6 9.3C6.5 9.1 4.6 9.7 3 11c.7 3.8 4 6.7 9 7"/><path d="M15.4 9.3c2.1-.2 4 .4 5.6 1.7-.7 3.8-4 6.7-9 7"/><path d="M6 21h12"/></svg>Сегодня</a>
-  <a href="#program" data-t="program"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M9 15.2l2 2 4-4"/></svg>Программа</a>
+  <a href="#friends" data-t="friends"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.3"/><path d="M3 19.5a6 6 0 0 1 12 0"/><circle cx="16.8" cy="9.5" r="2.6"/><path d="M15.6 14.2a5 5 0 0 1 5.9 4.8"/></svg>Друзья</a>
   <a href="#poses" data-t="poses"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.3" r="2"/><path d="M5 3.5l4.5 5h5L19 3.5"/><path d="M9.5 8.5l.8 5.5h3.4l.8-5.5"/><path d="M10.3 14l-2 7M13.7 14l2 7"/></svg>Тело</a>
   <a href="#arena" data-t="arena"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6M16 16l4 4M19 21l2-2"/><path d="M14.5 6.5L18 3h3v3l-3.5 3.5"/><path d="M5 14l4 4M7 17l-3 3M3 19l2 2"/></svg>Арена</a>
   <a href="#profile" data-t="profile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.3"/><circle cx="12" cy="10" r="3.2"/><path d="M6.3 18.5a7 7 0 0 1 11.4 0"/></svg>Профиль</a>
@@ -977,6 +1004,7 @@ function render(){
      h+=x?`<button class="d${S.done[x.n]?" done":""}${S.part[x.n]&&!S.done[x.n]?" part":""}${x.n===cur&&!S.done[x.n]?" cur":""}${x.n===sel?" sel":""}" data-n="${x.n}" aria-label="Тренировка ${x.n}, ${x.title}${x.str?", плюс "+WK[x.str].n.toLowerCase():""}"><b>${x.n}</b><i>${x.ab}</i>${x.str?'<svg class="db" viewBox="0 0 24 24"><use href="#dbI"/></svg>':""}</button>`:'<div class="d off" aria-label="Отдых"><i>отдых</i></div>'}}
    $("grid").innerHTML=h}
   if(typeof renderPet==="function"&&$("petc"))renderPet();
+  try{renderTop()}catch(e){}
 }
 $("grid").onclick=e=>{const b=e.target.closest(".d");if(!b)return;sel=+b.dataset.n;render();location.hash="today"};
 let armed=false;
@@ -2047,31 +2075,38 @@ const enemyHTML=(type,col,boss)=>{const a=SPR[type]||{w:100,h:100},B=boss?186:16
   return `<svg viewBox="0 0 200 200" class="ensvg"><ellipse cx="100" cy="181" rx="${iw*.4}" ry="6" fill="rgba(0,0,0,.3)"/><g${MFLIP.has(type)?' transform="translate(200 0) scale(-1 1)"':""}><image href="img/${type}.webp" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${iw.toFixed(1)}" height="${ih.toFixed(1)}"/></g></svg>`};
 
 /* ---- вкладка Арена ---- */
+let arTab="map";
 function renderArena(){
   const el=$("arena");if(!el)return;
   const p=S.pet,st=p?petStage():0,ps=petStats(),w=G.world,W=world(w),prog=G.prog[w]||0,eqH=t=>{const it=G.gear.find(x=>x.id===G.eq[t]);
     return `<button class="slot" data-slot="${t}" style="--rc:${it?RAR[it.r].c:"#3a3632"}">${it?itemIcon(it,44):`<svg viewBox="0 0 40 40" width="44" height="44"><rect width="40" height="40" rx="10" fill="#2a2724"/><path d="M20 13v14M13 20h14" stroke="#6e665c" stroke-width="3" stroke-linecap="round"/></svg>`}<b>${it?gearName(it):t.startsWith("art")?"Артефакт":GT[t].n}</b><span>${it?itemStat(it):"пусто"}</span></button>`};
   const nodes=[[40,250],[120,212],[60,168],[140,128],[70,86],[150,40]];
-  el.innerHTML=`<h2 class="ph">Арена</h2>
+  el.innerHTML=`<div class="phd2"><h2 class="ph">Арена</h2><button class="qm" id="arHelp" aria-label="Как это работает">?</button></div>
+   <div class="arbar"><span>${ICO.en}<b>${G.energy}</b>/${EMAX}</span><span>${coinIco}<b>${S.coins}</b></span><span>${ICO.pot}<b>${G.potions}</b></span><span class="arl">ур. <b>${petLvl()}</b></span></div>
+   <div class="ftabs stabs" id="aTabs" role="group" aria-label="Раздел Арены" style="grid-template-columns:repeat(4,minmax(0,1fr))">${[["map","Карта"],["gear","Снаряжение"],["boss","Босс"],["lb","Рейтинг"]].map(([k,n])=>`<button data-a="${k}" aria-pressed="${arTab===k}">${n}${k==="gear"&&(G.chests||G.mini)?' <i class="cnt">'+(G.chests+G.mini)+'</i>':""}</button>`).join("")}</div>
+   <div data-as="gear"${arTab==="gear"?"":" hidden"}>
    <div class="ahead"><div class="apet">${p?petSVG(p,st,"happy"):""}</div><div class="ainfo"><b>${p?(st?p.name||SPEC[p.sp].n:"Яйцо"):"Нет питомца"}</b><span>Уровень ${petLvl()} · до следующего ${10-G.xp%10} оп.</span>
-    <div class="astats"><span>${ICO.hp}${ps.hp}</span><span>${ICO.atk}${ps.atk}</span><span>${ICO.def}${ps.def}</span></div>
-    <div class="astats"><span>${ICO.en}${G.energy}/${EMAX}</span><span>${coinIco}${S.coins}</span><span>${ICO.pot}${G.potions}</span></div></div></div>
-   <p class="sub">Уровень растёт от тренировок: +10 очков за тренировку, +5 за силовую, +4 за короткую. Энергия для боёв тоже только от тренировок. Сундуки выпадают только с боссов.</p>
+    <div class="astats"><span>${ICO.hp}${ps.hp}</span><span>${ICO.atk}${ps.atk}</span><span>${ICO.def}${ps.def}</span></div></div></div>
    ${p&&st?`<p class="skl">✦ Навык: <b>${esc(SKILL[p.sp].n)}</b> — ${SKILL[p.sp].d}${st>=4?" (+20% на взрослой стадии)":""}</p>`:""}
-   <div class="tbc" id="tbc"></div>
    ${G.mini?`<button class="go chestb minib" id="openMini">Мини-сундук · ${G.mini}</button>`:""}
    ${G.chests?`<button class="go chestb" id="openCh">Открыть сундук · ${G.chests}</button>`:""}
    <h3 class="lh">Снаряжение</h3><div class="slots">${eqH("weapon")}${eqH("armor")}${eqH("amulet")}</div><div class="slots slots2">${eqH("art1")}${eqH("art2")}</div>
-   <div class="abtn"><button id="gShop">Кузница</button><button id="gInv">Инвентарь · ${G.gear.length}</button></div>
-   <h3 class="lh">Мир ${w}: ${W.n}</h3>
+   <div class="abtn"><button id="gShop">Кузница</button><button id="gInv">Инвентарь · ${G.gear.length}</button></div></div>
+   <div data-as="boss"${arTab==="boss"?"":" hidden"}><div class="tbc" id="tbc"></div></div>
+   <div data-as="map"${arTab==="map"?"":" hidden"}>
+   ${G.chests||G.mini?`<button class="chq" id="goGear">🎁 Есть сундуки: ${G.chests+G.mini} — открыть</button>`:""}
+   <h3 class="lh" style="margin-top:6px">Мир ${w}: ${W.n}</h3>
    ${G.maxWorld>1?`<div class="wsel">${Array.from({length:G.maxWorld},(_,i)=>`<button data-w="${i+1}" aria-pressed="${i+1===w}">${i+1}</button>`).join("")}</div>`:""}
    <div class="map" style="--b1:${W.bg[0]};--b2:${W.bg[1]}"><svg viewBox="0 0 200 290" class="mapsvg"><path d="M${nodes.map(n=>n.join(",")).join(" L")}" stroke="#ffffff" stroke-opacity=".5" stroke-width="4" stroke-dasharray="2 8" stroke-linecap="round" fill="none"/>
     ${nodes.map(([x,y],i)=>{const done=i<prog,lk=i===prog&&lockLeft()&&G.lock.w===w&&G.lock.i===i,cur=i===prog&&!lk,boss=i===5,r=boss?20:14;
       return `<g class="node${cur?" cur":""}" data-n="${i}" style="cursor:${done||cur?"pointer":"default"}"><circle cx="${x}" cy="${y}" r="${r+4}" fill="#000" opacity=".25"/><circle cx="${x}" cy="${y}" r="${r}" fill="${done?"#3dbb72":cur?"#ef6a3c":lk?"#8a3a3a":"#5a544c"}" stroke="#fff" stroke-width="2.5"/>
        ${boss?`<path d="M${x-9},${y+4} L${x-9},${y-6} L${x-4},${y-1} L${x},${y-8} L${x+4},${y-1} L${x+9},${y-6} L${x+9},${y+4}Z" fill="#fff"/>`:done?`<path d="M${x-6},${y} l4,4 l8,-8" stroke="#fff" stroke-width="3" fill="none"/>`:`<text x="${x}" y="${y+5}" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">${i+1}</text>`}</g>`}).join("")}</svg></div>
-   <p class="sub">${prog>=6?"Мир пройден! Можно переигрывать бои за монеты.":lockLeft()&&G.lock.w===w&&G.lock.i===prog?`🔒 ${esc(G.lock.name)}: реванш через ${Math.ceil(lockLeft()/60000)} мин или после короткой тренировки.`:`Следующий бой: ${prog===5?"БОСС — "+W.boss[1]:W.en[prog][1]}. Нажми на оранжевую точку.`}</p>
-   <h3 class="lh">Рейтинг игроков</h3>${SOCB?(myName()?`<div id="lbx"></div>`:`<p class="sub">Укажи имя в «Профиле», чтобы попасть в рейтинг.</p>`):`<p class="sub">${typeof window.firebase!=="undefined"?"Войди в аккаунт, чтобы соревноваться в рейтинге недели и месяца.":"Рейтинг работает в версии на сайте с аккаунтом."}</p>`}`;
-  renderTB();if($("lbx"))renderLB();
+   <p class="sub">${prog>=6?"Мир пройден! Можно переигрывать бои за монеты.":lockLeft()&&G.lock.w===w&&G.lock.i===prog?`🔒 ${esc(G.lock.name)}: реванш через ${Math.ceil(lockLeft()/60000)} мин или после короткой тренировки.`:`Следующий бой: ${prog===5?"БОСС — "+W.boss[1]:W.en[prog][1]}. Нажми на оранжевую точку.`}</p></div>
+   <div data-as="lb"${arTab==="lb"?"":" hidden"}><h3 class="lh" style="margin-top:6px">Рейтинг игроков</h3>${SOCB?(myName()?`<div id="lbx"></div>`:`<p class="sub">Укажи имя в «Профиле», чтобы попасть в рейтинг.</p>`):`<p class="sub">${typeof window.firebase!=="undefined"?"Войди в аккаунт, чтобы соревноваться в рейтинге недели и месяца.":"Рейтинг работает в версии на сайте с аккаунтом."}</p>`}</div>`;
+  renderTB();if($("lbx")&&arTab==="lb")renderLB();
+  el.querySelectorAll("#aTabs button").forEach(b=>b.onclick=()=>{arTab=b.dataset.a;renderArena()});
+  if($("goGear"))$("goGear").onclick=()=>{arTab="gear";renderArena()};
+  $("arHelp").onclick=()=>{sheet(`<h2>Как работает Арена</h2><p class="hint"><b>Уровень питомца</b> растёт от тренировок: +10 очков за тренировку из программы, +5 за силовую, +4 за короткую.</p><p class="hint"><b>Энергия</b> ${ICO.en} для боёв тоже даётся только за тренировки: +3 за тренировку из программы, +1 за силовую и короткую.</p><p class="hint"><b>Карта:</b> побеждай врагов по порядку, в конце мира — босс. После победы над боссом открывается следующий мир.</p><p class="hint"><b>Сундуки</b> выпадают с боссов, мини-сундуки — после тренировок. Открывай их во вкладке «Снаряжение».</p><p class="hint"><b>Босс недели</b> — общий для тебя и друзей: каждая тренировка бьёт его.</p><button class="go" id="ahOk">Понятно</button>`);$("ahOk").onclick=sheetClose};
   if($("openCh"))$("openCh").onclick=()=>openChest();if($("openMini"))$("openMini").onclick=()=>openMini();
   $("gShop").onclick=()=>openForge();$("gInv").onclick=()=>openInv();
   el.querySelectorAll(".slot").forEach(b=>b.onclick=()=>openInv(b.dataset.slot));
@@ -2479,11 +2514,11 @@ function cleanPub(d){if(!d||typeof d!=="object")return null;const o={uid:String(
   if(d.pet&&SPEC[d.pet.sp]){const eq={};Object.entries(d.pet.eq||{}).forEach(([k,v])=>{if(typeof v==="string"&&IT[v])eq[k]=v});o.pet={sp:d.pet.sp,name:String(d.pet.name||"").slice(0,30),eq,bgv:PBGS.includes(d.pet.bgv)?d.pet.bgv:null,stage:Math.min(4,Math.max(0,+d.pet.stage|0))}}
   o.gear=(Array.isArray(d.gear)?d.gear:[]).filter(x=>x&&GT[x.t]&&(x.t!=="artifact"||ART[x.a])).map(x=>{const g={t:x.t,r:Math.min(3,Math.max(0,+x.r|0)),w:Math.max(1,+x.w|0),v:+x.v|0,k:Math.min(2,Math.max(0,+x.k|0))};if(x.t==="artifact"){g.a=x.a;g.v=ART[x.a].v[g.r]}return g});
   return o}
-function profCard(d){
+function profCard(d,short){
   const sl=t=>{const it=d.gear.find(x=>x.t===t);return `<div class="slot" style="--rc:${it?RAR[it.r].c:"#3a3632"}">${it?itemIcon(it,40):`<svg viewBox="0 0 40 40" width="40" height="40"><rect width="40" height="40" rx="10" fill="#2a2724"/></svg>`}<b>${it?esc(gearName(it)):GT[t].n}</b><span style="color:${it?RAR[it.r].c:"var(--mut)"}">${it?RAR[it.r].n+" · +"+it.v:"пусто"}</span></div>`};
   return `<div class="pcard"><div class="ppet">${d.pet?petSVG(d.pet,d.pet.stage,"happy"):""}</div><div class="pinf"><b>${d.pet?esc(d.pet.stage?d.pet.name||SPEC[d.pet.sp].n:"Яйцо"):"Нет питомца"}</b><span>${d.pet?SPEC[d.pet.sp].n:""}</span>
-    <div class="astats"><span>${ICO.hp}${d.st.hp}</span><span>${ICO.atk}${d.st.atk}</span><span>${ICO.def}${d.st.def}</span></div>${d.pet&&d.pet.stage?`<small class="skl">✦ ${esc(SKILL[d.pet.sp].n)}</small>`:""}</div></div>
-   <div class="slots" style="margin-top:8px">${sl("weapon")}${sl("armor")}${sl("amulet")}</div>${d.gear.some(x=>x.t==="artifact")?`<div class="arts">${d.gear.filter(x=>x.t==="artifact").map(x=>`<div class="artc" style="--rc:${RAR[x.r].c}">${artIcon(x,36)}<span><b>${esc(artName(x))}</b><small>${esc(artDesc(x))}</small></span></div>`).join("")}</div>`:""}`}
+    <div class="astats"><span>${ICO.hp}${d.st.hp}</span><span>${ICO.atk}${d.st.atk}</span><span>${ICO.def}${d.st.def}</span></div>${d.pet&&d.pet.stage?`<small class="skl">✦ ${esc(SKILL[d.pet.sp].n)}</small>`:""}</div></div>${short?"":`
+   <div class="slots" style="margin-top:8px">${sl("weapon")}${sl("armor")}${sl("amulet")}</div>${d.gear.some(x=>x.t==="artifact")?`<div class="arts">${d.gear.filter(x=>x.t==="artifact").map(x=>`<div class="artc" style="--rc:${RAR[x.r].c}">${artIcon(x,36)}<span><b>${esc(artName(x))}</b><small>${esc(artDesc(x))}</small></span></div>`).join("")}</div>`:""}`}`}
 const statRow=d=>`<div class="pst"><div><b>${d.lvl}</b><span>уровень</span></div><div><b>${d.world}</b><span>мир</span></div><div><b>${d.boss}</b><span>боссов</span></div><div><b>${d.done}</b><span>тренировок</span></div><div><b>${d.streak}</b><span>серия</span></div></div>`;
 const hero=(d,mine)=>`<div class="phero${d.pbg&&d.pbg!=="none"?" hasbg":""}">${pbgSVG(d.pbg)}<div class="phin">${mine?`<button class="avb" id="avEdit" aria-label="Изменить аватар">${avSVG(d.av,96,1)}<i>✎</i></button>`:avSVG(d.av,92,1)}
   <div class="pnm"><b>${esc(d.name||"Без имени")}</b>${mine?(!S.nick?`<button class="lnk" id="nmEdit">${myName()?"Изменить имя":"Указать имя"}</button>`:(S.nickCh||0)<1?`<button class="lnk" id="nmEdit">Изменить имя · 1 раз</button>`:""):`<span>${d.pet&&d.pet.stage?esc(d.pet.name||SPEC[d.pet.sp].n)+" · ур. "+d.lvl:"уровень "+d.lvl}</span>`}</div></div>${mine?`<button class="pbgb" id="pbgB">Фон</button>`:""}</div>`;
@@ -2493,7 +2528,7 @@ let SOCD=null,socLoading=null,frTab="fr";
 const cidOf=u=>[SOCB.uid,u].sort().join("_");
 const relOf=u=>{if(!SOCD)return(S.fr||[]).includes(u)?"out":"none";if(SOCD.friends.some(x=>x.uid===u))return"friend";if(SOCD.reqs.some(x=>x.uid===u))return"in";return(S.fr||[]).includes(u)?"out":"none"};
 const unread=f=>{const m=SOCD&&SOCD.last[f.uid];return !!(m&&m.from!==SOCB.uid&&+m.t>((S.read||{})[cidOf(f.uid)]||0))};
-function updBadge(){const a=document.querySelector('.nav a[data-t="profile"]');if(!a||!SOCD)return;a.classList.toggle("dot",SOCD.reqs.length>0||SOCD.friends.some(unread))}
+function updBadge(){const a=document.querySelector('.nav a[data-t="friends"]');if(!a||!SOCD)return;a.classList.toggle("dot",SOCD.reqs.length>0||SOCD.friends.some(unread))}
 function loadSoc(){if(!SOCB)return Promise.resolve();if(socLoading)return socLoading;
   socLoading=(async()=>{try{
     const inc=(await SOCB.incoming(SOCB.uid)).map(cleanPub).filter(x=>x&&x.uid&&x.uid!==SOCB.uid),my=S.fr||[],incU=new Set(inc.map(x=>x.uid));
@@ -2523,30 +2558,34 @@ function bindRows(root,l,after){
   root.querySelectorAll("[data-h]").forEach(b=>b.onclick=()=>{S.frHide=(S.frHide||[]).concat(b.dataset.h);save();if(SOCD)SOCD.reqs=SOCD.reqs.filter(x=>x.uid!==b.dataset.h);updBadge();after&&after()});
 }
 function renderProfile(){
-  const el=$("profile");if(!el)return;const me=cleanPub(myPubLocal());
-  const lists=SOCD?{fr:SOCD.friends,req:SOCD.reqs,out:SOCD.out}:null;
-  el.innerHTML=`<h2 class="ph">Профиль</h2>${hero(me,true)}
+  const el=$("profile");if(!el){renderFriends();return}const me=cleanPub(myPubLocal());
+  el.innerHTML=`<div class="phd2"><h2 class="ph">Профиль</h2><a class="gear" href="#settings" aria-label="Настройки"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a></div>${hero(me,true)}
    ${S.av?"":`<button class="go" id="avNew" style="width:100%;margin-top:10px">Создать аватар</button>`}
    ${statRow(me)}
-   ${SOCB?`<h3 class="lh">Друзья</h3>${myName()?"":`<p class="sub">Сначала укажи своё имя — по нему друзья найдут тебя.</p>`}
-    <div class="ftabs" id="frTabs" role="group"><button data-t="fr" aria-pressed="${frTab==="fr"}">Друзья${lists?" · "+lists.fr.length:""}</button><button data-t="req" aria-pressed="${frTab==="req"}">Заявки${lists&&lists.req.length?` <i class="cnt">${lists.req.length}</i>`:""}</button><button data-t="out" aria-pressed="${frTab==="out"}">Отправленные</button></div>
-    <div class="ulist" id="fList">${!lists?`<p class="sub">Загружаю…</p>`:lists[frTab].length?lists[frTab].map(d=>uRow(d)).join(""):`<p class="sub">${frTab==="fr"?"Пока нет друзей. Найди их по имени ниже — когда друг примет заявку, сможете переписываться и устраивать бои питомцев.":frTab==="req"?"Новых заявок нет.":"Ты пока никому не отправлял заявок."}</p>`}</div>
-    <form class="srch" id="qF"><input id="q" type="search" placeholder="Найти по имени" autocomplete="off" enterkeyhint="search" aria-label="Имя друга"><button>Найти</button></form><div id="qRes" class="ulist"></div>
-    ${socErr?`<p class="sub" style="color:#ff9b7a">Друзья пока не работают: ${esc(socErr)}${/permission/i.test(socErr)?". Нужно обновить правила базы данных (см. инструкцию).":""}</p>`:""}`
-   :`<div class="nosoc"><b>Друзья и сообщения</b><p>${typeof window.firebase!=="undefined"?"Войди в аккаунт, чтобы добавлять друзей, переписываться и устраивать бои питомцев.":"Друзья и сообщения работают в версии на сайте с аккаунтом."}</p>${typeof window.firebase!=="undefined"?'<button id="socIn">Войти</button>':""}</div>`}
-   <h3 class="lh">Мой питомец и снаряжение</h3>${profCard(me)}
-   <h3 class="lh">Режим приложения</h3><div class="ftabs" id="mdT" role="group" aria-label="Режим" style="grid-template-columns:repeat(2,minmax(0,1fr))"><button data-md="yoga" aria-pressed="${!GYM()}">Йога</button><button data-md="gym" aria-pressed="${GYM()}">Зал</button></div><p class="sub" style="margin-top:6px">Питомец, монеты, Арена и друзья общие для обоих режимов. Записи из зала и программа йоги сохраняются при переключении.</p>
-   <h3 class="lh">Оформление</h3><div class="ftabs" id="thm" role="group" aria-label="Тема">${[["dark","Тёмная"],["light","Светлая"],["auto","Как в системе"]].map(([k,n])=>`<button data-th="${k}" aria-pressed="${(S.theme||"dark")===k}">${n}</button>`).join("")}</div>`;
-  el.querySelectorAll("[data-th]").forEach(b=>b.onclick=()=>{S.theme=b.dataset.th;save();applyTheme();renderProfile()});
-  el.querySelectorAll("[data-md]").forEach(b=>b.onclick=()=>setMode(b.dataset.md));
-  $("avEdit").onclick=()=>openAvatar();if($("avNew"))$("avNew").onclick=()=>openAvatar();$("pbgB").onclick=openPbg;
+   <h3 class="lh">Мой питомец</h3>${profCard(me,true)}
+   <div class="abtn" style="margin-top:10px"><button id="prCol">Коллекция питомцев</button><a class="btnl" href="#arena">Снаряжение ›</a></div>
+   <a class="setl" href="#settings"><span><b>Настройки</b><small>Оформление, музыка, аккаунт, резервные копии, справка</small></span><i>›</i></a>`;
+  $("avEdit").onclick=()=>openAvatar();if($("avNew"))$("avNew").onclick=()=>openAvatar();$("pbgB").onclick=openPbg;$("prCol").onclick=()=>openCol();
   if($("nmEdit"))$("nmEdit").onclick=()=>{const chg=!!S.nick;sheet(`<h2>Твоё имя</h2><p class="hint">Его увидят друзья. По нему тебя можно будет найти.</p>${chg?`<p class="hint" style="color:#ff9b7a"><b>Изменить имя можно только один раз.</b> После этого поменять его уже не получится.</p>`:`<p class="hint">Потом имя можно будет изменить только один раз — выбирай внимательно.</p>`}<input id="nmI" class="tin" maxlength="30" value="${esc(myName())}" autocomplete="nickname"><p class="hint" id="nmM"></p><button class="go" id="nmOk">Сохранить</button>`);
     $("nmI").focus();$("nmOk").onclick=()=>{const v=$("nmI").value.trim().replace(/\s+/g," ");if(v.length<2){$("nmM").textContent="Минимум 2 буквы.";return}if(chg&&v===S.nick){sheetClose();return}if(chg&&(S.nickCh||0)>=1)return;if(chg)S.nickCh=(S.nickCh||0)+1;S.nick=v;save();sheetClose();renderProfile()}};
+  renderFriends();
+}
+function renderFriends(){
+  const el=$("friends");if(!el)return;
+  const lists=SOCD?{fr:SOCD.friends,req:SOCD.reqs,out:SOCD.out}:null;
+  el.innerHTML=`<h2 class="ph">Друзья</h2>
+   ${SOCB?`${myName()?"":`<div class="nosoc"><b>Укажи своё имя</b><p>По нему друзья найдут тебя.</p><button id="frNm">Указать имя</button></div>`}
+    <form class="srch" id="qF"><input id="q" type="search" placeholder="Найти по имени" autocomplete="off" enterkeyhint="search" aria-label="Имя друга"><button>Найти</button></form><div id="qRes" class="ulist"></div>
+    <div class="ftabs" id="frTabs" role="group"><button data-t="fr" aria-pressed="${frTab==="fr"}">Друзья${lists?" · "+lists.fr.length:""}</button><button data-t="req" aria-pressed="${frTab==="req"}">Заявки${lists&&lists.req.length?` <i class="cnt">${lists.req.length}</i>`:""}</button><button data-t="out" aria-pressed="${frTab==="out"}">Отправленные</button></div>
+    <div class="ulist" id="fList">${!lists?`<p class="sub">Загружаю…</p>`:lists[frTab].length?lists[frTab].map(d=>uRow(d)).join(""):`<p class="sub">${frTab==="fr"?"Пока нет друзей. Найди их по имени выше — когда друг примет заявку, сможете переписываться и устраивать бои питомцев.":frTab==="req"?"Новых заявок нет.":"Ты пока никому не отправлял заявок."}</p>`}</div>
+    ${socErr?`<p class="sub" style="color:#ff9b7a">Друзья пока не работают: ${esc(socErr)}${/permission/i.test(socErr)?". Нужно обновить правила базы данных (см. инструкцию).":""}</p>`:""}`
+   :`<div class="nosoc"><b>Друзья и сообщения</b><p>${typeof window.firebase!=="undefined"?"Войди в аккаунт, чтобы добавлять друзей, переписываться и устраивать бои питомцев.":"Друзья и сообщения работают в версии на сайте с аккаунтом."}</p>${typeof window.firebase!=="undefined"?'<button id="socIn">Войти</button>':""}</div>`}`;
+  if($("frNm"))$("frNm").onclick=()=>{location.hash="profile";setTimeout(()=>{const b=$("nmEdit");if(b)b.click()},250)};
   if($("socIn"))$("socIn").onclick=async()=>{const u=await window.__showAuth(false);if(u){try{localStorage.removeItem(KEY0+"-guest")}catch(e){}location.reload()}};
   if(!SOCB)return;
-  if(!SOCD)loadSoc().then(()=>{if($("t-profile").classList.contains("on"))renderProfile()});
-  el.querySelectorAll("#frTabs button").forEach(b=>b.onclick=()=>{frTab=b.dataset.t;renderProfile()});
-  if(lists)bindRows($("fList"),lists[frTab],renderProfile);
+  if(!SOCD)loadSoc().then(()=>{if($("t-friends").classList.contains("on")||$("t-profile").classList.contains("on"))renderFriends()});
+  el.querySelectorAll("#frTabs button").forEach(b=>b.onclick=()=>{frTab=b.dataset.t;renderFriends()});
+  if(lists)bindRows($("fList"),lists[frTab],renderFriends);
   $("qF").onsubmit=async e=>{e.preventDefault();const q=$("q").value.trim().toLowerCase();if(q.length<2){$("qRes").innerHTML=`<p class="sub">Введи хотя бы 2 буквы.</p>`;return}
     $("qRes").innerHTML=`<p class="sub">Ищу…</p>`;
     try{const l=(await SOCB.search(q)).map(cleanPub).filter(x=>x&&x.uid!==SOCB.uid);const draw=()=>{$("qRes").innerHTML=l.length?l.map(d=>uRow(d)).join(""):`<p class="sub">Никого не нашёл. Проверь имя или попроси друга указать имя в профиле.</p>`;bindRows($("qRes"),l,draw)};draw()}
@@ -2634,7 +2673,7 @@ function mkSocClaude(db,id){const col=db.collection("profiles");
   return{uid:id,put:d=>col.doc(id).set(d),get:async u=>{const s=await col.doc(u).get();return s&&s.exists?s.data():null},
    search:async q=>(await all()).filter(d=>String(d.nl||"").includes(q)),top:async(f,k)=>(await all()).filter(d=>d[f]&&+d[f][k]>0).sort((a,b)=>b[f][k]-a[f][k]).slice(0,50),incoming:async u=>(await all()).filter(d=>(d.fr||[]).includes(u)),
    send:(c,m)=>mc(c).doc(Date.now().toString(36)+Math.random().toString(36).slice(2,6)).set(m),markRead:(c,t)=>db.collection("chats/"+c+"/read").doc(id).set({t}),readOf:async(c,u)=>{const s=await db.collection("chats/"+c+"/read").doc(u).get();return s&&s.exists?+(s.data().t)||0:0},msgs,last:async c=>(await msgs(c)).slice(-1)[0]||null}}
-setInterval(()=>{if(SOCB&&!document.hidden&&!socLoading)loadSoc().then(()=>{if($("t-profile")&&$("t-profile").classList.contains("on")&&!$("sh").classList.contains("on"))renderProfile()})},60000);
+setInterval(()=>{if(SOCB&&!document.hidden&&!socLoading)loadSoc().then(()=>{if((($("t-profile")&&$("t-profile").classList.contains("on"))||($("t-friends")&&$("t-friends").classList.contains("on")))&&!$("sh").classList.contains("on"))renderProfile()})},60000);
 setTimeout(()=>{if(SOCB)loadSoc()},4000);
 
 function applyTheme(){const m=S.theme||"dark",lt=m==="light"||(m==="auto"&&window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches);
@@ -2871,12 +2910,34 @@ function setMode(m){
 gymNav();
 
 /* ---- вкладки ---- */
-const TABS=["today","program","poses","arena","profile"];
+const TABS=["today","program","poses","arena","friends","profile","settings"],NAVOF={program:"today",settings:"profile"};
 function showTab(){let h=location.hash.slice(1);if(h==="progress")h="poses";const t=TABS.includes(h)?h:"today";
   const gy=GYM()&&["today","program","poses"].includes(t);
-  TABS.forEach(x=>{$("t-"+x).classList.toggle("on",x===t&&!gy);const g=$("g-"+x);if(g)g.classList.toggle("on",x===t&&gy)});
-  document.querySelectorAll(".nav a").forEach(a=>{if(a.dataset.t===t)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
-  if(gy){if(t==="today")gymToday();else if(t==="program")gymPlan();else gymProg()}else if(t==="poses"){renderBody();drawChart()}if(t==="profile")renderProfile();if(t==="arena")renderArena();window.scrollTo(0,0)}
+  TABS.forEach(x=>{const e=$("t-"+x);if(e)e.classList.toggle("on",x===t&&!gy);const g=$("g-"+x);if(g)g.classList.toggle("on",x===t&&gy)});
+  const nv=NAVOF[t]||t;document.querySelectorAll(".nav a").forEach(a=>{if(a.dataset.t===nv)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  if(t==="today")renderTop();
+  if(gy){if(t==="today")gymToday();else if(t==="program")gymPlan();else gymProg()}else if(t==="poses"){renderBody();bSub(bTab)}
+  if(t==="profile")renderProfile();if(t==="friends")renderFriends();if(t==="settings")renderSettings();if(t==="arena")renderArena();window.scrollTo(0,0)}
+/* верх «Сегодня»: режим и неделя */
+function renderTop(){
+  ["modeSw","modeSwG"].forEach(id=>{const e=$(id);if(!e)return;e.innerHTML=`<button data-md="yoga" aria-pressed="${!GYM()}">Йога</button><button data-md="gym" aria-pressed="${GYM()}">Зал</button>`;e.querySelectorAll("button").forEach(b=>b.onclick=()=>{if((b.dataset.md==="gym")!==GYM())setMode(b.dataset.md)})});
+  const g=$("wkG");if(g)g.onclick=()=>location.hash="program";
+  const w=$("wkS");if(!w||GYM())return;if(!DAYS.length){w.hidden=true;return}w.hidden=false;
+  const cur=nextDay(),cd=DAYS[cur-1]||DAYS[DAYS.length-1],wk=cd.w,td=(new Date().getDay()+6)%7;
+  w.innerHTML=`<span class="wkt"><b>Неделя ${wk+1} из 4</b><small>Вся программа ›</small></span><span class="wkd">${WD.map((n,i)=>{const x=DAYS.find(q=>q.w===wk&&q.wd===i);
+    return `<span class="wd${x?(S.done[x.n]?" dn":x.n===cur?" cu":" tr"):""}${i===td?" td":""}"><small>${n}</small><i>${x?(S.done[x.n]?"✓":x.n):"·"}</i></span>`}).join("")}</span>`;
+  w.onclick=()=>location.hash="program"}
+/* разделы «Тела» */
+let bTab="map";
+function bSub(k){bTab=k;document.querySelectorAll("#bTabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.b===k));document.querySelectorAll("[data-bs]").forEach(d=>d.hidden=d.dataset.bs!==k);if(k==="meas")setTimeout(drawChart,0)}
+document.querySelectorAll("#bTabs button").forEach(b=>b.onclick=()=>bSub(b.dataset.b));
+/* настройки */
+function renderSettings(){const el=$("setx");if(!el)return;
+  el.innerHTML=`<h3 class="lh">Режим приложения</h3><div class="ftabs" role="group" aria-label="Режим" style="grid-template-columns:repeat(2,minmax(0,1fr))"><button data-md="yoga" aria-pressed="${!GYM()}">Йога</button><button data-md="gym" aria-pressed="${GYM()}">Зал</button></div><p class="sub" style="margin-top:6px">Питомец, монеты, Арена и друзья общие для обоих режимов. Переключать можно и на вкладке «Сегодня».</p>
+   <h3 class="lh">Оформление</h3><div class="ftabs" role="group" aria-label="Тема">${[["dark","Тёмная"],["light","Светлая"],["auto","Как в системе"]].map(([k,n])=>`<button data-th="${k}" aria-pressed="${(S.theme||"dark")===k}">${n}</button>`).join("")}</div>`;
+  el.querySelectorAll("[data-th]").forEach(b=>b.onclick=()=>{S.theme=b.dataset.th;save();applyTheme();renderSettings()});
+  el.querySelectorAll("[data-md]").forEach(b=>b.onclick=()=>{if((b.dataset.md==="gym")!==GYM())setMode(b.dataset.md)});
+  if(typeof renderMusic==="function")renderMusic();renderAcct()}
 window.addEventListener("hashchange",showTab);
 
 setTimeout(pubSoon,3000);
