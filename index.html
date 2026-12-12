@@ -288,6 +288,36 @@ body{padding-bottom:calc(env(safe-area-inset-bottom) + 76px)}
 .cfb b{font-size:18px}.cfb p{margin:4px 0 0;font-size:16px}.cfp{font-weight:900;color:#f2c14e;white-space:nowrap}.cfb small{color:var(--mut)}.cfb .coin,.cfb svg{vertical-align:-3px}
 .cfx{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;margin-top:10px}.cfx button{min-height:48px;border-radius:14px;font-weight:800;background:#2a2724;color:var(--ink)}.cfx .pri{background:var(--acc);color:#fff}
 .blog{color:#fff;text-align:center;font-weight:700;min-height:24px;text-shadow:0 1px 3px #000;margin:4px 0 10px}
+
+/* --- HUD боя --- */
+.hud{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:center;margin-top:8px}
+.hud1{display:flex;gap:8px;align-items:center;background:linear-gradient(180deg,#000b,#0008);border:1px solid #ffffff1f;border-radius:16px;padding:6px 8px;min-width:0;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.hud1.E{flex-direction:row-reverse;text-align:right}
+.hface{width:38px;height:38px;flex:none;border-radius:11px;overflow:hidden;background:#ffffff14;border:1.5px solid #ffffff40}.hface svg{width:100%;height:100%;display:block}.efc{width:100%;height:100%;padding:2px}
+.hud1.E .hface{border-color:#ff7a7a88}.hmain{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.hn{display:flex;align-items:center;gap:4px;min-width:0}.hud1.E .hn{flex-direction:row-reverse}.hn b{color:#fff;font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hst em{font-style:normal;font-size:12px}
+.hbar{position:relative;height:9px;border-radius:99px;background:#0009;box-shadow:inset 0 1px 2px #000;overflow:hidden}
+.hbar i{position:absolute;top:0;bottom:0;left:0;border-radius:99px}.hud1.E .hbar i{left:auto;right:0}
+.hlag{background:#fff;opacity:.7;transition:width .6s .35s ease-out}.hfill{background:linear-gradient(180deg,#6ff0a0,#2fae62);transition:width .25s ease-out}
+.hud1.E .hfill{background:linear-gradient(180deg,#ff8a7a,#d6363a)}.hfill.low{background:linear-gradient(180deg,#ffd27a,#e5484d)!important;animation:lowp 1s infinite}@keyframes lowp{50%{filter:brightness(1.5)}}
+.hnum{display:flex;justify-content:space-between;gap:4px;font-size:11px;color:#fff;font-weight:700;text-shadow:0 1px 2px #000}.hud1.E .hnum{flex-direction:row-reverse}.hnum small{color:#ffffffaa;font-weight:600;font-size:10px}
+.hvs{color:#f2c14e;font-weight:900;font-size:13px;text-shadow:0 1px 3px #000;letter-spacing:.05em}
+.scene .fighter .nm{display:none}
+.blog{display:block;margin:4px auto 10px!important;padding:6px 14px;background:#0008;border-radius:99px;width:fit-content;max-width:100%;font-size:14px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.blog:empty{visibility:hidden}
+.bact2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.ba{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;min-height:92px;padding:10px 4px 8px;border-radius:18px;background:linear-gradient(180deg,#2a2622ee,#151412ee);border:1px solid #ffffff26;color:#fff;font:inherit;box-shadow:0 4px 12px #0006,inset 0 1px 0 #ffffff1a;transition:transform .1s}
+#bt .ba.hit{background:linear-gradient(180deg,#2a2622ee,#151412ee)}.ba:active:not(:disabled){transform:scale(.94)}.ba:disabled{opacity:.45}
+.ba b{font-size:13px;font-weight:800;line-height:1.1;text-align:center;overflow:hidden;text-overflow:ellipsis;max-width:100%;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.ba small{font-size:10px;color:#ffffffa0;font-weight:600}
+.bi{position:relative;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none}
+.hit .bi{background:radial-gradient(circle at 35% 30%,#ff9a6b,#e2552a);box-shadow:0 0 12px #ef6a3c88}
+.pow .bi{background:radial-gradient(circle at 35% 30%,#ffd36b,#d98a16);box-shadow:0 0 12px #f2b13e88}
+.pot .bi{background:radial-gradient(circle at 35% 30%,#ff8a9a,#c62a44);box-shadow:0 0 12px #e5484d88}
+.sk .bi{background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--sc) 60%,#fff),var(--sc));box-shadow:0 0 12px var(--sc);filter:grayscale(.75) brightness(.7)}
+.sk.ready{border-color:var(--sc);background:linear-gradient(180deg,color-mix(in srgb,var(--sc) 30%,#2a2622),#151412)}.sk.ready .bi{filter:none;animation:skg 1.4s ease-in-out infinite}.sk.ready small{color:#f2c14e}
+.sk:not(.ready) .bi svg{opacity:.2}@keyframes skg{50%{box-shadow:0 0 22px 4px var(--sc)}}
+.cdn{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-weight:900;font-size:20px;color:#fff;text-shadow:0 1px 3px #000}.cdn:empty{display:none}
+.bdg{position:absolute;right:-6px;top:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:#fff;color:#c62a44;font-style:normal;font-weight:900;font-size:12px;line-height:20px;text-align:center;box-shadow:0 1px 4px #0008}
 .bact{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.bact button{min-height:64px;font-weight:800;background:#1b1a18;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:14px;border:1px solid #ffffff22}
 .bact button small{font-size:10px;font-weight:600;color:#bdb4a8}#aHit{background:var(--acc)}
 .bres{margin:auto;max-width:420px;width:100%;background:#111110ee;border-radius:24px;padding:20px;text-align:center;color:var(--ink)}.bres h2{font-size:30px;margin:6px 0}.bres .go{width:100%;margin-top:10px}
@@ -2331,16 +2361,40 @@ function startBattle(w,i){
   const el=$("bt");el.classList.add("on");el.style.setProperty("--b1",W.bg[0]);el.style.setProperty("--b2",W.bg[1]);locBg(el,w,i);document.body.style.overflow="hidden";
   drawBattle(true);say((boss?"Босс! ":"")+name);
 }
+/* интерфейс боя */
+const BI={hit:'<path d="M20 4v4L10.5 17.5 6.5 13.5 16 4z"/><path d="M5 12l7 7M8 16l-4.5 4.5"/>',
+ pow:'<path d="M12 2.5l2.2 5.6 5.9-1.6-3.4 5.1 4.2 4.3-6-.6-.9 5.9-2-5.6-5.6 2.4 2.9-5.3-4.8-3.5 6-.6z"/>',
+ pot:'<path d="M9.5 3h5M10.5 3v5L6 15.5a4.3 4.3 0 0 0 3.8 6.5h4.4a4.3 4.3 0 0 0 3.8-6.5L13.5 8V3"/><path d="M7.5 14.5h9"/>',
+ flame:'<path d="M12 21.5c-3.9 0-6.5-2.7-6.5-6.2 0-4 3.3-5.8 3.8-9.8 2.4 1.5 3.4 3.8 3.4 5.6 1-.8 1.6-2 1.8-3.4 2.5 1.8 4 4.6 4 7.6 0 3.5-2.6 6.2-6.5 6.2z"/><path d="M12 21.5c-1.6 0-2.8-1.2-2.8-2.8 0-1.9 1.6-2.7 2.1-4.6 1.9 1.1 3.5 2.6 3.5 4.6 0 1.6-1.2 2.8-2.8 2.8z"/>',
+ wind:'<path d="M3 8h11a3 3 0 1 0-3-3"/><path d="M3 12h16a3 3 0 1 1-3 3"/><path d="M3 16h7a2.5 2.5 0 1 1-2.5 2.5"/>',
+ fang:'<path d="M3 5h18l-2 4-2.5 9-2.5-7-2 7-2-7-2.5 7L5 9z"/>',
+ shield:'<path d="M12 2.5l8 3v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10v-6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+ orb:'<circle cx="12" cy="13" r="5"/><path d="M12 8c-1-2.5 0-4.5 2-5.5M8 17c-3 .5-4.5-1-5-3M16 17c3 .5 4.5-1 5-3"/>',
+ dive:'<path d="M4 4l11 11M15 8v7H8"/><path d="M13 19.5h7.5"/>',
+ drop:'<path d="M12 3c3.5 4.4 6 7.6 6 11a6 6 0 0 1-12 0c0-3.4 2.5-6.6 6-11z"/><path d="M9 14.5a3 3 0 0 0 3 3"/>',
+ hoof:'<path d="M5 20c0-6 2-12 7-12s7 6 7 12h-4c0-3-1-5-3-5s-3 2-3 5z"/><path d="M12 8V3"/>'};
+const SKI={dragon:"flame",phoenix:"flame",griffin:"dive",tulpar:"hoof",kitsune:"orb",qilin:"shield",cerberus:"fang",hydra:"fang",manticore:"drop",samruk:"wind"};
+const bIco=(k,c)=>`<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="${c||"currentColor"}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${BI[k]}</svg>`;
+function hudHTML(side,name,sub,face){return `<div class="hud1 ${side}"><div class="hface">${face}</div><div class="hmain"><div class="hn"><b>${name}</b><span class="hst" id="hs${side}"></span></div><div class="hbar"><i class="hlag" id="hl${side}"></i><i class="hfill" id="hf${side}"></i></div><div class="hnum"><span id="hn${side}"></span><small>${sub}</small></div></div></div>`}
+function hudSet(side,x){const f=$("hf"+side);if(!f)return;const pc=Math.max(0,x.cur/x.hp*100);f.style.width=pc+"%";$("hl"+side).style.width=pc+"%";f.classList.toggle("low",pc<30);
+  $("hn"+side).textContent=Math.max(0,x.cur)+" / "+x.hp;$("hs"+side).innerHTML=(x.poison?'<em title="Яд">☠</em>':"")+(x.stun?'<em title="Оглушён">💫</em>':"")+(x.shield?'<em title="Иллюзия">✨</em>':"")}
+function arenaHTML(top,P,E){return `<div class="btop">${top}</div><div class="hud">${P}<div class="hvs">VS</div>${E}</div>
+    <div class="scene"><div class="fighter" id="fP"><div class="fsvg"><div class="f3">${P.fig}</div></div><div class="dmg" id="dP"></div></div>
+     <div class="fighter" id="fE"><div class="fsvg"><div class="f3${E.fl?" fl":""}">${E.fig}</div></div><div class="dmg" id="dE"></div></div></div>
+    <p class="blog" id="blog"></p>`}
 function drawBattle(full){
-  const b=BT,p=S.pet,bar=(x,col)=>`<div class="hpb"><i style="width:${Math.max(0,x.cur/x.hp*100)}%;background:${col}"></i></div><small>${Math.max(0,x.cur)} / ${x.hp}${x.poison?" ☠":""}${x.stun?" 💫":""}${x.shield?" ✨":""}</small>`;
-  if(full){$("bt").innerHTML=`<div class="btop"><span>Мир ${b.w} · ${b.boss?"Босс":"Бой "+(b.i+1)}</span><button class="x" id="btX" aria-label="Сбежать">×</button></div>
-    <div class="scene"><div class="fighter" id="fP"><div class="nm">${esc(p.name||SPEC[p.sp].n)}</div><div id="hpP"></div><div class="fsvg"><div class="f3">${petSVG(p,petStage(),"normal","",true)}</div></div><div class="dmg" id="dP"></div></div>
-     <div class="fighter" id="fE"><div class="nm">${b.name}</div><div id="hpE"></div><div class="fsvg"><div class="f3">${enemyHTML(b.type,b.col,b.boss)}</div></div><div class="dmg" id="dE"></div></div></div>
-    <p class="blog" id="blog"></p>
-    <div class="bact"><button id="aHit">${ICO.atk} Удар</button><button id="aPow">Мощный<small>×1.8, может промахнуться</small></button><button id="aSk" class="skb">${esc(SKILL[p.sp].n)}<small id="skN"></small></button><button id="aPot">${ICO.pot} Зелье · <span id="potN"></span></button></div>`;
+  const b=BT,p=S.pet;
+  if(full){const pf=petSVG(p,petStage(),"normal","",true),ef=enemyHTML(b.type,b.col,b.boss),c=(FXC[p.sp]||["#f2c14e"])[0];
+    const P=Object.assign(new String(hudHTML("P",esc(p.name||SPEC[p.sp].n),"ур. "+petLvl(),petSVG(p,petStage(),"happy"))),{fig:pf}),E=Object.assign(new String(hudHTML("E",b.name,b.boss?"БОСС":"мир "+b.w,`<div class="efc">${ef}</div>`)),{fig:ef});
+    $("bt").innerHTML=arenaHTML(`<span>Мир ${b.w} · ${b.boss?"Босс":"Бой "+(b.i+1)}</span><button class="x" id="btX" aria-label="Сбежать">×</button>`,P,E)+`
+    <div class="bact2">
+     <button id="aHit" class="ba hit"><span class="bi">${bIco("hit")}</span><b>Удар</b><small>надёжно</small></button>
+     <button id="aPow" class="ba pow"><span class="bi">${bIco("pow")}</span><b>Мощный</b><small>×1.8 · 65%</small></button>
+     <button id="aSk" class="ba sk" style="--sc:${c}"><span class="bi">${bIco(SKI[p.sp]||"pow")}<i class="cdn" id="skN"></i></span><b>${esc(SKILL[p.sp].n)}</b><small id="skS"></small></button>
+     <button id="aPot" class="ba pot"><span class="bi">${bIco("pot")}<i class="bdg" id="potN"></i></span><b>Зелье</b><small>+40% HP</small></button></div>`;
     $("aHit").onclick=()=>act("hit");$("aPow").onclick=()=>act("pow");$("aSk").onclick=()=>act("skill");$("aPot").onclick=()=>act("pot");$("btX").onclick=()=>{if(confirm("Сбежать? Это считается поражением: реванш через 1 час."))endBattle(false,true)}}
-  $("hpP").innerHTML=bar(b.p,"#3dbb72");$("hpE").innerHTML=bar(b.e,"#e5484d");$("blog").textContent=b.log;$("potN").textContent=G.potions;
-  $("skN").textContent=b.cd>0?"готов через "+b.cd:"готов!";$("aSk").classList.toggle("ready",b.cd===0);
+  hudSet("P",b.p);hudSet("E",b.e);$("blog").textContent=b.log;$("potN").textContent=G.potions;
+  $("skN").textContent=b.cd>0?b.cd:"";$("skS").textContent=b.cd>0?"через "+b.cd+" хода":"готов!";$("aSk").classList.toggle("ready",b.cd===0);
   ["aHit","aPow","aPot","aSk"].forEach(id=>$(id).disabled=b.busy||(id==="aPot"&&(!G.potions||b.pots>=3))||(id==="aSk"&&b.cd>0));
 }
 function act(kind){
@@ -2672,11 +2726,10 @@ function duelStart(f){
   const ms=petStats(),A={...ms,n:S.pet.name||SPEC[S.pet.sp].n,cur:ms.hp},B={...f.st,n:f.pet.name||SPEC[f.pet.sp].n,cur:f.st.hp};
   const el=$("bt");el.classList.add("on");el.style.setProperty("--b1","#6a3fa0");el.style.setProperty("--b2","#1b1430");{const ks=Object.keys(LOC);locBg(el,+ks[Math.floor(Math.random()*ks.length)],Math.floor(Math.random()*5))}document.body.style.overflow="hidden";
   const bar=(x,col)=>`<div class="hpb"><i style="width:${Math.max(0,x.cur/x.hp*100)}%;background:${col}"></i></div><small>${Math.max(0,x.cur)} / ${x.hp}</small>`;
-  el.innerHTML=`<div class="btop"><span>Дружеский бой · ${esc(f.name)}</span><span></span></div>
-   <div class="scene"><div class="fighter" id="fP"><div class="nm">${esc(A.n)}</div><div id="hpP"></div><div class="fsvg"><div class="f3">${petSVG(S.pet,petStage(),"normal","",true)}</div></div><div class="dmg" id="dP"></div></div>
-    <div class="fighter" id="fE"><div class="nm">${esc(B.n)}</div><div id="hpE"></div><div class="fsvg"><div class="f3 fl">${petSVG(f.pet,f.pet.stage,"normal","",true)}</div></div><div class="dmg" id="dE"></div></div></div>
-   <p class="blog" id="blog">Бой начинается!</p>`;
-  const upd=()=>{$("hpP").innerHTML=bar(A,"#3dbb72");$("hpE").innerHTML=bar(B,"#e5484d")};upd();say("Бой питомцев!");
+  {const pf=petSVG(S.pet,petStage(),"normal","",true),ff=petSVG(f.pet,f.pet.stage,"normal","",true);
+   const P=Object.assign(new String(hudHTML("P",esc(A.n),"ты",petSVG(S.pet,petStage(),"happy"))),{fig:pf}),E=Object.assign(new String(hudHTML("E",esc(B.n),esc(f.name),petSVG(f.pet,f.pet.stage,"happy"))),{fig:ff,fl:1});
+   el.innerHTML=arenaHTML(`<span>Дружеский бой · ${esc(f.name)}</span><span></span>`,P,E);$("blog").textContent="Бой начинается!"}
+  const upd=()=>{hudSet("P",A);hudSet("E",B)};upd();say("Бой питомцев!");
   let turn=0;A.cd=A.haste?0:1;B.cd=B.haste?0:1;
   const step=()=>{if(!$("blog"))return;turn++;
     const me=turn%2?A:B,id=turn%2?"fP":"fE",sp=turn%2?S.pet.sp:f.pet.sp,sk=!me.stun&&me.cd<=0,dl=me.stun?0:sk?skillFx(sp,id,othr(id)):lunge(id);
