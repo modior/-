@@ -441,6 +441,7 @@ body{padding-bottom:calc(env(safe-area-inset-bottom) + 76px)}
 .gyli{display:flex;align-items:center;border-bottom:1px solid var(--line)}.gyli:last-child{border:0}.gyl .gya{flex:1;text-align:left;padding:10px 12px;background:none;font-weight:600;border-radius:0}.gyl .gya:disabled{opacity:.6;cursor:default}.gyl small{color:var(--mut);font-weight:600;font-size:13px;margin-left:6px}.gyx{min-width:44px;background:none;color:var(--mut);font-size:20px}
 .gyok{display:flex;flex-direction:column;gap:4px;background:var(--okbg);border:1px solid var(--ok);border-radius:16px;padding:12px;margin-bottom:12px}.gyok b{color:var(--ok);font-size:18px}.gyok span{color:var(--mut);font-size:14px}
 .gyempty{text-align:center;color:var(--mut);padding:22px 8px}
+.minib{background:linear-gradient(90deg,#8a5a2e,#c98b4a)!important;color:#fff!important}.chest.mini .mlid{transform-box:fill-box;transform-origin:10% 100%;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}.chest.mini.open .mlid{transform:rotate(-28deg) translate(-4px,-6px)}.chest.mini.open svg{transform:none}
 .bakd{background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:0 14px;margin-top:12px}.bakd summary{min-height:48px;display:flex;align-items:center;font-weight:800;cursor:pointer}
 .baki{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.baki b{display:block}.baki span{font-size:12px;color:var(--mut)}.baki button{min-height:38px;padding:0 12px;font-weight:800;background:var(--chip)}.bakd>*:last-child{margin-bottom:10px}
 .hi{position:fixed;inset:0;z-index:45;display:none;overflow:hidden;color:#f6f1ea;font-family:inherit}
@@ -1277,7 +1278,7 @@ function finish(){
   $("stage").innerHTML=`<div class="fin"><div class="phase">День ${day.n} пройден</div><h2>Красава.</h2><p class="cue">${day.min} минут работы. Серия: ${s} ${s%10===1&&s%100!==11?"день":s%10>=2&&s%10<=4&&(s%100<12||s%100>14)?"дня":"дней"} подряд. Завтра — следующий день.</p>${day.final?"":feelBox()}<button class="go" id="fin">Готово</button></div>`;
   $("fin").onclick=close;bindFeel(day.n);
 }
-function close(){setTimeout(()=>{if(S.g&&S.g.chests>chestsAtStart&&!$("sh").classList.contains("on")){chestsAtStart=S.g.chests;openChest()}},700);setTimeout(()=>{if(coinMsg||tbMsg){const t=$("toast");t.textContent=[coinMsg,tbMsg].filter(Boolean).join(" · ");tbMsg="";t.classList.add("on");coinMsg=null;setTimeout(()=>t.classList.remove("on"),2600)}},350);autoOff();clearInterval(tick);clearInterval(sTick);sm=null;try{speechSynthesis.cancel()}catch(e){}cancelAnimationFrame(raf);shown="";wake(false);$("pl").classList.remove("on");document.body.style.overflow="";sel=nextDay();render();renderStr()}
+function close(){setTimeout(()=>{if($("sh").classList.contains("on"))return;if(S.g&&S.g.chests>chestsAtStart){chestsAtStart=S.g.chests;openChest()}else if(S.g&&S.g.mini>0)openMini()},700);setTimeout(()=>{if(coinMsg||tbMsg){const t=$("toast");t.textContent=[coinMsg,tbMsg].filter(Boolean).join(" · ");tbMsg="";t.classList.add("on");coinMsg=null;setTimeout(()=>t.classList.remove("on"),2600)}},350);autoOff();clearInterval(tick);clearInterval(sTick);sm=null;try{speechSynthesis.cancel()}catch(e){}cancelAnimationFrame(raf);shown="";wake(false);$("pl").classList.remove("on");document.body.style.overflow="";sel=nextDay();render();renderStr()}
 $("close").onclick=close;
 $("pp").onclick=()=>{if(sm)return;paused=!paused;if(paused)breathStop();else if(!prep&&day.steps[idx].id==="breath")breathStart();draw()};
 $("skip").onclick=()=>{if(sm)return;if(prep){hold()}else if(idx<day.steps.length-1){idx++;load()}else finish()};
@@ -1871,8 +1872,8 @@ function petStats(){const L=petLvl(),st=typeof petStage==="function"?petStage():
   return{hp:Math.round(hp),atk:Math.round(atk),def:Math.round(def),crit}}
 const lockLeft=()=>G.lock&&G.lock.until>Date.now()?G.lock.until-Date.now():0;
 function gameReward(kind){if(kind!=="measure")G.lock=null;
-  const r={workout:[10,3,0,6,"тренировка"],strength:[5,1,0,3,"силовая"],quick:[4,1,0,2,"короткая"],measure:[0,1,0,0]}[kind];if(!r)return;if(r[3])tbHit(r[3],r[4]);lbAdd(r[0]);
-  G.xp+=r[0];G.energy=Math.min(EMAX,G.energy+r[1]);if(Math.random()<r[2])G.chests++;save()}
+  const r={workout:[10,3,0,6,"тренировка",1],strength:[5,1,0,3,"силовая",0],quick:[4,1,0,2,"короткая",.3],measure:[0,1,0,0,"",0]}[kind];if(!r)return;if(r[3])tbHit(r[3],r[4]);lbAdd(r[0]);
+  G.xp+=r[0];G.energy=Math.min(EMAX,G.energy+r[1]);if(Math.random()<r[2])G.chests++;if(r[5]&&Math.random()<r[5])G.mini=(G.mini||0)+1;save()}
 
 /* ---- значки ---- */
 const ICO={
@@ -1971,6 +1972,7 @@ function renderArena(){
    <p class="sub">Уровень растёт от тренировок: +10 очков за тренировку, +5 за силовую, +4 за короткую. Энергия для боёв тоже только от тренировок. Сундуки выпадают только с боссов.</p>
    ${p&&st?`<p class="skl">✦ Навык: <b>${esc(SKILL[p.sp].n)}</b> — ${SKILL[p.sp].d}${st>=4?" (+20% на взрослой стадии)":""}</p>`:""}
    <div class="tbc" id="tbc"></div>
+   ${G.mini?`<button class="go chestb minib" id="openMini">Мини-сундук · ${G.mini}</button>`:""}
    ${G.chests?`<button class="go chestb" id="openCh">Открыть сундук · ${G.chests}</button>`:""}
    <h3 class="lh">Снаряжение</h3><div class="slots">${eqH("weapon")}${eqH("armor")}${eqH("amulet")}</div>
    <div class="abtn"><button id="gShop">Кузница</button><button id="gInv">Инвентарь · ${G.gear.length}</button></div>
@@ -1983,7 +1985,7 @@ function renderArena(){
    <p class="sub">${prog>=6?"Мир пройден! Можно переигрывать бои за монеты.":lockLeft()&&G.lock.w===w&&G.lock.i===prog?`🔒 ${esc(G.lock.name)}: реванш через ${Math.ceil(lockLeft()/60000)} мин или после короткой тренировки.`:`Следующий бой: ${prog===5?"БОСС — "+W.boss[1]:W.en[prog][1]}. Нажми на оранжевую точку.`}</p>
    <h3 class="lh">Рейтинг игроков</h3>${SOCB?(myName()?`<div id="lbx"></div>`:`<p class="sub">Укажи имя в «Профиле», чтобы попасть в рейтинг.</p>`):`<p class="sub">${typeof window.firebase!=="undefined"?"Войди в аккаунт, чтобы соревноваться в рейтинге недели и месяца.":"Рейтинг работает в версии на сайте с аккаунтом."}</p>`}`;
   renderTB();if($("lbx"))renderLB();
-  if($("openCh"))$("openCh").onclick=()=>openChest();
+  if($("openCh"))$("openCh").onclick=()=>openChest();if($("openMini"))$("openMini").onclick=()=>openMini();
   $("gShop").onclick=()=>openForge();$("gInv").onclick=()=>openInv();
   el.querySelectorAll(".slot").forEach(b=>b.onclick=()=>openInv(b.dataset.slot));
   el.querySelectorAll(".wsel button").forEach(b=>b.onclick=()=>{G.world=+b.dataset.w;save();renderArena()});
@@ -2027,6 +2029,26 @@ function openChest(boss){
     $("chOpen").onclick=()=>{if(G.chests&&!boss)openChest();else{sheetClose();renderArena()}}},450)};
 }
 
+/* ---- мини-сундук после тренировки: монетки, зелье или простая вещь ---- */
+const MINI_SVG=`<svg viewBox="0 0 120 100" width="120" aria-hidden="true"><ellipse cx="60" cy="92" rx="40" ry="5" fill="#000" opacity=".25"/>
+ <rect x="24" y="48" width="72" height="40" rx="6" fill="#8a5a2e" stroke="#3a220e" stroke-width="2.5"/><path d="M24 62h72" stroke="#5a3618" stroke-width="2"/>
+ <g class="mlid"><path d="M24 50 Q60 20 96 50Z" fill="#a8703a" stroke="#3a220e" stroke-width="2.5" stroke-linejoin="round"/><path d="M40 36 Q60 28 80 36" stroke="#d9a066" stroke-width="2" fill="none" opacity=".7"/></g>
+ <path d="M38 34v54M82 34v54" stroke="#6e7480" stroke-width="5"/><path d="M38 34v54M82 34v54" stroke="#b7bcc6" stroke-width="1.6"/>
+ <rect x="54" y="52" width="12" height="13" rx="2.5" fill="#c9cdd6" stroke="#3a3f4a" stroke-width="1.6"/><circle cx="60" cy="58" r="2" fill="#3a3f4a"/></svg>`;
+function openMini(){
+  if(!G.mini)return;G.mini--;const w=G.maxWorld,x=Math.random();let html;
+  if(x<.45){const c=Math.round((6+Math.random()*9)*WS(w));S.coins+=c;html=`<div class="prize">${coinIco.replace('width="16" height="16"','width="56" height="56"')}<b>${c} монет</b></div>`}
+  else if(x<.75){const n=Math.random()<.15?2:1;G.potions+=n;html=`<div class="prize"><svg viewBox="0 0 24 24" width="56" height="56">${ICO.pot.replace(/<\/?svg[^>]*>/g,"")}</svg><b>Зелье здоровья${n>1?" ×2":""}</b><span>Лечит 40% здоровья в бою · всего ${G.potions}</span></div>`}
+  else{const t=["weapon","armor","amulet"][Math.floor(Math.random()*3)],it=mkGear(t,0,w);G.gear.push(it);let on=false;
+    if(!G.eq[t]||(G.gear.find(y=>y.id===G.eq[t])||{v:0}).v<it.v){G.eq[t]=it.id;on=true}
+    html=`<div class="prize" style="--rc:${RAR[0].c}">${gearIcon(it.t,0,84,it.w,it.k)}<b>${gearName(it)}</b><span>Обычный · +${it.v} ${GT[it.t].st}${on?" · надето":""}</span></div>`}
+  save();
+  sheet(`<div class="chest mini shake">${MINI_SVG}</div><h2 style="text-align:center">Мини-сундук</h2><p class="hint" style="text-align:center;margin-top:-4px">Награда за тренировку</p>
+   <div id="prz" class="przw" hidden>${html}</div><button class="go" id="chOpen">Открыть</button>`);
+  try{beep(740,.08)}catch(e){}
+  $("chOpen").onclick=()=>{const ch=$("shc").querySelector(".chest");ch.classList.remove("shake");ch.classList.add("open");setTimeout(()=>{$("prz").hidden=false;try{beep(990,.1)}catch(e){}
+    $("chOpen").textContent=G.mini?"Открыть следующий · "+G.mini:"Забрать";$("chOpen").onclick=()=>{if(G.mini)openMini();else{sheetClose();if($("t-arena").classList.contains("on"))renderArena()}}},420)};
+}
 /* ---- бой ---- */
 let BT=null;
 /* ---- навыки питомцев ---- */
@@ -2621,7 +2643,7 @@ function gLastFor(d){const pl=gPlan(d),ds=gDates().filter(x=>x<d).reverse();if(!
 function gRepeat(){const src=gLastFor(gCur);if(!src)return;const w=gW(gCur);if(w.ex.length)return;w.ex=S.gym[src].ex.map(e=>({n:e.n,g:e.g,s:e.s.map(x=>({w:x.w,r:x.r}))}));save();gymToday();toastMsg("Перенёс тренировку от "+gNice(src))}
 function gAddEx(n){const w=gW(gCur);if(w.ex.some(e=>e.n===n))return;const p=gPrev(n,gCur);w.ex.push({n,g:gAddG,s:p?p.s.map(s=>({w:s.w,r:s.r})):[{w:"",r:""}]});save();gymToday()}
 function gymFinish(){const w=gW(gCur);if(w.fin)return;if(!gHasSets(w)){toastMsg("Запиши хотя бы один подход с повторами");return}
-  w.fin=true;coinMsg=null;addCoins(10,"тренировка в зале");gameReward("workout");save();toastMsg((coinMsg||"Тренировка записана")+" · питомец растёт");beep(880,.12);gymToday()}
+  w.fin=true;coinMsg=null;addCoins(10,"тренировка в зале");gameReward("workout");save();toastMsg((coinMsg||"Тренировка записана")+" · питомец растёт");beep(880,.12);gymToday();if(G.mini>0)setTimeout(()=>{if(!$("sh").classList.contains("on"))openMini()},1200)}
 {const r=$("gyT");
  r.addEventListener("click",ev=>{const b=ev.target.closest("[data-a]");if(!b)return;const a=b.dataset.a,v=b.dataset.v,i=+b.dataset.i,j=+b.dataset.j;
   if(a==="day"){const d=gPd(gCur);d.setDate(d.getDate()+ +v);gCur=ymd(d);gAddG=null;gymToday()}
