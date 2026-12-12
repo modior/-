@@ -441,6 +441,8 @@ body{padding-bottom:calc(env(safe-area-inset-bottom) + 76px)}
 .gyli{display:flex;align-items:center;border-bottom:1px solid var(--line)}.gyli:last-child{border:0}.gyl .gya{flex:1;text-align:left;padding:10px 12px;background:none;font-weight:600;border-radius:0}.gyl .gya:disabled{opacity:.6;cursor:default}.gyl small{color:var(--mut);font-weight:600;font-size:13px;margin-left:6px}.gyx{min-width:44px;background:none;color:var(--mut);font-size:20px}
 .gyok{display:flex;flex-direction:column;gap:4px;background:var(--okbg);border:1px solid var(--ok);border-radius:16px;padding:12px;margin-bottom:12px}.gyok b{color:var(--ok);font-size:18px}.gyok span{color:var(--mut);font-size:14px}
 .gyempty{text-align:center;color:var(--mut);padding:22px 8px}
+.slots2{grid-template-columns:repeat(2,minmax(0,1fr))!important;margin-top:8px}.slots2 .slot span{font-size:11px;line-height:1.25}
+.arts{display:grid;gap:6px;margin-top:8px}.artc{display:grid;grid-template-columns:36px minmax(0,1fr);gap:8px;align-items:center;background:var(--pan);border:1px solid var(--line);border-left:3px solid var(--rc);border-radius:12px;padding:6px 8px}.artc b{display:block;font-size:13px}.artc small{color:var(--mut);font-size:12px}
 .minib{background:linear-gradient(90deg,#8a5a2e,#c98b4a)!important;color:#fff!important}.chest.mini .mlid{transform-box:fill-box;transform-origin:10% 100%;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}.chest.mini.open .mlid{transform:rotate(-28deg) translate(-4px,-6px)}.chest.mini.open svg{transform:none}
 .bakd{background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:0 14px;margin-top:12px}.bakd summary{min-height:48px;display:flex;align-items:center;font-weight:800;cursor:pointer}
 .baki{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.baki b{display:block}.baki span{font-size:12px;color:var(--mut)}.baki button{min-height:38px;padding:0 12px;font-weight:800;background:var(--chip)}.bakd>*:last-child{margin-bottom:10px}
@@ -1859,17 +1861,21 @@ const G=S.g,EMAX=12;
 const RAR=[{n:"Обычный",c:"#a8a29a",m:1},{n:"Редкий",c:"#4b8ef0",m:1.6},{n:"Эпический",c:"#a35cf0",m:2.4},{n:"Легендарный",c:"#f2b13e",m:3.5}];
 const GT={weapon:{n:"Оружие",st:"урон",names:["Деревянный меч","Бронзовая секира","Стальной клинок","Ледяное копьё","Звёздный меч"],leg:["Коготь Самрука","Клинок Тэнгри","Жало Мантикоры"]},
  armor:{n:"Броня",st:"броня",names:["Кожаный панцирь","Бронзовые латы","Стальной доспех","Ледяная чешуя","Звёздная броня"],leg:["Чешуя Айдахара","Щит Тулпара","Панцирь Гидры"]},
- amulet:{n:"Амулет",st:"выносливость",names:["Медный оберег","Бирюзовый амулет","Серебряный тумар","Ледяной кристалл","Звёздное сердце"],leg:["Сердце Феникса","Глаз Цилиня","Перо Самрука"]}};
+ amulet:{n:"Амулет",st:"выносливость",names:["Медный оберег","Бирюзовый амулет","Серебряный тумар","Ледяной кристалл","Звёздное сердце"],leg:["Сердце Феникса","Глаз Цилиня","Перо Самрука"]},
+ artifact:{n:"Артефакт",st:"",names:["Артефакт"],leg:["Артефакт"]}};
 const WS=w=>1+.6*(w-1);
 const gearVal=(t,r,w)=>t==="weapon"?Math.round(3*WS(w)*RAR[r].m):t==="armor"?Math.round(2*WS(w)*RAR[r].m):Math.round(15*WS(w)*RAR[r].m);
-const gearName=it=>it.r===3?GT[it.t].leg[it.k%3]:GT[it.t].names[Math.min(it.w,5)-1];
+const gearName=it=>it.t==="artifact"?artName(it):it.r===3?GT[it.t].leg[it.k%3]:GT[it.t].names[Math.min(it.w,5)-1];
+const itemStat=it=>it.t==="artifact"?artDesc(it):"+"+it.v+" "+GT[it.t].st;
+const itemIcon=(it,sz)=>it.t==="artifact"?artIcon(it,sz):gearIcon(it.t,it.r,sz,it.w,it.k);
 const gearSell=it=>Math.round([8,25,70,180][it.r]*WS(it.w));
 function mkGear(t,r,w){return{id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),t,r,w,v:gearVal(t,r,w),k:Math.floor(Math.random()*3)}}
 const petLvl=()=>1+Math.floor(G.xp/10);
 function petStats(){const L=petLvl(),st=typeof petStage==="function"?petStage():1,sm=[0,1,1.1,1.2,1.35][st]||1;
   let hp=(28+3.3*L)*sm,atk=(6+1.2*L)*sm,def=(2+.5*L)*sm,crit=.1;
   ["weapon","armor","amulet"].forEach(t=>{const it=G.gear.find(x=>x.id===G.eq[t]);if(!it)return;if(t==="weapon")atk+=it.v;if(t==="armor")def+=it.v;if(t==="amulet"){hp+=it.v;if(it.r===3)crit+=.1}});
-  return{hp:Math.round(hp),atk:Math.round(atk),def:Math.round(def),crit}}
+  const f=artFx(artEq());if(f.fury)atk*=1+f.fury/100;if(f.crit)crit+=f.crit/100;
+  const o={hp:Math.round(hp),atk:Math.round(atk),def:Math.round(def),crit:Math.min(.6,crit)};["vamp","thorn","dodge","berserk","focus","first","haste","regen"].forEach(k=>{if(f[k])o[k]=f[k]});return o}
 const lockLeft=()=>G.lock&&G.lock.until>Date.now()?G.lock.until-Date.now():0;
 function gameReward(kind){if(kind!=="measure")G.lock=null;
   const r={workout:[10,3,0,6,"тренировка",1],strength:[5,1,0,3,"силовая",0],quick:[4,1,0,2,"короткая",.3],measure:[0,1,0,0,"",0]}[kind];if(!r)return;if(r[3])tbHit(r[3],r[4]);lbAdd(r[0]);
@@ -1932,6 +1938,42 @@ function gearIcon(t,r,sz,w,k){
   const spark=r===3?[[10,10,3.4],[55,14,2.6],[54,53,3]].map(([x,y,s])=>`<path d="M${x},${y-s} L${x+s*.3},${y-s*.3} L${x+s},${y} L${x+s*.3},${y+s*.3} L${x},${y+s} L${x-s*.3},${y+s*.3} L${x-s},${y} L${x-s*.3},${y-s*.3}Z" fill="#fff6d8"/>`).join(""):"";
   return `<svg viewBox="0 0 64 64" width="${sz}" height="${sz}" aria-hidden="true">${frame}<g>${body}</g>${spark}</svg>`}
 
+/* ================= АРТЕФАКТЫ: особые эффекты в бою ================= */
+const ART={
+ fury:{n:"Клык ярости",d:v=>`+${v}% к урону`,v:[6,10,15,22]},
+ crit:{n:"Руна точности",d:v=>`+${v}% шанс крита`,v:[4,7,10,15]},
+ vamp:{n:"Кольцо вампира",d:v=>`${v}% урона лечит питомца`,v:[6,10,15,22]},
+ thorn:{n:"Шипастый браслет",d:v=>`${v}% полученного урона возвращается врагу`,v:[10,16,24,35]},
+ dodge:{n:"Перо ветра",d:v=>`+${v}% к уклонению`,v:[4,6,9,13]},
+ berserk:{n:"Кровь берсерка",d:v=>`+${v}% урона, когда здоровья меньше половины`,v:[15,25,35,50]},
+ focus:{n:"Сфера духа",d:v=>`Навык сильнее на ${v}%`,v:[15,25,35,50]},
+ first:{n:"Тотем первого удара",d:v=>`Первый удар в бою ×${(v/100).toFixed(1)}`,v:[150,180,210,250]},
+ haste:{n:"Песочные часы",d:v=>v>1?"Навык готов с начала боя и заряжается на ход быстрее":"Навык готов с самого начала боя",v:[1,1,2,2]},
+ regen:{n:"Росток жизни",d:v=>`Лечит ${v}% здоровья каждый ход`,v:[2,3,4,6]}};
+const ARTK=Object.keys(ART);
+const artName=it=>(it.r===3?"Легендарный ":"")+ART[it.a].n;
+const artDesc=it=>ART[it.a].d(it.v);
+function mkArt(r,w,a){a=a||ARTK[Math.floor(Math.random()*ARTK.length)];return{id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),t:"artifact",a,r,w:w||1,v:ART[a].v[r],k:0}}
+const artEq=()=>["art1","art2"].map(s=>G.gear.find(x=>x.id===G.eq[s])).filter(x=>x&&x.t==="artifact"&&ART[x.a]);
+function artFx(list){const f={};(list||[]).forEach(it=>{f[it.a]=(f[it.a]||0)+it.v});return f}
+function artIcon(it,sz){
+  const rc=RAR[it.r].c,id="ai"+(++gearN);sz=sz||40;
+  const B={
+   fury:`<path d="M24 12c10 6 16 18 14 34l-6 6c2-14-2-26-12-34z" fill="#f6f1e7" stroke="#2a1a0e" stroke-width="2"/><path d="M36 12c8 8 10 20 6 32" stroke="#e5484d" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M20 44c4 4 10 8 16 8" stroke="#8a2e1a" stroke-width="3" stroke-linecap="round"/>`,
+   crit:`<path d="M32 10 52 32 32 54 12 32z" fill="#3a3f5a" stroke="#1b1414" stroke-width="2"/><path d="M32 18v28M22 32h20M26 24l12 16M38 24 26 40" stroke="${rc==="#a8a29a"?"#d8d2c8":rc}" stroke-width="2.4" stroke-linecap="round"/><circle cx="32" cy="32" r="4" fill="#fff"/>`,
+   vamp:`<circle cx="32" cy="36" r="14" fill="none" stroke="#cfd3da" stroke-width="5"/><circle cx="32" cy="36" r="14" fill="none" stroke="#6e7480" stroke-width="1.4"/><path d="M32 12c4 6 6 9 6 12a6 6 0 0 1-12 0c0-3 2-6 6-12z" fill="#d2223b" stroke="#5a0e1a" stroke-width="1.6"/>`,
+   thorn:`<circle cx="32" cy="34" r="13" fill="none" stroke="#7a5226" stroke-width="6"/>${Array.from({length:8},(_,i)=>{const a=i*Math.PI/4,x=32+Math.cos(a)*16,y=34+Math.sin(a)*16,x2=32+Math.cos(a)*24,y2=34+Math.sin(a)*24;return `<path d="M${(x+Math.cos(a+1.6)*3).toFixed(1)},${(y+Math.sin(a+1.6)*3).toFixed(1)} L${x2.toFixed(1)},${y2.toFixed(1)} L${(x+Math.cos(a-1.6)*3).toFixed(1)},${(y+Math.sin(a-1.6)*3).toFixed(1)}Z" fill="#d8d2c8" stroke="#3a220e" stroke-width="1"/>`}).join("")}`,
+   dodge:`<path d="M46 10C30 14 18 28 16 50l4 2c4-18 14-30 28-38z" fill="#bfe6ff" stroke="#1f3a5a" stroke-width="2"/><path d="M44 12 18 50M38 18l-6 2M32 24l-6 2M27 31l-6 2M23 38l-5 1" stroke="#1f3a5a" stroke-width="1.4"/><path d="M8 22h12M6 30h10M10 38h8" stroke="#bfe6ff" stroke-width="2" stroke-linecap="round" opacity=".7"/>`,
+   berserk:`<path d="M32 10c8 10 14 18 14 26a14 14 0 0 1-28 0c0-8 6-16 14-26z" fill="#b8162e" stroke="#4a0610" stroke-width="2"/><path d="M26 30c-2 4-2 9 2 12" stroke="#ff8a9a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M22 52l20-30M42 52 22 22" stroke="#f2c14e" stroke-width="2" opacity=".85"/>`,
+   focus:`<circle cx="32" cy="32" r="16" fill="url(#${id}s)" stroke="#2a1a4a" stroke-width="2"/><circle cx="27" cy="27" r="5" fill="#fff" opacity=".7"/><path d="M14 50q18 8 36 0" stroke="#c9a24a" stroke-width="4" fill="none" stroke-linecap="round"/>`,
+   first:`<rect x="22" y="10" width="20" height="44" rx="4" fill="#8a5a2e" stroke="#2a1a0e" stroke-width="2"/><circle cx="28" cy="20" r="2.4" fill="#f2c14e"/><circle cx="36" cy="20" r="2.4" fill="#f2c14e"/><path d="M27 28q5 4 10 0M24 38h16M24 46h16" stroke="#2a1a0e" stroke-width="2" fill="none"/><path d="M42 16l10-6-4 10z" fill="#f2c14e"/>`,
+   haste:`<path d="M20 10h24M20 54h24" stroke="#c9a24a" stroke-width="4" stroke-linecap="round"/><path d="M22 12c0 12 20 12 20 20s-20 8-20 20h20c0-12-20-12-20-20s20-8 20-20z" fill="#bfe6ff" fill-opacity=".35" stroke="#5a6476" stroke-width="2"/><path d="M26 18q6 6 12 0zM24 50q8-8 16 0z" fill="#f2c14e"/><path d="M32 30v8" stroke="#f2c14e" stroke-width="2"/>`,
+   regen:`<path d="M32 54V30" stroke="#5a3618" stroke-width="4" stroke-linecap="round"/><path d="M32 34c-14 0-18-12-16-20 10 0 16 8 16 20z" fill="#3dbb72" stroke="#14502e" stroke-width="2"/><path d="M32 30c12 0 16-10 14-18-9 0-14 7-14 18z" fill="#6fd894" stroke="#14502e" stroke-width="2"/><path d="M22 54h20" stroke="#5a3618" stroke-width="3" stroke-linecap="round"/>`}[it.a]||"";
+  const spark=it.r===3?[[10,10,3.4],[55,14,2.6],[54,53,3]].map(([x,y,s])=>`<path d="M${x},${y-s} L${x+s*.3},${y-s*.3} L${x+s},${y} L${x+s*.3},${y+s*.3} L${x},${y+s} L${x-s*.3},${y+s*.3} L${x-s},${y} L${x-s*.3},${y-s*.3}Z" fill="#fff6d8"/>`).join(""):"";
+  return `<svg viewBox="0 0 64 64" width="${sz}" height="${sz}" aria-hidden="true"><defs><radialGradient id="${id}f" cx=".5" cy=".38" r=".7"><stop offset="0" stop-color="${rc}" stop-opacity="${[.22,.34,.44,.58][it.r]}"/><stop offset="1" stop-color="#14110f" stop-opacity=".92"/></radialGradient>
+   <radialGradient id="${id}s" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#f3e8ff"/><stop offset="1" stop-color="#6a3fa0"/></radialGradient></defs>
+   <path d="M32 2 60 18v28L32 62 4 46V18z" fill="url(#${id}f)" stroke="${rc}" stroke-width="${it.r?2.2:1.4}" stroke-opacity="${it.r?1:.55}"/>${B}${spark}</svg>`}
+
 /* ---- миры и враги ---- */
 const WORLDS=[
  {n:"Степь",bg:["#e8c36b","#9fc6e8"],en:[["blob","Слизень","#7cc47a"],["wolf","Степной волк","#8a7f74"],["bat","Нетопырь","#6b5a8e"],["wolf","Серый волк","#6f6964"],["blob","Большой слизень","#5aa85a"]],boss:["wolf3","Трёхглавый вожак","#5b3f38"]},
@@ -1963,7 +2005,7 @@ const enemyHTML=(type,col,boss)=>`<svg viewBox="0 0 200 200" class="ensvg">${TOO
 function renderArena(){
   const el=$("arena");if(!el)return;
   const p=S.pet,st=p?petStage():0,ps=petStats(),w=G.world,W=world(w),prog=G.prog[w]||0,eqH=t=>{const it=G.gear.find(x=>x.id===G.eq[t]);
-    return `<button class="slot" data-slot="${t}" style="--rc:${it?RAR[it.r].c:"#3a3632"}">${it?gearIcon(it.t,it.r,44,it.w,it.k):`<svg viewBox="0 0 40 40" width="44" height="44"><rect width="40" height="40" rx="10" fill="#2a2724"/><path d="M20 13v14M13 20h14" stroke="#6e665c" stroke-width="3" stroke-linecap="round"/></svg>`}<b>${it?gearName(it):GT[t].n}</b><span>${it?"+"+it.v+" "+GT[t].st:"пусто"}</span></button>`};
+    return `<button class="slot" data-slot="${t}" style="--rc:${it?RAR[it.r].c:"#3a3632"}">${it?itemIcon(it,44):`<svg viewBox="0 0 40 40" width="44" height="44"><rect width="40" height="40" rx="10" fill="#2a2724"/><path d="M20 13v14M13 20h14" stroke="#6e665c" stroke-width="3" stroke-linecap="round"/></svg>`}<b>${it?gearName(it):t.startsWith("art")?"Артефакт":GT[t].n}</b><span>${it?itemStat(it):"пусто"}</span></button>`};
   const nodes=[[40,250],[120,212],[60,168],[140,128],[70,86],[150,40]];
   el.innerHTML=`<h2 class="ph">Арена</h2>
    <div class="ahead"><div class="apet">${p?petSVG(p,st,"happy"):""}</div><div class="ainfo"><b>${p?(st?p.name||SPEC[p.sp].n:"Яйцо"):"Нет питомца"}</b><span>Уровень ${petLvl()} · до следующего ${10-G.xp%10} оп.</span>
@@ -1974,7 +2016,7 @@ function renderArena(){
    <div class="tbc" id="tbc"></div>
    ${G.mini?`<button class="go chestb minib" id="openMini">Мини-сундук · ${G.mini}</button>`:""}
    ${G.chests?`<button class="go chestb" id="openCh">Открыть сундук · ${G.chests}</button>`:""}
-   <h3 class="lh">Снаряжение</h3><div class="slots">${eqH("weapon")}${eqH("armor")}${eqH("amulet")}</div>
+   <h3 class="lh">Снаряжение</h3><div class="slots">${eqH("weapon")}${eqH("armor")}${eqH("amulet")}</div><div class="slots slots2">${eqH("art1")}${eqH("art2")}</div>
    <div class="abtn"><button id="gShop">Кузница</button><button id="gInv">Инвентарь · ${G.gear.length}</button></div>
    <h3 class="lh">Мир ${w}: ${W.n}</h3>
    ${G.maxWorld>1?`<div class="wsel">${Array.from({length:G.maxWorld},(_,i)=>`<button data-w="${i+1}" aria-pressed="${i+1===w}">${i+1}</button>`).join("")}</div>`:""}
@@ -1992,12 +2034,16 @@ function renderArena(){
   el.querySelectorAll(".node").forEach(n=>n.addEventListener("click",()=>{const i=+n.dataset.n;if(i<=prog&&i<6)startBattle(w,i)}));
 }
 function openInv(slot){
-  const list=G.gear.filter(x=>!slot||x.t===slot).sort((a,b)=>b.r-a.r||b.v-a.v);
-  sheet(`<h2>${slot?GT[slot].n:"Инвентарь"}</h2><p class="hint">Нажми на вещь, чтобы надеть или снять. Ненужное можно продать.</p>
-   <div class="inv">${list.length?list.map(it=>{const on=G.eq[it.t]===it.id;return `<div class="iv${on?" on":""}" style="--rc:${RAR[it.r].c}">${gearIcon(it.t,it.r,44,it.w,it.k)}<div><b>${gearName(it)}</b><span style="color:${RAR[it.r].c}">${RAR[it.r].n} · мир ${it.w}</span><span>+${it.v} ${GT[it.t].st}</span></div>
+  const isA=slot&&slot.startsWith("art"),onOf=it=>it.t==="artifact"?(G.eq.art1===it.id||G.eq.art2===it.id):G.eq[it.t]===it.id;
+  const list=G.gear.filter(x=>!slot||(isA?x.t==="artifact":x.t===slot)).sort((a,b)=>(a.t==="artifact")-(b.t==="artifact")||b.r-a.r||b.v-a.v);
+  sheet(`<h2>${isA?"Артефакты":slot?GT[slot].n:"Инвентарь"}</h2><p class="hint">${isA?"Артефакты дают особые эффекты в бою. Можно надеть два разных.":"Нажми на вещь, чтобы надеть или снять. Ненужное можно продать."}</p>
+   <div class="inv">${list.length?list.map(it=>{const on=onOf(it);return `<div class="iv${on?" on":""}" style="--rc:${RAR[it.r].c}">${itemIcon(it,44)}<div><b>${gearName(it)}</b><span style="color:${RAR[it.r].c}">${RAR[it.r].n} · мир ${it.w}</span><span>${itemStat(it)}</span></div>
      <div class="ivb"><button data-eq="${it.id}">${on?"Снять":"Надеть"}</button>${on?"":`<button data-sell="${it.id}">${coinIco} ${gearSell(it)}</button>`}</div></div>`}).join(""):`<p class="hint">Пока пусто. Купи вещь в кузнице или открой сундук после тренировки.</p>`}</div>
    <button class="go" id="ivOk">Готово</button>`);
-  $("shc").querySelectorAll("[data-eq]").forEach(b=>b.onclick=()=>{const it=G.gear.find(x=>x.id===b.dataset.eq);G.eq[it.t]=G.eq[it.t]===it.id?null:it.id;save();openInv(slot)});
+  $("shc").querySelectorAll("[data-eq]").forEach(b=>b.onclick=()=>{const it=G.gear.find(x=>x.id===b.dataset.eq);
+    if(it.t==="artifact"){if(onOf(it)){["art1","art2"].forEach(k=>{if(G.eq[k]===it.id)G.eq[k]=null})}
+      else{const same=["art1","art2"].find(k=>{const o=G.gear.find(x=>x.id===G.eq[k]);return o&&o.a===it.a});const tg=same||(isA?slot:!G.eq.art1?"art1":!G.eq.art2?"art2":"art1");G.eq[tg]=it.id}}
+    else G.eq[it.t]=G.eq[it.t]===it.id?null:it.id;save();openInv(slot)});
   $("shc").querySelectorAll("[data-sell]").forEach(b=>b.onclick=()=>{const it=G.gear.find(x=>x.id===b.dataset.sell);S.coins+=gearSell(it);G.gear=G.gear.filter(x=>x!==it);save();openInv(slot)});
   $("ivOk").onclick=()=>{sheetClose();renderArena()};
 }
@@ -2005,21 +2051,28 @@ function openForge(){
   const w=G.maxWorld,offers=[];["weapon","armor","amulet"].forEach(t=>[0,1].forEach(r=>offers.push({t,r,w,price:Math.round([40,130][r]*WS(w))})));
   sheet(`<div class="shoph"><h2>Кузница</h2><b class="coins">${coinIco} ${S.coins}</b></div><p class="hint">Вещи уровня мира ${w}. Эпические и легендарные — только из сундуков и боссов.</p>
    <div class="inv">${offers.map((o,i)=>`<div class="iv" style="--rc:${RAR[o.r].c}">${gearIcon(o.t,o.r,44,o.w)}<div><b>${GT[o.t].names[Math.min(w,5)-1]}</b><span style="color:${RAR[o.r].c}">${RAR[o.r].n}</span><span>+${gearVal(o.t,o.r,w)} ${GT[o.t].st}</span></div><div class="ivb"><button data-buy="${i}">${coinIco} ${o.price}</button></div></div>`).join("")}
+   ${artOffers().map((o,i)=>{const it={t:"artifact",a:o.a,r:o.r,w,v:ART[o.a].v[o.r]};return `<div class="iv" style="--rc:${RAR[o.r].c}">${artIcon(it,44)}<div><b>${artName(it)}</b><span style="color:${RAR[o.r].c}">${RAR[o.r].n} артефакт · товар дня</span><span>${artDesc(it)}</span></div><div class="ivb"><button data-art="${i}">${coinIco} ${o.price}</button></div></div>`}).join("")}
    <div class="iv" style="--rc:#e5484d"><svg viewBox="0 0 40 40" width="44" height="44"><rect width="40" height="40" rx="10" fill="#e5484d" opacity=".16"/><g transform="translate(8 8)">${ICO.pot.replace('width="16" height="16"','width="24" height="24"')}</g></svg><div><b>Зелье здоровья</b><span>Лечит 40% здоровья в бою · есть ${G.potions}</span></div><div class="ivb"><button data-pot="1">${coinIco} 25</button></div></div></div>
    <p class="hint" id="fmsg"></p><button class="go" id="fOk">Готово</button>`);
   $("shc").querySelectorAll("[data-buy]").forEach(b=>b.onclick=()=>{const o=offers[+b.dataset.buy];if(S.coins<o.price){$("fmsg").textContent="Не хватает "+(o.price-S.coins)+" монет. Монеты дают тренировки и победы.";return}
     S.coins-=o.price;const it=mkGear(o.t,o.r,o.w);G.gear.push(it);if(!G.eq[o.t]||(G.gear.find(x=>x.id===G.eq[o.t])||{v:0}).v<it.v)G.eq[o.t]=it.id;save();openForge()});
+  $("shc").querySelectorAll("[data-art]").forEach(b=>b.onclick=()=>{const o=artOffers()[+b.dataset.art];if(S.coins<o.price){$("fmsg").textContent="Не хватает "+(o.price-S.coins)+" монет.";return}
+    S.coins-=o.price;const it=mkArt(o.r,w,o.a);G.gear.push(it);if(!G.eq.art1)G.eq.art1=it.id;else if(!G.eq.art2&&!artEq().some(x=>x.a===it.a))G.eq.art2=it.id;save();openForge()});
   $("shc").querySelector("[data-pot]").onclick=()=>{if(S.coins<25){$("fmsg").textContent="Не хватает монет.";return}S.coins-=25;G.potions++;save();openForge()};
   $("fOk").onclick=()=>{sheetClose();renderArena()};
 }
+function artOffers(){const d=ymd(new Date()),h=[...d].reduce((a,c)=>a*31+c.charCodeAt(0)>>>0,7),w=G.maxWorld;
+  return[{a:ARTK[h%ARTK.length],r:0,price:Math.round(80*WS(w))},{a:ARTK[(h>>5)%ARTK.length],r:1,price:Math.round(220*WS(w))}]}
 function rollRarity(boss){const x=Math.random();return boss?(x<.15?3:x<.5?2:1):(x<.03?3:x<.15?2:x<.45?1:0)}
 function openChest(boss){
   if(!boss){if(!G.chests)return;G.chests--}
   const w=G.maxWorld,x=Math.random();let prize,html;
   if(!boss&&x<.35){const c=Math.round((15+Math.random()*25)*WS(w));S.coins+=c;html=`<div class="prize">${coinIco.replace('width="16" height="16"','width="64" height="64"')}<b>${c} монет</b></div>`}
+  else if(Math.random()<.3){const it=mkArt(rollRarity(boss),w);G.gear.push(it);const fr=!G.eq.art1?"art1":!G.eq.art2&&!artEq().some(x=>x.a===it.a)?"art2":null;if(fr)G.eq[fr]=it.id;
+    html=`<div class="prize" style="--rc:${RAR[it.r].c}">${artIcon(it,96)}<b>${artName(it)}</b><span style="color:${RAR[it.r].c};font-weight:800">${RAR[it.r].n} артефакт</span><span>${artDesc(it)}${fr?" · надет":""}</span></div>`}
   else{const t=["weapon","armor","amulet"][Math.floor(Math.random()*3)],it=mkGear(t,rollRarity(boss),w);G.gear.push(it);
     if(!G.eq[t]||(G.gear.find(y=>y.id===G.eq[t])||{v:0}).v<it.v)G.eq[t]=it.id;
-    html=`<div class="prize" style="--rc:${RAR[it.r].c}">${gearIcon(it.t,it.r,96,it.w,it.k)}<b>${gearName(it)}</b><span style="color:${RAR[it.r].c};font-weight:800">${RAR[it.r].n}</span><span>+${it.v} ${GT[it.t].st}${G.eq[t]===it.id?" · надето":""}</span></div>`}
+    html=`<div class="prize" style="--rc:${RAR[it.r].c}">${itemIcon(it,96)}<b>${gearName(it)}</b><span style="color:${RAR[it.r].c};font-weight:800">${RAR[it.r].n}</span><span>${itemStat(it)}${G.eq[t]===it.id?" · надето":""}</span></div>`}
   const bonus=Math.random()<.25;if(bonus)G.potions++;save();
   sheet(`<div class="chest shake"><svg viewBox="0 0 120 100" width="150"><rect x="14" y="40" width="92" height="52" rx="8" fill="#a2733a"/><path d="M14 46 Q60 4 106 46Z" fill="#c98b4a"/><rect x="14" y="40" width="92" height="8" fill="#f2c14e"/><rect x="52" y="44" width="16" height="20" rx="3" fill="#f2c14e"/><rect x="56" y="52" width="8" height="8" fill="#7a5226"/></svg></div>
    <h2 style="text-align:center">${boss?"Сундук босса!":"Сундук!"}</h2><div id="prz" class="przw" hidden>${html}${bonus?`<p class="hint" style="text-align:center">+ зелье здоровья</p>`:""}</div>
@@ -2037,11 +2090,13 @@ const MINI_SVG=`<svg viewBox="0 0 120 100" width="120" aria-hidden="true"><ellip
  <rect x="54" y="52" width="12" height="13" rx="2.5" fill="#c9cdd6" stroke="#3a3f4a" stroke-width="1.6"/><circle cx="60" cy="58" r="2" fill="#3a3f4a"/></svg>`;
 function openMini(){
   if(!G.mini)return;G.mini--;const w=G.maxWorld,x=Math.random();let html;
-  if(x<.45){const c=Math.round((6+Math.random()*9)*WS(w));S.coins+=c;html=`<div class="prize">${coinIco.replace('width="16" height="16"','width="56" height="56"')}<b>${c} монет</b></div>`}
+  if(x>=.95){const it=mkArt(0,w);G.gear.push(it);const fr=!G.eq.art1?"art1":!G.eq.art2&&!artEq().some(y=>y.a===it.a)?"art2":null;if(fr)G.eq[fr]=it.id;
+    html=`<div class="prize">${artIcon(it,84)}<b>${artName(it)}</b><span>Обычный артефакт · ${artDesc(it)}${fr?" · надет":""}</span></div>`}
+  else if(x<.45){const c=Math.round((6+Math.random()*9)*WS(w));S.coins+=c;html=`<div class="prize">${coinIco.replace('width="16" height="16"','width="56" height="56"')}<b>${c} монет</b></div>`}
   else if(x<.75){const n=Math.random()<.15?2:1;G.potions+=n;html=`<div class="prize"><svg viewBox="0 0 24 24" width="56" height="56">${ICO.pot.replace(/<\/?svg[^>]*>/g,"")}</svg><b>Зелье здоровья${n>1?" ×2":""}</b><span>Лечит 40% здоровья в бою · всего ${G.potions}</span></div>`}
   else{const t=["weapon","armor","amulet"][Math.floor(Math.random()*3)],it=mkGear(t,0,w);G.gear.push(it);let on=false;
     if(!G.eq[t]||(G.gear.find(y=>y.id===G.eq[t])||{v:0}).v<it.v){G.eq[t]=it.id;on=true}
-    html=`<div class="prize" style="--rc:${RAR[0].c}">${gearIcon(it.t,0,84,it.w,it.k)}<b>${gearName(it)}</b><span>Обычный · +${it.v} ${GT[it.t].st}${on?" · надето":""}</span></div>`}
+    html=`<div class="prize" style="--rc:${RAR[0].c}">${itemIcon(it,84)}<b>${gearName(it)}</b><span>Обычный · +${it.v} ${GT[it.t].st}${on?" · надето":""}</span></div>`}
   save();
   sheet(`<div class="chest mini shake">${MINI_SVG}</div><h2 style="text-align:center">Мини-сундук</h2><p class="hint" style="text-align:center;margin-top:-4px">Награда за тренировку</p>
    <div id="prz" class="przw" hidden>${html}</div><button class="go" id="chOpen">Открыть</button>`);
@@ -2070,11 +2125,16 @@ function hitFx(id){const f=$(id);if(!f)return;f.classList.remove("hit");void f.o
 /* ids: {me:[dmgId,fighterId], foe:[dmgId,fighterId]} */
 function strike(me,foe,mult,ids,forceCrit){
   if(foe.shield){foe.shield=0;pop(ids.foe[0],"мимо","miss");return 0}
+  if(foe.dodge&&Math.random()<foe.dodge/100){pop(ids.foe[0],"уворот","miss");return 0}
+  if(me.berserk&&me.cur<me.hp*.5)mult*=1+me.berserk/100;if(me.first&&!me.firstUsed){me.firstUsed=1;mult*=me.first/100}
   const r=forceCrit?{d:Math.max(1,Math.round(me.atk*(.85+Math.random()*.3)*mult*1.7-foe.def*.3)),c:true}:roll(me.atk,foe.def,mult,me.crit);
   if(r.dodge){pop(ids.foe[0],"уворот","miss");return 0}
-  foe.cur-=r.d;hitFx(ids.foe[1]);pop(ids.foe[0],"-"+r.d+(r.c?"!":""),r.c?"crit":"");beep(r.c?990:660,.08);return r.d}
+  foe.cur-=r.d;hitFx(ids.foe[1]);pop(ids.foe[0],"-"+r.d+(r.c?"!":""),r.c?"crit":"");beep(r.c?990:660,.08);
+  if(me.vamp&&me.cur>0){const h=Math.max(1,Math.round(r.d*me.vamp/100));me.cur=Math.min(me.hp,me.cur+h);setTimeout(()=>pop(ids.me[0],"+"+h,"heal"),280)}
+  if(foe.thorn&&foe.cur>0){const t=Math.max(1,Math.round(r.d*foe.thorn/100));me.cur-=t;setTimeout(()=>pop(ids.me[0],"-"+t+" шипы","crit"),280)}
+  return r.d}
 function useSkill(sp,stage,me,foe,ids){
-  const m=stage>=4?1.2:1,heal=f=>{const h=Math.round(me.hp*f*m);me.cur=Math.min(me.hp,me.cur+h);pop(ids.me[0],"+"+h,"heal");return h};
+  const m=(stage>=4?1.2:1)*(1+(me.focus||0)/100),heal=f=>{const h=Math.round(me.hp*f*m);me.cur=Math.min(me.hp,me.cur+h);pop(ids.me[0],"+"+h,"heal");return h};
   let t=0,txt="";
   switch(sp){
    case"dragon":{const d=Math.round(me.atk*2.2*m*(.9+Math.random()*.2));foe.cur-=d;hitFx(ids.foe[1]);pop(ids.foe[0],"-"+d+"🔥","crit");txt="урон "+d;break}
@@ -2089,10 +2149,12 @@ function useSkill(sp,stage,me,foe,ids){
    case"samruk":t=strike(me,foe,1.8*m,ids);foe.stun=1;txt=(t?"урон "+t+", ":"")+"враг оглушён";break;
   }
   beep(1180,.15);return SKILL[sp].n+": "+txt}
-function autoTurn(me,foe,ids,sp,stage){let pre="";
+const regenTick=(me,id)=>{if(!me.regen||me.cur<=0||me.cur>=me.hp)return;const h=Math.max(1,Math.round(me.hp*me.regen/100));me.cur=Math.min(me.hp,me.cur+h);pop(id,"+"+h,"heal")};
+const skCd=me=>SKCD-(me.haste>1?1:0);
+function autoTurn(me,foe,ids,sp,stage){let pre="";regenTick(me,ids.me[0]);
   if(me.poison){me.poison--;const d=Math.max(1,Math.ceil(me.hp*.08));me.cur-=d;pop(ids.me[0],"-"+d+" яд","crit");pre=me.n+" теряет "+d+" от яда. ";if(me.cur<=0)return pre}
   if(me.stun){me.stun=0;return pre+me.n+" оглушён и пропускает ход."}
-  if(me.cd<=0){me.cd=SKCD;return pre+me.n+" — "+useSkill(sp,stage,me,foe,ids)}
+  if(me.cd<=0){me.cd=skCd(me);return pre+me.n+" — "+useSkill(sp,stage,me,foe,ids)}
   me.cd--;const d=strike(me,foe,1,ids);return pre+(d?me.n+" бьёт: "+d:foe.n+" избегает удара")}
 /* ход атакующего: яд, оглушение, удар */
 function foeTurn(att,def,ids,name){
@@ -2100,9 +2162,7 @@ function foeTurn(att,def,ids,name){
   if(att.poison){att.poison--;const d=Math.max(1,Math.ceil(att.hp*.08));att.cur-=d;pop(ids.me[0],"-"+d+" яд","crit");pre=name+" теряет "+d+" от яда. ";if(att.cur<=0)return pre}
   if(att.stun){att.stun=0;return pre+name+" оглушён и пропускает ход."}
   if(def.shield){def.shield=0;pop(ids.foe[0],"мимо","miss");return pre+name+" бьёт иллюзию — мимо!"}
-  const r=roll(att.atk,def.def,1,att.crit);
-  if(r.dodge){pop(ids.foe[0],"уворот","miss");return pre+"Уворот от атаки: "+name+" промахнулся."}
-  def.cur-=r.d;hitFx(ids.foe[1]);pop(ids.foe[0],"-"+r.d+(r.c?"!":""),r.c?"crit":"");beep(300,.12);return pre+name+(r.c?" крит: ":" бьёт: ")+r.d+" урона."}
+  const d=strike(att,def,1,ids);return pre+(d?name+" бьёт: "+d+" урона."+(def.thorn&&att.cur>0?" Шипы ранят в ответ.":""):"Уворот от атаки: "+name+" промахнулся.")}
 const PIDS={me:["dP","fP"],foe:["dE","fE"]},EIDS={me:["dE","fE"],foe:["dP","fP"]};
 
 function startBattle(w,i){
@@ -2113,7 +2173,7 @@ function startBattle(w,i){
   if(G.energy<1){sheet(`<h2>Нет энергии</h2><p class="hint">Энергия для боёв появляется только после тренировок: +3 за тренировку из программы, +1 за силовую и короткую. Потренируйся — и в бой!</p><button class="go" id="neOk">Понял</button>`);$("neOk").onclick=sheetClose;return}
   G.energy--;save();
   const W=world(w),boss=i===5,[type,name,col]=boss?W.boss:W.en[i],es=enemyStats(w,i),ps=petStats();
-  BT={w,i,boss,type,name,col,e:{...es,cur:es.hp,crit:.12},p:{...ps,cur:ps.hp},busy:false,pots:0,cd:1,log:"Твой ход!"};
+  BT={w,i,boss,type,name,col,e:{...es,cur:es.hp,crit:.12},p:{...ps,cur:ps.hp},busy:false,pots:0,cd:ps.haste?0:1,log:"Твой ход!"};
   const el=$("bt");el.classList.add("on");el.style.setProperty("--b1",W.bg[0]);el.style.setProperty("--b2",W.bg[1]);document.body.style.overflow="hidden";
   drawBattle(true);say((boss?"Босс! ":"")+name);
 }
@@ -2130,9 +2190,9 @@ function drawBattle(full){
   ["aHit","aPow","aPot","aSk"].forEach(id=>$(id).disabled=b.busy||(id==="aPot"&&(!G.potions||b.pots>=3))||(id==="aSk"&&b.cd>0));
 }
 function act(kind){
-  const b=BT;if(!b||b.busy)return;b.busy=true;
+  const b=BT;if(!b||b.busy)return;b.busy=true;regenTick(b.p,"dP");
   if(kind==="pot"){if(!G.potions||b.pots>=3){b.busy=false;return}G.potions--;b.pots++;const h=Math.round(b.p.hp*.4);b.p.cur=Math.min(b.p.hp,b.p.cur+h);pop("dP","+"+h,"heal");b.log="Зелье: +"+h+" здоровья.";beep(880,.12);if(b.cd>0)b.cd--}
-  else if(kind==="skill"){if(b.cd>0){b.busy=false;return}b.log=useSkill(S.pet.sp,petStage(),b.p,b.e,PIDS);b.cd=SKCD}
+  else if(kind==="skill"){if(b.cd>0){b.busy=false;return}b.log=useSkill(S.pet.sp,petStage(),b.p,b.e,PIDS);b.cd=skCd(b.p)}
   else{if(b.cd>0)b.cd--;
     if(kind==="pow"&&Math.random()<.35){b.log="Мощный удар — промах!";pop("dE","промах","miss")}
     else{const d=strike(b.p,b.e,kind==="pow"?1.8:1,PIDS);b.log=d?"Ты нанёс "+d+" урона.":b.name+" увернулся!"}}
@@ -2312,21 +2372,21 @@ const myName=()=>(S.nick||SOCNAME||"").trim();
 function totalDone(){return Object.keys(S.done||{}).length+(S.hist||[]).length+gymFin().length}
 S.fr=S.fr||S.fol||[];delete S.fol;
 function myPubLocal(){const p=S.pet;return{uid:SOCB?SOCB.uid:"",name:myName(),av:S.av||null,pbg:S.pbg||"none",lvl:petLvl(),world:G.maxWorld,boss:G.boss||0,done:totalDone(),streak:streak(),
-  pet:p?{sp:p.sp,name:String(p.name||"").slice(0,30),eq:p.eq||{},stage:petStage()}:null,gear:["weapon","armor","amulet"].map(t=>G.gear.find(x=>x.id===G.eq[t])).filter(Boolean).map(({t,r,w,v,k})=>({t,r,w,v,k})),st:petStats(),fr:(S.fr||[]).slice(0,500),tb:{wk:tbState().wk,dmg:tbState().dmg},lw:{[lbState().w.k]:lbState().w.p},lm:{[lbState().m.k]:lbState().m.p}}}
+  pet:p?{sp:p.sp,name:String(p.name||"").slice(0,30),eq:p.eq||{},stage:petStage()}:null,gear:["weapon","armor","amulet","art1","art2"].map(t=>G.gear.find(x=>x.id===G.eq[t])).filter(Boolean).map(({t,r,w,v,k,a})=>a?{t,r,w,v,k,a}:{t,r,w,v,k}),st:petStats(),fr:(S.fr||[]).slice(0,500),tb:{wk:tbState().wk,dmg:tbState().dmg},lw:{[lbState().w.k]:lbState().w.p},lm:{[lbState().m.k]:lbState().m.p}}}
 function myPub(){const d=myPubLocal();d.name=d.name.slice(0,30);d.nl=d.name.toLowerCase();if(d.av)d.av=avNorm(d.av);return d}
 let pubT=null,pubLast="",socErr="";
 function pubSoon(){if(!SOCB||!myName())return;clearTimeout(pubT);pubT=setTimeout(async()=>{try{const d=myPub(),j=JSON.stringify(d);if(j===pubLast)return;pubLast=j;d.t=Date.now();await SOCB.put(d);socErr=""}catch(e){pubLast="";socErr=e&&e.code||String(e)}},1500)}
 function cleanPub(d){if(!d||typeof d!=="object")return null;const o={uid:String(d.uid||""),name:String(d.name||"Без имени").slice(0,30),av:d.av?avNorm(d.av):null,pbg:PBG.some(x=>x[0]===d.pbg)?d.pbg:"none",
   lvl:Math.max(1,+d.lvl|0),world:Math.max(1,+d.world|0),boss:Math.max(0,+d.boss|0),done:Math.max(0,+d.done|0),streak:Math.max(0,+d.streak|0),fr:Array.isArray(d.fr)?d.fr.map(String):[]};{const k=lbKeys();o.pw=Math.max(0,+(d.lw&&d.lw[k.w])|0);o.pm=Math.max(0,+(d.lm&&d.lm[k.m])|0)}if(d.tb&&typeof d.tb.wk==="string")o.tb={wk:d.tb.wk.slice(0,10),dmg:Math.max(0,+d.tb.dmg|0)};
-  const st=d.st||{};o.st={hp:Math.max(1,+st.hp|0),atk:Math.max(1,+st.atk|0),def:Math.max(0,+st.def|0),crit:Math.min(.3,Math.max(0,+st.crit||.1))};
+  const st=d.st||{};o.st={hp:Math.max(1,+st.hp|0),atk:Math.max(1,+st.atk|0),def:Math.max(0,+st.def|0),crit:Math.min(.6,Math.max(0,+st.crit||.1))};{const cap={vamp:44,thorn:70,dodge:26,berserk:100,focus:100,first:250,haste:2,regen:12};Object.keys(cap).forEach(k=>{const v=+st[k];if(v>0)o.st[k]=Math.min(cap[k],v)})}
   if(d.pet&&SPEC[d.pet.sp]){const eq={};Object.entries(d.pet.eq||{}).forEach(([k,v])=>{if(typeof v==="string"&&IT[v])eq[k]=v});o.pet={sp:d.pet.sp,name:String(d.pet.name||"").slice(0,30),eq,stage:Math.min(4,Math.max(0,+d.pet.stage|0))}}
-  o.gear=(Array.isArray(d.gear)?d.gear:[]).filter(x=>x&&GT[x.t]).map(x=>({t:x.t,r:Math.min(3,Math.max(0,+x.r|0)),w:Math.max(1,+x.w|0),v:+x.v|0,k:Math.min(2,Math.max(0,+x.k|0))}));
+  o.gear=(Array.isArray(d.gear)?d.gear:[]).filter(x=>x&&GT[x.t]&&(x.t!=="artifact"||ART[x.a])).map(x=>{const g={t:x.t,r:Math.min(3,Math.max(0,+x.r|0)),w:Math.max(1,+x.w|0),v:+x.v|0,k:Math.min(2,Math.max(0,+x.k|0))};if(x.t==="artifact"){g.a=x.a;g.v=ART[x.a].v[g.r]}return g});
   return o}
 function profCard(d){
-  const sl=t=>{const it=d.gear.find(x=>x.t===t);return `<div class="slot" style="--rc:${it?RAR[it.r].c:"#3a3632"}">${it?gearIcon(it.t,it.r,40,it.w,it.k):`<svg viewBox="0 0 40 40" width="40" height="40"><rect width="40" height="40" rx="10" fill="#2a2724"/></svg>`}<b>${it?esc(gearName(it)):GT[t].n}</b><span style="color:${it?RAR[it.r].c:"var(--mut)"}">${it?RAR[it.r].n+" · +"+it.v:"пусто"}</span></div>`};
+  const sl=t=>{const it=d.gear.find(x=>x.t===t);return `<div class="slot" style="--rc:${it?RAR[it.r].c:"#3a3632"}">${it?itemIcon(it,40):`<svg viewBox="0 0 40 40" width="40" height="40"><rect width="40" height="40" rx="10" fill="#2a2724"/></svg>`}<b>${it?esc(gearName(it)):GT[t].n}</b><span style="color:${it?RAR[it.r].c:"var(--mut)"}">${it?RAR[it.r].n+" · +"+it.v:"пусто"}</span></div>`};
   return `<div class="pcard"><div class="ppet">${d.pet?petSVG(d.pet,d.pet.stage,"happy"):""}</div><div class="pinf"><b>${d.pet?esc(d.pet.stage?d.pet.name||SPEC[d.pet.sp].n:"Яйцо"):"Нет питомца"}</b><span>${d.pet?SPEC[d.pet.sp].n:""}</span>
     <div class="astats"><span>${ICO.hp}${d.st.hp}</span><span>${ICO.atk}${d.st.atk}</span><span>${ICO.def}${d.st.def}</span></div>${d.pet&&d.pet.stage?`<small class="skl">✦ ${esc(SKILL[d.pet.sp].n)}</small>`:""}</div></div>
-   <div class="slots" style="margin-top:8px">${sl("weapon")}${sl("armor")}${sl("amulet")}</div>`}
+   <div class="slots" style="margin-top:8px">${sl("weapon")}${sl("armor")}${sl("amulet")}</div>${d.gear.some(x=>x.t==="artifact")?`<div class="arts">${d.gear.filter(x=>x.t==="artifact").map(x=>`<div class="artc" style="--rc:${RAR[x.r].c}">${artIcon(x,36)}<span><b>${esc(artName(x))}</b><small>${esc(artDesc(x))}</small></span></div>`).join("")}</div>`:""}`}
 const statRow=d=>`<div class="pst"><div><b>${d.lvl}</b><span>уровень</span></div><div><b>${d.world}</b><span>мир</span></div><div><b>${d.boss}</b><span>боссов</span></div><div><b>${d.done}</b><span>тренировок</span></div><div><b>${d.streak}</b><span>серия</span></div></div>`;
 const hero=(d,mine)=>`<div class="phero${d.pbg&&d.pbg!=="none"?" hasbg":""}">${pbgSVG(d.pbg)}<div class="phin">${mine?`<button class="avb" id="avEdit" aria-label="Изменить аватар">${avSVG(d.av,88)}<i>✎</i></button>`:avSVG(d.av,84)}
   <div class="pnm"><b>${esc(d.name||"Без имени")}</b>${mine?(!S.nick?`<button class="lnk" id="nmEdit">${myName()?"Изменить имя":"Указать имя"}</button>`:(S.nickCh||0)<1?`<button class="lnk" id="nmEdit">Изменить имя · 1 раз</button>`:""):`<span>${d.pet&&d.pet.stage?esc(d.pet.name||SPEC[d.pet.sp].n)+" · ур. "+d.lvl:"уровень "+d.lvl}</span>`}</div></div>${mine?`<button class="pbgb" id="pbgB">Фон</button>`:""}</div>`;
@@ -2446,7 +2506,7 @@ function duelStart(f){
   if(!f.pet||!f.pet.stage){toastMsg("Питомец друга ещё в яйце");return}
   if(G.energy<1){toastMsg("Нужна 1 энергия — она появляется после тренировок");return}
   clearInterval(chatT);chatT=null;G.energy--;save();$("sh").classList.remove("on");
-  const ms=petStats(),A={n:S.pet.name||SPEC[S.pet.sp].n,hp:ms.hp,cur:ms.hp,atk:ms.atk,def:ms.def,crit:ms.crit},B={n:f.pet.name||SPEC[f.pet.sp].n,hp:f.st.hp,cur:f.st.hp,atk:f.st.atk,def:f.st.def,crit:f.st.crit};
+  const ms=petStats(),A={...ms,n:S.pet.name||SPEC[S.pet.sp].n,cur:ms.hp},B={...f.st,n:f.pet.name||SPEC[f.pet.sp].n,cur:f.st.hp};
   const el=$("bt");el.classList.add("on");el.style.setProperty("--b1","#6a3fa0");el.style.setProperty("--b2","#1b1430");document.body.style.overflow="hidden";
   const bar=(x,col)=>`<div class="hpb"><i style="width:${Math.max(0,x.cur/x.hp*100)}%;background:${col}"></i></div><small>${Math.max(0,x.cur)} / ${x.hp}</small>`;
   el.innerHTML=`<div class="btop"><span>Дружеский бой · ${esc(f.name)}</span><span></span></div>
@@ -2454,7 +2514,7 @@ function duelStart(f){
     <div class="fighter" id="fE"><div class="nm">${esc(B.n)}</div><div id="hpE"></div><div class="fsvg" style="transform:scaleX(-1)">${petSVG(f.pet,f.pet.stage,"normal","",true)}</div><div class="dmg" id="dE"></div></div></div>
    <p class="blog" id="blog">Бой начинается!</p>`;
   const upd=()=>{$("hpP").innerHTML=bar(A,"#3dbb72");$("hpE").innerHTML=bar(B,"#e5484d")};upd();say("Бой питомцев!");
-  let turn=0;A.cd=1;B.cd=1;
+  let turn=0;A.cd=A.haste?0:1;B.cd=B.haste?0:1;
   const step=()=>{if(!$("blog"))return;turn++;
     const log=turn%2?autoTurn(A,B,PIDS,S.pet.sp,petStage()):autoTurn(B,A,EIDS,f.pet.sp,f.pet.stage);$("blog").textContent=log;upd();
     if(A.cur<=0||B.cur<=0||turn>60)return setTimeout(end,700);setTimeout(step,750)};
