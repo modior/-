@@ -271,6 +271,10 @@ body{padding-bottom:calc(env(safe-area-inset-bottom) + 76px)}
 .hlp{background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:0 14px;margin:0 0 10px;font-size:15px}.hlp>summary{min-height:50px;display:flex;align-items:center;font-weight:800;cursor:pointer}.hlp ul{padding-left:18px;margin:0 0 12px}.hlp li{margin-bottom:6px}
 .hlp.tips,.hlp.sci{border-top:1px solid var(--line);margin-top:0;padding-top:0}.hlp.sci{font-size:13px}
 #t-settings .acct{margin-top:0}
+.cfm{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:#0009;padding:20px}.cfm.on{display:flex}
+.cfb{width:min(340px,100%);background:var(--pan);border:1px solid var(--line);border-radius:22px;padding:18px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;animation:rise .2s}
+.cfb b{font-size:18px}.cfb p{margin:4px 0 0;font-size:16px}.cfp{font-weight:900;color:#f2c14e;white-space:nowrap}.cfb small{color:var(--mut)}.cfb .coin,.cfb svg{vertical-align:-3px}
+.cfx{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;margin-top:10px}.cfx button{min-height:48px;border-radius:14px;font-weight:800;background:#2a2724;color:var(--ink)}.cfx .pri{background:var(--acc);color:#fff}
 .blog{color:#fff;text-align:center;font-weight:700;min-height:24px;text-shadow:0 1px 3px #000;margin:4px 0 10px}
 .bact{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.bact button{min-height:64px;font-weight:800;background:#1b1a18;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:14px;border:1px solid #ffffff22}
 .bact button small{font-size:10px;font-weight:600;color:#bdb4a8}#aHit{background:var(--acc)}
@@ -1857,6 +1861,10 @@ function renderPet(){
   if(st>(p.seen||0)&&!$("sh").classList.contains("on")&&!$("pl").classList.contains("on")){p.seen=st;save();setTimeout(()=>celebrate(st),300)}
 }
 /* лист снизу */
+function confirmBuy(name,price,icon,yes){let c=$("cfm");if(!c){c=document.createElement("div");c.id="cfm";c.className="cfm";document.body.appendChild(c)}
+  const left=S.coins-price;c.innerHTML=`<div class="cfb" role="alertdialog" aria-modal="true" aria-label="Подтверждение покупки">${icon?`<div class="cfi">${icon}</div>`:""}<b>${name}</b><p>Купить за <span class="cfp">${coinIco} ${price}</span>?</p><small>После покупки останется ${coinIco} ${left}</small><div class="cfx"><button id="cfN">Отмена</button><button class="pri" id="cfY">Купить</button></div></div>`;
+  c.classList.add("on");const close=()=>c.classList.remove("on");$("cfN").onclick=close;c.onclick=e=>{if(e.target===c)close()};$("cfY").onclick=()=>{close();yes()}}
+function confirmSell(it,yes){confirmBuy(gearName(it)+" · "+RAR[it.r].n,0,itemIcon(it,56),yes);const c=$("cfm");c.querySelector("p").innerHTML=`Продать за <span class="cfp">${coinIco} ${gearSell(it)}</span>?`;c.querySelector("small").textContent="Вещь пропадёт из инвентаря";const y=$("cfY");y.textContent="Продать"}
 function sheet(html){$("shc").innerHTML=html;$("sh").classList.add("on");document.body.style.overflow="hidden"}
 function sheetClose(){$("sh").classList.remove("on");document.body.style.overflow="";renderPet()}
 function pickEgg(){
@@ -1905,7 +1913,7 @@ function openShop(tab){
     const one=()=>{if(it.slot!=="bg")["head","face","neck"].forEach(k=>{if(k!==it.slot)p.eq[k]=null})};
     if(S.own.includes(it.id)){const on=p.eq[it.slot]===it.id;if(!on)one();p.eq[it.slot]=on?null:it.id;save();openShop(slot);return}
     if(S.coins<it.p){$("shmsg").textContent="Не хватает "+(it.p-S.coins)+" монет. Ещё пара тренировок — и купишь!";return}
-    S.coins-=it.p;S.own.push(it.id);one();p.eq[it.slot]=it.id;save();openShop(slot)});
+    confirmBuy(it.n,it.p,"",()=>{if(S.coins<it.p)return;S.coins-=it.p;S.own.push(it.id);one();p.eq[it.slot]=it.id;save();openShop(slot)})});
   $("shOk").onclick=sheetClose;
 }
 function openCol(){
@@ -2124,7 +2132,7 @@ function openInv(slot){
     if(it.t==="artifact"){if(onOf(it)){["art1","art2"].forEach(k=>{if(G.eq[k]===it.id)G.eq[k]=null})}
       else{const same=["art1","art2"].find(k=>{const o=G.gear.find(x=>x.id===G.eq[k]);return o&&o.a===it.a});const tg=same||(isA?slot:!G.eq.art1?"art1":!G.eq.art2?"art2":"art1");G.eq[tg]=it.id}}
     else G.eq[it.t]=G.eq[it.t]===it.id?null:it.id;save();openInv(slot)});
-  $("shc").querySelectorAll("[data-sell]").forEach(b=>b.onclick=()=>{const it=G.gear.find(x=>x.id===b.dataset.sell);S.coins+=gearSell(it);G.gear=G.gear.filter(x=>x!==it);save();openInv(slot)});
+  $("shc").querySelectorAll("[data-sell]").forEach(b=>b.onclick=()=>{const it=G.gear.find(x=>x.id===b.dataset.sell);if(!it)return;confirmSell(it,()=>{S.coins+=gearSell(it);G.gear=G.gear.filter(x=>x!==it);save();openInv(slot)})});
   $("ivOk").onclick=()=>{sheetClose();renderArena()};
 }
 function openForge(){
@@ -2135,10 +2143,10 @@ function openForge(){
    <div class="iv" style="--rc:#e5484d"><svg viewBox="0 0 40 40" width="44" height="44"><rect width="40" height="40" rx="10" fill="#e5484d" opacity=".16"/><g transform="translate(8 8)">${ICO.pot.replace('width="16" height="16"','width="24" height="24"')}</g></svg><div><b>Зелье здоровья</b><span>Лечит 40% здоровья в бою · есть ${G.potions}</span></div><div class="ivb"><button data-pot="1">${coinIco} 25</button></div></div></div>
    <p class="hint" id="fmsg"></p><button class="go" id="fOk">Готово</button>`);
   $("shc").querySelectorAll("[data-buy]").forEach(b=>b.onclick=()=>{const o=offers[+b.dataset.buy];if(S.coins<o.price){$("fmsg").textContent="Не хватает "+(o.price-S.coins)+" монет. Монеты дают тренировки и победы.";return}
-    S.coins-=o.price;const it=mkGear(o.t,o.r,o.w);G.gear.push(it);if(!G.eq[o.t]||(G.gear.find(x=>x.id===G.eq[o.t])||{v:0}).v<it.v)G.eq[o.t]=it.id;save();openForge()});
+    confirmBuy(GT[o.t].names[Math.min(w,5)-1]+" · "+RAR[o.r].n,o.price,gearIcon(o.t,o.r,56,o.w),()=>{if(S.coins<o.price)return;S.coins-=o.price;const it=mkGear(o.t,o.r,o.w);G.gear.push(it);if(!G.eq[o.t]||(G.gear.find(x=>x.id===G.eq[o.t])||{v:0}).v<it.v)G.eq[o.t]=it.id;save();openForge()})});
   $("shc").querySelectorAll("[data-art]").forEach(b=>b.onclick=()=>{const o=artOffers()[+b.dataset.art];if(S.coins<o.price){$("fmsg").textContent="Не хватает "+(o.price-S.coins)+" монет.";return}
-    S.coins-=o.price;const it=mkArt(o.r,w,o.a);G.gear.push(it);if(!G.eq.art1)G.eq.art1=it.id;else if(!G.eq.art2&&!artEq().some(x=>x.a===it.a))G.eq.art2=it.id;save();openForge()});
-  $("shc").querySelector("[data-pot]").onclick=()=>{if(S.coins<25){$("fmsg").textContent="Не хватает монет.";return}S.coins-=25;G.potions++;save();openForge()};
+    const pv={t:"artifact",a:o.a,r:o.r,w,v:ART[o.a].v[o.r]};confirmBuy(artName(pv)+" · "+RAR[o.r].n,o.price,artIcon(pv,56),()=>{if(S.coins<o.price)return;S.coins-=o.price;const it=mkArt(o.r,w,o.a);G.gear.push(it);if(!G.eq.art1)G.eq.art1=it.id;else if(!G.eq.art2&&!artEq().some(x=>x.a===it.a))G.eq.art2=it.id;save();openForge()})});
+  $("shc").querySelector("[data-pot]").onclick=()=>{if(S.coins<25){$("fmsg").textContent="Не хватает монет.";return}confirmBuy("Зелье здоровья",25,"",()=>{if(S.coins<25)return;S.coins-=25;G.potions++;save();openForge()})};
   $("fOk").onclick=()=>{sheetClose();renderArena()};
 }
 function artOffers(){const d=ymd(new Date()),h=[...d].reduce((a,c)=>a*31+c.charCodeAt(0)>>>0,7),w=G.maxWorld;
