@@ -95,7 +95,7 @@ body{padding-bottom:calc(env(safe-area-inset-bottom) + 76px)}
 .shc{background:var(--bg);border:1px solid var(--line);border-radius:24px 24px 0 0;width:100%;max-width:560px;max-height:92vh;overflow-y:auto;padding:18px 18px calc(env(safe-area-inset-bottom) + 18px)}
 .shc h2{font-size:26px;margin:0 0 6px}.shc .hint{color:var(--mut);margin:0 0 12px;font-size:14px}.shc .go{width:100%;margin-top:8px;min-height:52px}
 .cel{width:min(62vw,240px);margin:0 auto 8px}.cel.sm{width:min(44vw,170px)}.cel svg{width:100%;display:block;border-radius:20px}
-.pbgpick{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-bottom:10px}.pbgpick button{padding:0;aspect-ratio:1;border-radius:12px;overflow:hidden;border:2px solid transparent;min-height:0;background:none}.pbgpick button[aria-pressed=true]{border-color:var(--ok)}.pbgpick img,.pbgpick span{width:100%;height:100%;object-fit:cover;display:block}
+.pbgpick{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-bottom:10px}.pbgpick button{padding:0;aspect-ratio:1;border-radius:12px;overflow:hidden;border:2px solid transparent;min-height:0;background:none}.pbgpick button{position:relative}.pbgpick button.lk img{filter:brightness(.45) saturate(.6)}.pbgpick em{position:absolute;left:0;right:0;bottom:3px;font-style:normal;font-size:9px;font-weight:800;color:#fff;text-align:center;text-shadow:0 1px 2px #000;line-height:1.1;display:flex;align-items:center;justify-content:center;gap:2px}.pbgpick em svg{width:10px;height:10px}.pbgpick button[aria-pressed=true]{border-color:var(--ok)}.pbgpick img,.pbgpick span{width:100%;height:100%;object-fit:cover;display:block}
 .eggs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.egb{background:var(--pan);border:2px solid var(--line);border-radius:18px;padding:6px;min-height:0}.egb svg{width:100%;display:block}.egb:active{border-color:var(--ok)}
 .nmf{display:flex;flex-direction:column;gap:6px;font-weight:700;margin:6px 0}.nmf input{font:inherit;font-size:17px;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--pan);color:var(--ink);padding:0 12px}
 .stg{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:6px}.stg span{font-size:12px;padding:4px 9px;border-radius:99px;background:var(--chip);color:var(--mut)}.stg span.on{background:var(--okbg);color:#bfe8cf}
@@ -279,6 +279,7 @@ body{padding-bottom:calc(env(safe-area-inset-bottom) + 76px)}
 #arena .tbc{margin:4px 0 12px}.tbs{margin:4px 0 2px!important;font-size:13px}
 .bt.hasloc{background-size:cover;background-position:center 78%;background-repeat:no-repeat}.bt.hasloc .scene::before{opacity:.45}.bt.hasloc .blog{text-shadow:0 1px 4px #000,0 0 10px #000}
 body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top);background:var(--bg);z-index:30;pointer-events:none}
+.bgrew{display:flex;align-items:center;gap:12px;background:#2a2412;border:1px solid #f2c14e66;border-radius:16px;padding:10px;margin:8px 0;text-align:left}.bgrew img{width:56px;height:56px;border-radius:12px}.bgrew span{display:flex;flex-direction:column;font-size:13px;color:#f2c14e}.bgrew b{font-size:16px;color:var(--ink)}
 .chq{width:100%;min-height:48px;border-radius:14px;background:#3a2a12;border:1px solid #f2c14e66;color:#f2c14e;font-weight:800;margin-bottom:6px}
 .setbox{background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:10px}
 .hlp{background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:0 14px;margin:0 0 10px;font-size:15px}.hlp>summary{min-height:50px;display:flex;align-items:center;font-weight:800;cursor:pointer}.hlp ul{padding-left:18px;margin:0 0 12px}.hlp li{margin-bottom:6px}
@@ -1702,7 +1703,12 @@ const SPEC={
  samruk:{n:"Самрук",c:"#2fa7a0",d:"#1d7a75",b:"#f2c14e",x:"#f2c14e",egg:"#6cc7c1",sp:"#f2c14e",lore:"Священная птица из казахских легенд, несущая солнце.",names:["Самрук","Байтерек","Алтын","Нур"]}
 };
 const STG=["Яйцо","Малыш","Подросток","Взрослый","Легенда"];
-let petN=0;const PBGS=["bg_forest","bg_autumn","bg_oasis","bg_night","bg_tavern","bg_lava","bg_ruins","bg_ice","bg_isle","bg_throne"];
+let petN=0;const PBGS=["bg_forest","bg_autumn","bg_night","bg_lava","bg_oasis","bg_ice","bg_throne","bg_tavern","bg_ruins","bg_isle"];
+/* фоны питомца: бесплатные, за босса мира, за монеты */
+const PBGI={bg_forest:{n:"Волшебный лес"},bg_autumn:{n:"Осенняя тропа"},bg_night:{n:"Звёздная ночь",w:1},bg_lava:{n:"Лавовая пещера",w:2},bg_oasis:{n:"Оазис",w:3},bg_ice:{n:"Ледяная пещера",w:4},bg_throne:{n:"Тронный зал",w:5},bg_tavern:{n:"Таверна",p:150},bg_ruins:{n:"Древние руины",p:250},bg_isle:{n:"Парящий остров",p:400}};
+const bgOwn=()=>{S.pbo=S.pbo||[];return S.pbo};
+try{if(S.pet&&S.pet.bgv&&PBGI[S.pet.bgv]&&!bgOwn().includes(S.pet.bgv))bgOwn().push(S.pet.bgv)}catch(e){}
+const bgHas=k=>{const i=PBGI[k];return !!i&&(!i.w&&!i.p||bgOwn().includes(k))};
 const hx2=h=>{h=h.replace("#","");if(h.length===3)h=[...h].map(c=>c+c).join("");return[0,2,4].map(i=>parseInt(h.substr(i,2),16))};
 const mixc=(a,b,t)=>{const A=hx2(a),B=hx2(b);return"#"+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,"0")).join("")};
 const SHOP_ON=false; /* магазин одежды и фонов питомца временно выключен, покупки сохранены */
@@ -1866,7 +1872,7 @@ const DRESS={"dragon3_crown":[215,203],"dragon3_wizard":[228,215],"dragon3_aviat
 function petSVG(p,stage,mood,cls,nobg){
   const eq=SHOP_ON?(p.eq||{}):{},cid="pc"+(++petN),C0=SPEC[p.sp]||{c:"#888"},bv=PBGS.includes(p.bgv)?p.bgv:null;
   const bg=nobg?"":`<defs><clipPath id="${cid}"><rect x="4" y="4" width="192" height="192" rx="30"/></clipPath><linearGradient id="${cid}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${mixc(C0.c,"#20242c",.72)}"/><stop offset="1" stop-color="${mixc(C0.c,"#0e0f12",.86)}"/></linearGradient></defs>
-    <g clip-path="url(#${cid})">${bv?`<image href="img/it/${bv}.webp" x="4" y="4" width="192" height="192" preserveAspectRatio="xMidYMid slice"/><rect x="4" y="130" width="192" height="66" fill="url(#${cid}s)" opacity=".0"/>`:`<rect x="4" y="4" width="192" height="192" fill="url(#${cid}g)"/><ellipse cx="100" cy="90" rx="80" ry="64" fill="${C0.c}" opacity=".14"/>`}</g>`;
+    <g clip-path="url(#${cid})">${bv?`<image href="img/pbg/${bv}.webp" x="4" y="4" width="192" height="192" preserveAspectRatio="xMidYMid slice"/><rect x="4" y="130" width="192" height="66" fill="url(#${cid}s)" opacity=".0"/>`:`<rect x="4" y="4" width="192" height="192" fill="url(#${cid}g)"/><ellipse cx="100" cy="90" rx="80" ry="64" fill="${C0.c}" opacity=".14"/>`}</g>`;
   const key=stage===0?p.sp+"egg":p.sp+Math.min(4,Math.max(1,stage)),a=SPR[key]||{w:100,h:100},k=[.62,.74,.84,.94,1][stage]||1;
   const BW=stage?178:110,BH=stage?162:120,f=Math.min(BW/a.w,BH/a.h),iw=a.w*f,ih=a.h*f,x=100-iw/2,y=178-ih,P=q=>q?[x+q[0]*iw,y+q[1]*ih]:[100,80];
   const wear=stage>=3?["head","face","neck"].map(k=>eq[k]).find(Boolean):null,dk=wear&&DRESS[p.sp+stage+"_"+wear]?p.sp+stage+"_"+wear:null;
@@ -1933,11 +1939,15 @@ function celebrate(st){
 function openPet(){
   const p=S.pet,st=petStage(),C=SPEC[p.sp];
   sheet(`<div class="cel">${petSVG(p,st,petMood(),"big")}</div><h2>${st?p.name||C.n:"Загадочное яйцо"}</h2><p class="hint">${st?C.n+" · "+STG[st]+". "+C.lore:"Пройди первую тренировку — и узнаешь, кто внутри."}</p>
-   <h3 class="lh" style="margin-top:6px">Фон</h3><div class="pbgpick">${[null,...PBGS].map(b=>`<button data-pb="${b||""}" aria-pressed="${(p.bgv||null)===b}" aria-label="${b?ITEMS.find(i=>i.id===b).n:"Без картинки"}">${b?`<img src="img/it/${b}.webp" alt="">`:`<span style="background:linear-gradient(${mixc(C.c,"#20242c",.72)},${mixc(C.c,"#0e0f12",.86)})"></span>`}</button>`).join("")}</div>
+   <h3 class="lh" style="margin-top:6px">Фон</h3><div class="pbgpick">${[null,...PBGS].map(b=>`<button data-pb="${b||""}" aria-pressed="${(p.bgv||null)===b}" aria-label="${b?PBGI[b].n:"Без картинки"}" class="${b&&!bgHas(b)?"lk":""}">${b?`<img src="img/pbg/${b}_s.webp" alt="">${bgHas(b)?"":PBGI[b].p?`<em>${coinIco}${PBGI[b].p}</em>`:`<em>🔒 Босс ${PBGI[b].w}</em>`}`:`<span style="background:linear-gradient(${mixc(C.c,"#20242c",.72)},${mixc(C.c,"#0e0f12",.86)})"></span>`}</button>`).join("")}</div>
    ${st?`<div class="stg">${STG.map((s,i)=>`<span class="${i<=st?"on":""}">${s}</span>`).join("")}</div><button class="go" id="ren" style="background:#2a2724">Переименовать</button>${GYM()&&st>=4?`<button class="go" id="newEgg">В коллекцию и новое яйцо</button>`:""}`:""}<button class="go" id="pOk">Закрыть</button>`);
   if($("ren"))$("ren").onclick=()=>{sheet(`<h2>Новое имя</h2><label class="nmf">Имя<input id="pnm" maxlength="16" value="${p.name||""}"></label><button class="go" id="pnmOk">Сохранить</button>`);$("pnmOk").onclick=()=>{const v=$("pnm").value.trim().slice(0,16);if(v)p.name=v;save();sheetClose()}};
   if($("newEgg"))$("newEgg").onclick=()=>{archivePet();save();sheetClose();pickEgg()};
-  $("shc").querySelectorAll("[data-pb]").forEach(b=>b.onclick=()=>{p.bgv=b.dataset.pb||null;save();renderPet();openPet()});
+  $("shc").querySelectorAll("[data-pb]").forEach(b=>b.onclick=()=>{const k=b.dataset.pb||null,set=()=>{p.bgv=k;save();renderPet();openPet()};
+    if(!k||bgHas(k))return set();const i=PBGI[k];
+    if(i.w){toastMsg("«"+i.n+"» — награда за победу над боссом мира "+i.w);return}
+    if(S.coins<i.p){toastMsg("Не хватает "+(i.p-S.coins)+" монет");return}
+    confirmBuy("Фон «"+i.n+"»",i.p,`<img src="img/pbg/${k}_s.webp" alt="" style="width:64px;height:64px;border-radius:14px;display:block">`,()=>{if(S.coins<i.p)return;S.coins-=i.p;bgOwn().push(k);set()})});
   $("pOk").onclick=sheetClose;
 }
 const thumbVB={head:"56 4 88 70",face:"62 64 76 52",neck:"58 96 84 60",bg:"0 0 200 200"};
@@ -1981,6 +1991,7 @@ S.g=S.g||{};
 {const g=S.g;if(g.xp==null){g.xp=Object.keys(S.done||{}).length*10+(S.str||[]).length*5;}
  g.energy=g.energy==null?5:g.energy;g.world=g.world||1;g.maxWorld=g.maxWorld||1;g.prog=g.prog||{};g.gear=g.gear||[];g.eq=g.eq||{};g.potions=g.potions==null?2:g.potions;g.chests=g.chests||0;g.boss=g.boss||0}
 const G=S.g,EMAX=12;
+try{for(let w=1;w<(G.maxWorld||1);w++){const bk=Object.keys(PBGI).find(k=>PBGI[k].w===((w-1)%5)+1);if(bk&&!bgOwn().includes(bk))bgOwn().push(bk)}}catch(e){}
 /* энергия: +1 каждый час, до максимума */
 function eTick(){const now=Date.now();if(!G.eT||G.eT>now)G.eT=now;if(G.energy>=EMAX){G.eT=now;return 0}const n=Math.floor((now-G.eT)/36e5);if(n<1)return 0;
   const add=Math.min(n,EMAX-G.energy);G.energy+=add;G.eT=G.energy>=EMAX?now:G.eT+n*36e5;try{save()}catch(e){}return add}
@@ -2429,7 +2440,8 @@ function endBattle(win,fled){
   if(win){const first=b.i===(G.prog[b.w]||0),coins=Math.round((3+b.i*1.5)*WS(b.w)*(b.boss?5:1)*(first?1:.5));S.coins+=coins;
     if(first)G.prog[b.w]=b.i+1;
     let extra="",chest=false;
-    if(b.boss&&first){G.boss++;G.maxWorld=Math.max(G.maxWorld,b.w+1);G.world=b.w+1;chest=true;extra=`<p class="hint">Открыт мир ${b.w+1}: <b>${world(b.w+1).n}</b>!</p>`}
+    if(b.boss&&first){G.boss++;G.maxWorld=Math.max(G.maxWorld,b.w+1);G.world=b.w+1;chest=true;extra=`<p class="hint">Открыт мир ${b.w+1}: <b>${world(b.w+1).n}</b>!</p>`;
+      const bk=Object.keys(PBGI).find(k=>PBGI[k].w===((b.w-1)%5)+1);if(bk&&!bgOwn().includes(bk)){bgOwn().push(bk);extra+=`<div class="bgrew"><img src="img/pbg/${bk}_s.webp" alt=""><span>Новый фон для питомца<b>${PBGI[bk].n}</b></span></div>`}}
     else if(b.boss&&Math.random()<.3){G.chests++;extra=`<p class="hint">Выпал сундук! Открой его на Арене.</p>`}
     save();say(b.boss?"Босс повержен!":"Победа!");
     html=`<h2>${b.boss?"Босс повержен!":"Победа!"}</h2><p class="hint">+${coins} монет${first?"":" (повторный бой — половина награды)"}</p>${extra}`;
