@@ -287,7 +287,7 @@ body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area
 .fdr{display:flex;gap:6px}.fdr button{min-height:32px;padding:0 10px;border-radius:99px;background:#ffffff10;border:1px solid var(--line);font-size:15px;color:var(--ink)}.fdr button[aria-pressed=true]{background:color-mix(in srgb,var(--acc) 25%,transparent);border-color:var(--acc)}.fdr i{font-style:normal;font-size:12px;font-weight:800}
 #frTabs button{font-size:13px;padding:0 4px}
 .fdp{display:flex;gap:8px;align-items:flex-end;background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:10px;margin-bottom:10px}.fdp textarea{flex:1;min-width:0;min-height:40px;resize:none;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:9px 12px;font:inherit;font-size:16px;line-height:1.35}.fdp button{width:40px;min-height:40px;border-radius:50%;background:var(--acc);color:#fff;border:0;padding:0;flex:none}
-.frh{margin:16px 0 8px;font-size:16px}
+.frh{margin:16px 0 8px;font-size:16px}.frempty{margin:0;padding:12px 14px;background:var(--pan);border:1px dashed var(--line);border-radius:14px;font-size:14px}
 .fdmore{width:100%;min-height:44px;border-radius:14px;background:var(--pan);border:1px solid var(--line);color:var(--ink);font-weight:800}
 .fdpost{white-space:pre-wrap;word-break:break-word;font-size:16px!important}
 .fdc1{margin-top:6px;font-size:14px;color:var(--ink);cursor:pointer}.fdc1 span{color:var(--mut)}
@@ -2744,15 +2744,15 @@ function renderProfile(){
 function renderFriends(){
   const el=$("friends");if(!el)return;if(frTab!=="feed")frTab="fr";
   const lists=SOCD?{fr:SOCD.friends,req:SOCD.reqs,out:SOCD.out}:null,nreq=lists?lists.req.length:0;
-  const sec=(id,title,arr)=>arr&&arr.length?`<h3 class="lh frh">${title} · ${arr.length}</h3><div class="ulist" id="${id}">${arr.map(d=>uRow(d)).join("")}</div>`:"";
+  const sec=(id,title,arr,empty)=>`<h3 class="lh frh">${title}${arr.length?" · "+arr.length:""}</h3><div class="ulist" id="${id}">${arr.length?arr.map(d=>uRow(d)).join(""):`<p class="sub frempty">${empty}</p>`}</div>`;
   el.innerHTML=`<h2 class="ph">Друзья</h2>
    ${SOCB?`${myName()?"":`<div class="nosoc"><b>Укажи своё имя</b><p>По нему друзья найдут тебя.</p><button id="frNm">Указать имя</button></div>`}
     <div class="ftabs" id="frTabs" role="group" style="grid-template-columns:repeat(2,minmax(0,1fr))"><button data-t="feed" aria-pressed="${frTab==="feed"}">Лента</button><button data-t="fr" aria-pressed="${frTab==="fr"}">Друзья${lists?" · "+lists.fr.length:""}${nreq?` <i class="cnt">${nreq}</i>`:""}</button></div>
     ${frTab==="feed"?`<div id="feedx"></div>`:`
     <form class="srch" id="qF" style="margin-top:12px"><input id="q" type="search" placeholder="Найти по имени" autocomplete="off" enterkeyhint="search" aria-label="Имя друга"><button>Найти</button></form><div id="qRes" class="ulist"></div>
-    ${!lists?`<p class="sub">Загружаю…</p>`:`${sec("lReq","Заявки в друзья",lists.req)}
-     ${lists.fr.length?sec("lFr","Мои друзья",lists.fr):`<p class="sub" style="margin-top:12px">Пока нет друзей. Найди их по имени — когда друг примет заявку, сможете переписываться и видеть друг друга в ленте.</p>`}
-     ${sec("lOut","Отправленные заявки",lists.out)}`}`}
+    ${!lists?`<p class="sub">Загружаю…</p>`:`${sec("lReq","Заявки в друзья",lists.req,"Новых заявок нет")}
+     ${sec("lFr","Мои друзья",lists.fr,"Пока нет друзей. Найди их по имени — когда друг примет заявку, сможете переписываться и видеть друг друга в ленте.")}
+     ${sec("lOut","Отправленные заявки",lists.out,"Ты пока никому не отправлял заявок")}`}`}
     ${socErr?`<p class="sub" style="color:#ff9b7a">Друзья пока не работают: ${esc(socErr)}${/permission/i.test(socErr)?". Нужно обновить правила базы данных (см. инструкцию).":""}</p>`:""}`
    :`<div class="nosoc"><b>Друзья и сообщения</b><p>${typeof window.firebase!=="undefined"?"Войди в аккаунт, чтобы добавлять друзей, переписываться и устраивать бои питомцев.":"Друзья и сообщения работают в версии на сайте с аккаунтом."}</p>${typeof window.firebase!=="undefined"?'<button id="socIn">Войти</button>':""}</div>`}`;
   if($("frNm"))$("frNm").onclick=()=>{location.hash="profile";setTimeout(()=>{const b=$("nmEdit");if(b)b.click()},250)};
