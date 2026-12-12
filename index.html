@@ -2548,8 +2548,9 @@ function avSVG(a0,sz,nb){
    <circle cx="30" cy="49" r="5" fill="${sk}"/><circle cx="70" cy="49" r="5" fill="${sk}"/><ellipse cx="50" cy="47" rx="20" ry="23" fill="${sk}"/>
    ${det}${beard}${eye(42)}${eye(58)}${brow}<path d="M50,49 L48,55 L51,55" stroke="${sd}" stroke-width="1.6" fill="none" stroke-linecap="round"/>${mouth}${hatOn?"":H[1]}${acc}</g></svg>`}
 function openAvatar(first){
-  const sex=(PROF&&PROF.sex)||"m",pre=!!(S.av&&S.av.p&&AVP.includes(S.av.p));let a=avNorm(pre?null:(S.av||Object.assign({},AVDEF[sex],{bg:Math.floor(Math.random()*12)}))),cat="hair",mode=pre&&AVV.includes(S.av.p)?"var":pre||!S.av?"pre":"own",pick=pre?S.av.p:null,face=(pre&&AVV.includes(S.av.p)?S.av.p.replace(/\d+$/,""):(AVF.find(f=>f.sx===sex)||AVF[0]).k);
+  const sex=(PROF&&PROF.sex)||"m",pre=!!(S.av&&S.av.p&&AVP.includes(S.av.p));let a=avNorm(pre?null:(S.av||Object.assign({},AVDEF[sex],{bg:Math.floor(Math.random()*12)}))),cat="hair",mode="var",pick=pre&&AVV.includes(S.av.p)?S.av.p:null,face=(pre&&AVV.includes(S.av.p)?S.av.p.replace(/\d+$/,""):(AVF.find(f=>f.sx===sex)||AVF[0]).k);
   if(!S.av)a=avNorm(Object.assign({},AVDEF[sex],{bg:Math.floor(Math.random()*12)}));
+  if(!pick)pick=face+"1";
   const cur=()=>mode!=="own"&&pick?{p:pick}:a;
   const draw=()=>{$("avPrev").innerHTML=avSVG(cur(),150);
     $("avMode").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===mode));
@@ -2564,7 +2565,7 @@ function openAvatar(first){
     $("avCats").querySelectorAll("button").forEach(b=>b.onclick=()=>{cat=b.dataset.c;draw();$("avCats").querySelector(`[data-c="${cat}"]`).scrollIntoView({inline:"center",block:"nearest"})});
     $("avOpts").querySelectorAll("button").forEach(b=>b.onclick=()=>{a[cat]=+b.dataset.o;draw()})};
   sheet(`<h2>${first?"Выбери свой аватар":"Аватар"}</h2>${first?'<p class="hint">Его увидят друзья. Поменять можно в любой момент во вкладке «Профиль».</p>':""}<div class="avprev" id="avPrev"></div>
-   <div class="ftabs" id="avMode" role="group" aria-label="Тип аватара" style="grid-template-columns:1fr 1fr 1fr;margin-bottom:10px"><button data-m="pre">Герои</button><button data-m="var">Образы</button><button data-m="own">Простой</button></div>
+   <div id="avMode" hidden></div>
    <div class="avpre" id="avPre"></div><div id="avOwn"><div class="avcats" id="avCats" role="group" aria-label="Что менять"></div><div class="avopts" id="avOpts"></div></div>
    <p class="hint" id="avM"></p><div class="abtn"><button id="avRnd">Случайно</button><button class="go" id="avOk" style="margin:0">Сохранить</button></div>`);
   draw();
