@@ -266,6 +266,7 @@ body{padding-bottom:calc(env(safe-area-inset-bottom) + 76px)}
 .stabs{margin:4px 0 14px}.stabs button{font-size:14px;padding:0 4px}#aTabs button{font-size:13px}
 .arbar{position:sticky;top:env(safe-area-inset-top);z-index:3;display:flex;gap:6px;justify-content:space-between;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:8px 0;margin:0 0 6px}
 .arbar span{flex:1;display:flex;align-items:center;justify-content:center;gap:4px;background:var(--pan);border:1px solid var(--line);border-radius:99px;min-height:36px;font-size:14px;color:var(--mut)}.arbar b{color:var(--ink)}.arbar svg{width:16px;height:16px}
+.ent{margin:-2px 0 8px;text-align:center;font-size:12px;color:var(--mut)}
 .chq{width:100%;min-height:48px;border-radius:14px;background:#3a2a12;border:1px solid #f2c14e66;color:#f2c14e;font-weight:800;margin-bottom:6px}
 .setbox{background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:10px}
 .hlp{background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:0 14px;margin:0 0 10px;font-size:15px}.hlp>summary{min-height:50px;display:flex;align-items:center;font-weight:800;cursor:pointer}.hlp ul{padding-left:18px;margin:0 0 12px}.hlp li{margin-bottom:6px}
@@ -1937,6 +1938,14 @@ S.g=S.g||{};
 {const g=S.g;if(g.xp==null){g.xp=Object.keys(S.done||{}).length*10+(S.str||[]).length*5;}
  g.energy=g.energy==null?5:g.energy;g.world=g.world||1;g.maxWorld=g.maxWorld||1;g.prog=g.prog||{};g.gear=g.gear||[];g.eq=g.eq||{};g.potions=g.potions==null?2:g.potions;g.chests=g.chests||0;g.boss=g.boss||0}
 const G=S.g,EMAX=12;
+/* энергия: +1 каждый час, до максимума */
+function eTick(){const now=Date.now();if(!G.eT||G.eT>now)G.eT=now;if(G.energy>=EMAX){G.eT=now;return 0}const n=Math.floor((now-G.eT)/36e5);if(n<1)return 0;
+  const add=Math.min(n,EMAX-G.energy);G.energy+=add;G.eT=G.energy>=EMAX?now:G.eT+n*36e5;try{save()}catch(e){}return add}
+const eLeft=()=>G.energy>=EMAX?0:Math.max(0,36e5-(Date.now()-G.eT));
+try{eTick()}catch(e){}
+setInterval(()=>{if(document.hidden)return;const a=eTick();const t=$("t-arena");if(t&&t.classList.contains("on")&&!$("sh").classList.contains("on")&&!(typeof BT!=="undefined"&&BT)){const e=$("enT");if(a)renderArena();else if(e)e.textContent=eTxt()}},30000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)try{eTick()}catch(e){}});
+const eTxt=()=>G.energy>=EMAX?"энергия полная":"+1 через "+Math.ceil(eLeft()/6e4)+" мин";
 const RAR=[{n:"Обычный",c:"#a8a29a",m:1},{n:"Редкий",c:"#4b8ef0",m:1.6},{n:"Эпический",c:"#a35cf0",m:2.4},{n:"Легендарный",c:"#f2b13e",m:3.5}];
 const GT={weapon:{n:"Оружие",st:"урон",names:["Деревянный меч","Бронзовая секира","Стальной клинок","Ледяное копьё","Звёздный меч"],leg:["Коготь Самрука","Клинок Тэнгри","Жало Мантикоры"]},
  armor:{n:"Броня",st:"броня",names:["Кожаный панцирь","Бронзовые латы","Стальной доспех","Ледяная чешуя","Звёздная броня"],leg:["Чешуя Айдахара","Щит Тулпара","Панцирь Гидры"]},
@@ -2084,13 +2093,13 @@ const enemyHTML=(type,col,boss)=>{const a=SPR[type]||{w:100,h:100},B=boss?186:16
 
 /* ---- вкладка Арена ---- */
 let arTab="map";
-function renderArena(){
+function renderArena(){try{eTick()}catch(e){}
   const el=$("arena");if(!el)return;
   const p=S.pet,st=p?petStage():0,ps=petStats(),w=G.world,W=world(w),prog=G.prog[w]||0,eqH=t=>{const it=G.gear.find(x=>x.id===G.eq[t]);
     return `<button class="slot" data-slot="${t}" style="--rc:${it?RAR[it.r].c:"#3a3632"}">${it?itemIcon(it,44):`<svg viewBox="0 0 40 40" width="44" height="44"><rect width="40" height="40" rx="10" fill="#2a2724"/><path d="M20 13v14M13 20h14" stroke="#6e665c" stroke-width="3" stroke-linecap="round"/></svg>`}<b>${it?gearName(it):t.startsWith("art")?"Артефакт":GT[t].n}</b><span>${it?itemStat(it):"пусто"}</span></button>`};
   const nodes=[[40,250],[120,212],[60,168],[140,128],[70,86],[150,40]];
   el.innerHTML=`<div class="phd2"><h2 class="ph">Арена</h2><button class="qm" id="arHelp" aria-label="Как это работает">?</button></div>
-   <div class="arbar"><span>${ICO.en}<b>${G.energy}</b>/${EMAX}</span><span>${coinIco}<b>${S.coins}</b></span><span>${ICO.pot}<b>${G.potions}</b></span><span class="arl">ур. <b>${petLvl()}</b></span></div>
+   <div class="arbar"><span>${ICO.en}<b>${G.energy}</b>/${EMAX}</span><span>${coinIco}<b>${S.coins}</b></span><span>${ICO.pot}<b>${G.potions}</b></span><span class="arl">ур. <b>${petLvl()}</b></span></div><p class="ent" id="enT">${eTxt()}</p>
    <div class="ftabs stabs" id="aTabs" role="group" aria-label="Раздел Арены" style="grid-template-columns:repeat(4,minmax(0,1fr))">${[["map","Карта"],["gear","Снаряжение"],["boss","Босс"],["lb","Рейтинг"]].map(([k,n])=>`<button data-a="${k}" aria-pressed="${arTab===k}">${n}${k==="gear"&&(G.chests||G.mini)?' <i class="cnt">'+(G.chests+G.mini)+'</i>':""}</button>`).join("")}</div>
    <div data-as="gear"${arTab==="gear"?"":" hidden"}>
    <div class="ahead"><div class="apet">${p?petSVG(p,st,"happy"):""}</div><div class="ainfo"><b>${p?(st?p.name||SPEC[p.sp].n:"Яйцо"):"Нет питомца"}</b><span>Уровень ${petLvl()} · до следующего ${10-G.xp%10} оп.</span>
@@ -2114,7 +2123,7 @@ function renderArena(){
   renderTB();if($("lbx")&&arTab==="lb")renderLB();
   el.querySelectorAll("#aTabs button").forEach(b=>b.onclick=()=>{arTab=b.dataset.a;renderArena()});
   if($("goGear"))$("goGear").onclick=()=>{arTab="gear";renderArena()};
-  $("arHelp").onclick=()=>{sheet(`<h2>Как работает Арена</h2><p class="hint"><b>Уровень питомца</b> растёт от тренировок: +10 очков за тренировку из программы, +5 за силовую, +4 за короткую.</p><p class="hint"><b>Энергия</b> ${ICO.en} для боёв тоже даётся только за тренировки: +3 за тренировку из программы, +1 за силовую и короткую.</p><p class="hint"><b>Карта:</b> побеждай врагов по порядку, в конце мира — босс. После победы над боссом открывается следующий мир.</p><p class="hint"><b>Сундуки</b> выпадают с боссов, мини-сундуки — после тренировок. Открывай их во вкладке «Снаряжение».</p><p class="hint"><b>Босс недели</b> — общий для тебя и друзей: каждая тренировка бьёт его.</p><button class="go" id="ahOk">Понятно</button>`);$("ahOk").onclick=sheetClose};
+  $("arHelp").onclick=()=>{sheet(`<h2>Как работает Арена</h2><p class="hint"><b>Уровень питомца</b> растёт от тренировок: +10 очков за тренировку из программы, +5 за силовую, +4 за короткую.</p><p class="hint"><b>Энергия</b> ${ICO.en} для боёв прибавляется сама — по 1 каждый час, до ${EMAX}. Тренировки дают больше: +3 за тренировку из программы, +1 за силовую и короткую.</p><p class="hint"><b>Карта:</b> побеждай врагов по порядку, в конце мира — босс. После победы над боссом открывается следующий мир.</p><p class="hint"><b>Сундуки</b> выпадают с боссов, мини-сундуки — после тренировок. Открывай их во вкладке «Снаряжение».</p><p class="hint"><b>Босс недели</b> — общий для тебя и друзей: каждая тренировка бьёт его.</p><button class="go" id="ahOk">Понятно</button>`);$("ahOk").onclick=sheetClose};
   if($("openCh"))$("openCh").onclick=()=>openChest();if($("openMini"))$("openMini").onclick=()=>openMini();
   $("gShop").onclick=()=>openForge();$("gInv").onclick=()=>openInv();
   el.querySelectorAll(".slot").forEach(b=>b.onclick=()=>openInv(b.dataset.slot));
@@ -2305,7 +2314,7 @@ function startBattle(w,i){
     sheet(`<h2>Реванш пока закрыт</h2><p class="hint">${esc(G.lock.name||"Этот враг")} победил тебя. Питомцу нужно восстановиться: реванш через <b>${m} мин</b> — или сразу после короткой тренировки.</p><div class="abtn"><button class="go" id="lkQ" style="margin:0">Короткая тренировка</button><button id="lkOk">Подожду</button></div>`);
     $("lkOk").onclick=sheetClose;$("lkQ").onclick=()=>{sheetClose();location.hash="today";setTimeout(()=>{const q=$("qg");if(q)q.scrollIntoView({behavior:"smooth",block:"center"})},150)};return}
   if(!S.pet||petStage()===0){toastMsg("Питомец ещё в яйце — пройди первую тренировку");return}
-  if(G.energy<1){sheet(`<h2>Нет энергии</h2><p class="hint">Энергия для боёв появляется только после тренировок: +3 за тренировку из программы, +1 за силовую и короткую. Потренируйся — и в бой!</p><button class="go" id="neOk">Понял</button>`);$("neOk").onclick=sheetClose;return}
+  eTick();if(G.energy<1){sheet(`<h2>Нет энергии</h2><p class="hint">Следующая энергия через <b>${Math.ceil(eLeft()/6e4)} мин</b> — она прибавляется по 1 каждый час. А быстрее всего — потренироваться: +3 за тренировку из программы, +1 за силовую и короткую.</p><button class="go" id="neOk">Понял</button>`);$("neOk").onclick=sheetClose;return}
   G.energy--;save();
   const W=world(w),boss=i===5,[type,name,col]=boss?W.boss:W.en[i],es=enemyStats(w,i),ps=petStats();
   BT={w,i,boss,type,name,col,e:{...es,cur:es.hp,crit:.12},p:{...ps,cur:ps.hp},busy:false,pots:0,cd:ps.haste?0:1,log:"Твой ход!"};
@@ -2378,7 +2387,7 @@ function renderTB(){
    ${dead?(t.claimed?`<p class="sub">Награда получена. Новый босс — в понедельник.</p>`:`<button class="go chestb" id="tbClaim">Забрать награду: сундук + 80 монет</button>`)
      :`<button class="go" id="tbHit" style="width:100%;margin-top:8px">Атаковать за 1 ${ICO.en} энергию</button>`}`;
   if($("tbClaim"))$("tbClaim").onclick=()=>{t.claimed=true;S.coins+=80;save();renderArena();openChest(true)};
-  if($("tbHit"))$("tbHit").onclick=()=>{if(!S.pet||petStage()===0){toastMsg("Питомец ещё в яйце");return}if(G.energy<1){toastMsg("Нужна энергия — потренируйся");return}G.energy--;const d=tbHit(2,"атака");save();toastMsg("−"+d+" боссу!");beep(660,.1);renderArena()};
+  if($("tbHit"))$("tbHit").onclick=()=>{if(!S.pet||petStage()===0){toastMsg("Питомец ещё в яйце");return}eTick();if(G.energy<1){toastMsg("Нет энергии: "+eTxt()+" или потренируйся");return}G.energy--;const d=tbHit(2,"атака");save();toastMsg("−"+d+" боссу!");beep(660,.1);renderArena()};
 }
 
 /* ================= ЕЖЕДНЕВНЫЙ БОНУС ================= */
@@ -2648,7 +2657,7 @@ function drawMsgs(l,f,or){const el=$("msgs");el.innerHTML="";or=+or||0;
 function duelStart(f){
   if(!S.pet||petStage()===0){toastMsg("Твой питомец ещё в яйце");return}
   if(!f.pet||!f.pet.stage){toastMsg("Питомец друга ещё в яйце");return}
-  if(G.energy<1){toastMsg("Нужна 1 энергия — она появляется после тренировок");return}
+  eTick();if(G.energy<1){toastMsg("Нужна 1 энергия: "+eTxt()+" или потренируйся");return}
   clearInterval(chatT);chatT=null;G.energy--;save();$("sh").classList.remove("on");
   const ms=petStats(),A={...ms,n:S.pet.name||SPEC[S.pet.sp].n,cur:ms.hp},B={...f.st,n:f.pet.name||SPEC[f.pet.sp].n,cur:f.st.hp};
   const el=$("bt");el.classList.add("on");el.style.setProperty("--b1","#6a3fa0");el.style.setProperty("--b2","#1b1430");document.body.style.overflow="hidden";
