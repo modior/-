@@ -2499,10 +2499,10 @@ const AVK=[["bg","Фон",12],["skin","Кожа",8],["hair","Причёска",1
 const AVDEF={m:{bg:0,skin:2,hair:1,hc:1,eyes:0,brows:1,beard:0,mouth:1,det:0,acc:0,outfit:0,shirt:3},f:{bg:8,skin:2,hair:9,hc:2,eyes:3,brows:2,beard:0,mouth:4,det:1,acc:7,outfit:0,shirt:6}};
 function avNorm(a){a=a&&typeof a==="object"?a:{};if(a.p&&AVP.includes(a.p))return{p:a.p};const o={};AVK.forEach(([k,,n])=>{const v=Math.floor(+a[k]);o[k]=v>=0&&v<n?v:0});return o}
 let avN=0;
-const AVH=["m1","m2","m3","m4","m5","m6","m7","m8","m9"],AVF=[{k:"p",n:15,sx:"m",t:"Герой"},{k:"a",n:20,sx:"m",t:"Парень"},{k:"b",n:20,sx:"f",t:"Девушка"}],AVV=AVF.flatMap(f=>Array.from({length:f.n},(_,i)=>f.k+(i+1))),AVP=AVH.concat(AVV);
+const AVH=["m1","m2","m3","m4","m5","m6","m7","m8","m9"],AVOLD=["a","b"].flatMap(k=>Array.from({length:20},(_,i)=>k+(i+1))),AVF=[{k:"p",n:15,sx:"m",t:"Парень"},{k:"g",n:15,sx:"f",t:"Девушка"}],AVV=AVF.flatMap(f=>Array.from({length:f.n},(_,i)=>f.k+(i+1))),AVP=AVH.concat(AVV,AVOLD);
 function avSVG(a0,sz,nb){
   sz=sz||64;
-  if(a0&&a0.p&&AVP.includes(a0.p)){const id="avp"+(++avN),tr=a0.p[0]==="p";return `<svg viewBox="0 0 100 100" width="${sz}" height="${sz}" class="avs avimg"><defs><clipPath id="${id}">${nb?'<rect width="100" height="100" rx="22"/>':'<circle cx="50" cy="50" r="50"/>'}</clipPath><radialGradient id="${id}g" cx=".5" cy=".35" r=".7"><stop offset="0" stop-color="#e9b77a"/><stop offset="1" stop-color="#8a4f2a"/></radialGradient></defs>${tr&&!nb?`<circle cx="50" cy="50" r="50" fill="url(#${id}g)"/>`:""}<image href="img/av/${a0.p}.webp" width="100" height="100" clip-path="url(#${id})" preserveAspectRatio="xMidYMid slice"/></svg>`}
+  if(a0&&a0.p&&AVP.includes(a0.p)){const id="avp"+(++avN),tr=a0.p[0]==="p"||a0.p[0]==="g";return `<svg viewBox="0 0 100 100" width="${sz}" height="${sz}" class="avs avimg"><defs><clipPath id="${id}">${nb?'<rect width="100" height="100" rx="22"/>':'<circle cx="50" cy="50" r="50"/>'}</clipPath><radialGradient id="${id}g" cx=".5" cy=".35" r=".7"><stop offset="0" stop-color="#e9b77a"/><stop offset="1" stop-color="#8a4f2a"/></radialGradient></defs>${tr&&!nb?`<circle cx="50" cy="50" r="50" fill="url(#${id}g)"/>`:""}<image href="img/av/${a0.p}.webp" width="100" height="100" clip-path="url(#${id})" preserveAspectRatio="xMidYMid slice"/></svg>`}
   if(!a0)return `<svg viewBox="0 0 100 100" width="${sz}" height="${sz}" class="avs"><circle cx="50" cy="50" r="50" fill="#2a2724"/><circle cx="50" cy="40" r="16" fill="#4a4540"/><path d="M20 90 Q22 62 50 60 Q78 62 80 90Z" fill="#4a4540"/></svg>`;
   const a=avNorm(a0),sk=AVC.skin[a.skin],hc=AVC.hc[a.hc],sd=`color-mix(in srgb, ${sk} 78%, #000)`,sh=AVC.sh[a.shirt],shd=`color-mix(in srgb, ${sh} 72%, #000)`,id="avc"+(++avN);
   const shortT=`<path d="M30,46 Q27,20 50,20 Q73,20 70,46 Q66,32 50,30 Q34,32 30,46Z" fill="${hc}"/>`,buzz=`<path d="M31,42 Q30,23 50,23 Q70,23 69,42 Q60,31 50,31 Q40,31 31,42Z" fill="${hc}" opacity=".6"/>`,
@@ -2569,8 +2569,8 @@ function openAvatar(first){
     $("avOwn").hidden=mode!=="own";$("avPre").hidden=mode==="own";$("avRnd").hidden=mode!=="own";
     if(mode!=="own"){const L=mode==="pre"?AVH:AVF.find(f=>f.k===face).n&&Array.from({length:AVF.find(f=>f.k===face).n},(_,i)=>face+(i+1));
       $("avPre").className="avpre"+(mode==="var"?" v4":"");$("avPre").innerHTML=(mode==="var"&&AVF.length>1?`<div class="avfc">${AVF.map(f=>`<button data-f="${f.k}" aria-pressed="${f.k===face}">${avSVG({p:f.k+"1"},34)}<span>${f.t||""}</span></button>`).join("")}</div>`:"")+L.map(k=>`<button data-p="${k}" aria-pressed="${pick===k}" aria-label="Портрет">${avSVG({p:k},72,1)}</button>`).join("");
-      $("avPre").querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{face=b.dataset.f;draw()});
-      $("avPre").querySelectorAll("button").forEach(b=>b.onclick=()=>{pick=b.dataset.p;draw()});return}
+      $("avPre").querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{face=b.dataset.f;pick=face+"1";draw()});
+      $("avPre").querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{pick=b.dataset.p;draw()});return}
     const k=AVK.find(x=>x[0]===cat);
     $("avCats").innerHTML=AVK.map(([key,n])=>`<button data-c="${key}" aria-pressed="${key===cat}">${n}</button>`).join("");
     $("avOpts").innerHTML=Array.from({length:k[2]},(_,i)=>`<button data-o="${i}" aria-pressed="${a[cat]===i}" aria-label="${k[1]} ${i+1}">${avSVG(Object.assign({},a,{[cat]:i}),56)}</button>`).join("");
