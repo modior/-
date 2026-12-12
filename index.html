@@ -1778,10 +1778,11 @@ function petSVG(p,stage,mood,cls,nobg){
   const chibi=(a.hw||.3)>=.45,hwp=(a.hw||.3)*iw,tilt=chibi?0:-10,put=(it,q,s0,ox,oy,dy,rot)=>{if(!it)return "";const[X,Y]=P(q);return `<g transform="translate(${X.toFixed(1)} ${(Y+(dy||0)).toFixed(1)}) rotate(${rot||0}) scale(${s0.toFixed(3)}) translate(${-ox} ${-oy})">${IT[it]}</g>`};
   const dim=mood==="sleepy"?' opacity=".82"':"";
   const crack=stage===0&&p.crack?`<path d="M${x+iw*.2},${y+ih*.5} l${iw*.12},${ih*.06} l${iw*.1},-${ih*.08} l${iw*.14},${ih*.1} l${iw*.1},-${ih*.08} l${iw*.12},${ih*.06}" stroke="#1b120e" stroke-width="2.6" fill="none" stroke-linejoin="round"/>`:"";
-  const inner=`<ellipse cx="100" cy="179" rx="${iw*.42*k}" ry="6.5" fill="rgba(0,0,0,.32)"/><g transform="translate(100 178) scale(${k}) translate(-100 -178)">
+  const sh=nobg?0:Math.min(0,108-(178-k*dh/2)-(-k*dh/2+dh/2)*0);
+  const inner=`<g transform="translate(0 ${sh.toFixed(1)})"><ellipse cx="100" cy="179" rx="${iw*.42*k}" ry="6.5" fill="rgba(0,0,0,.32)"/><g transform="translate(100 178) scale(${k}) translate(-100 -178)">
       ${stage===4?`<circle cx="100" cy="112" r="86" fill="#f2c14e" opacity=".12"/><circle cx="100" cy="112" r="66" fill="#f2c14e" opacity=".1"/>`:""}
       <image href="${src}" x="${dx.toFixed(1)}" y="${dy.toFixed(1)}" width="${dw.toFixed(1)}" height="${dh.toFixed(1)}"${dim}/>${crack}
-      ${stage>=3&&!dk?put(eq.neck,a.neck,hwp*(chibi?.95:1.45)/70,100,124,0,0)+put(eq.face,a.face,hwp*(chibi?.9:1.05)/64,100,90,0,tilt*.6)+put(eq.head,a.head,hwp*(chibi?1.4:1.85)/80,100,60,hwp*(chibi?.06:.12),tilt):""}</g>
+      ${stage>=3&&!dk?put(eq.neck,a.neck,hwp*(chibi?.95:1.45)/70,100,124,0,0)+put(eq.face,a.face,hwp*(chibi?.9:1.05)/64,100,90,0,tilt*.6)+put(eq.head,a.head,hwp*(chibi?1.4:1.85)/80,100,60,hwp*(chibi?.06:.12),tilt):""}</g></g>
       ${stage===4?[[30,44],[176,40],[170,150],[26,150]].map(([x,y])=>`<path d="M${x},${y-7} L${x+2},${y-2} L${x+7},${y} L${x+2},${y+2} L${x},${y+7} L${x-2},${y+2} L${x-7},${y} L${x-2},${y-2} Z" fill="#f2c14e"/>`).join(""):""}`;
   return `<svg viewBox="0 0 200 200" class="${cls||""}" role="img" aria-label="${SPEC[p.sp].n}, ${STG[stage]}">${bg}${inner}</svg>`;
 }
