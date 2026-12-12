@@ -1611,34 +1611,42 @@ const SPEC={
 };
 const STG=["Яйцо","Малыш","Подросток","Взрослый","Легенда"];
 const ITEMS=[
- {id:"kalpak",slot:"head",n:"Калпак",p:60},{id:"cap",slot:"head",n:"Кепка",p:40},{id:"bandana",slot:"head",n:"Бандана",p:35},
- {id:"phones",slot:"head",n:"Наушники",p:70},{id:"wizard",slot:"head",n:"Шляпа мага",p:90},{id:"crown",slot:"head",n:"Корона",p:150},
- {id:"glasses",slot:"face",n:"Очки",p:30},{id:"shades",slot:"face",n:"Тёмные очки",p:50},
- {id:"scarf",slot:"neck",n:"Шарф",p:30},{id:"bowtie",slot:"neck",n:"Бабочка",p:40},{id:"beads",slot:"neck",n:"Бусы",p:45},{id:"medal",slot:"neck",n:"Медаль",p:80},
- {id:"bg_steppe",slot:"bg",n:"Степь",p:60},{id:"bg_forest",slot:"bg",n:"Лес",p:60},{id:"bg_mount",slot:"bg",n:"Горы",p:70},{id:"bg_sunset",slot:"bg",n:"Закат",p:80},{id:"bg_space",slot:"bg",n:"Космос",p:120}
+ {id:"crown",slot:"head",n:"Корона",p:150},{id:"wizard",slot:"head",n:"Шляпа мага",p:90},{id:"aviator",slot:"head",n:"Шлем пилота",p:70},{id:"knight",slot:"head",n:"Рыцарский шлем",p:120},{id:"wreath",slot:"head",n:"Цветочный венок",p:50},{id:"goggles",slot:"face",n:"Стимпанк-очки",p:70},{id:"patch",slot:"face",n:"Пиратская повязка",p:40},{id:"glasses",slot:"face",n:"Очки с цепочкой",p:45},{id:"mask",slot:"face",n:"Маскарадная маска",p:90},{id:"bandana",slot:"neck",n:"Бандана",p:35},{id:"spiked",slot:"neck",n:"Шипастый ошейник",p:50},{id:"bell",slot:"neck",n:"Ошейник с колокольчиком",p:40},{id:"jewel",slot:"neck",n:"Ожерелье с сапфиром",p:120},{id:"scarf",slot:"neck",n:"Шарф с компасом",p:60},{id:"runes",slot:"neck",n:"Рунные бусы",p:80},{id:"bg_forest",slot:"bg",n:"Волшебный лес",p:60},{id:"bg_autumn",slot:"bg",n:"Осенний лес",p:60},{id:"bg_oasis",slot:"bg",n:"Оазис",p:70},{id:"bg_night",slot:"bg",n:"Звёздная ночь",p:80},{id:"bg_tavern",slot:"bg",n:"Таверна",p:80},{id:"bg_lava",slot:"bg",n:"Лавовая пещера",p:90},{id:"bg_ruins",slot:"bg",n:"Древние руины",p:90},{id:"bg_ice",slot:"bg",n:"Ледяная пещера",p:100},{id:"bg_isle",slot:"bg",n:"Парящий остров",p:120},{id:"bg_throne",slot:"bg",n:"Тронный зал",p:150}
 ];
 const SLOTN={head:"Голова",face:"Лицо",neck:"Шея",bg:"Фон"};
 S.coins=S.coins==null?20:S.coins;S.own=S.own||[];S.col=S.col||[];
+if((S.itv||1)<2){const OLD={kalpak:60,cap:40,phones:70,shades:50,bowtie:40,beads:45,medal:80,bg_steppe:60,bg_mount:70,bg_sunset:80,bg_space:120};let ref=0;
+  S.own=S.own.filter(x=>{if(OLD[x]!=null){ref+=OLD[x];return false}return true});S.coins+=ref;
+  [S.pet,...S.col].forEach(p=>{if(!p||!p.eq)return;Object.keys(p.eq).forEach(k=>{if(p.eq[k]&&!ITEMS.some(i=>i.id===p.eq[k]&&i.slot===k))p.eq[k]=p.eq[k]==="bandana"&&k==="head"?null:null});if(S.own.includes("bandana")&&p===S.pet&&!p.eq.neck&&false)p.eq.neck="bandana"});
+  S.itv=2;if(ref)setTimeout(()=>{try{toastMsg("Магазин обновлён: за старые вещи вернули "+ref+" монет")}catch(e){}},2500)}
 
 /* рисунки вещей (в координатах питомца: голова — центр 100,92, радиус 34) */
 const IT={
- kalpak:`<path d="M70,66 Q100,6 130,66 Z" fill="#f4efe4"/><path d="M90,40 Q100,30 110,40" stroke="#c9b98f" stroke-width="2" fill="none"/><path d="M72,62 Q100,72 128,62 L130,68 Q100,78 70,68 Z" fill="#1f1f1f"/><path d="M98,68 L102,68 L104,60 L96,60Z" fill="#f4efe4"/>`,
- cap:`<path d="M72,68 Q74,36 100,34 Q126,36 128,68 Z" fill="#ef6a3c"/><path d="M100,64 Q132,60 146,70 Q128,74 100,70 Z" fill="#bf4521"/><circle cx="100" cy="36" r="3.5" fill="#bf4521"/>`,
- bandana:`<path d="M66,74 Q100,46 134,74 L132,82 Q100,62 68,82 Z" fill="#d23b3b"/><circle cx="84" cy="66" r="2" fill="#fff"/><circle cx="102" cy="60" r="2" fill="#fff"/><circle cx="118" cy="66" r="2" fill="#fff"/><path d="M132,76 L148,70 L144,84 Z" fill="#b02c2c"/>`,
- phones:`<path d="M64,94 Q62,46 100,46 Q138,46 136,94" stroke="#2b2b2b" stroke-width="6" fill="none"/><rect x="56" y="82" width="14" height="24" rx="6" fill="#ef6a3c"/><rect x="130" y="82" width="14" height="24" rx="6" fill="#ef6a3c"/>`,
- wizard:`<path d="M72,66 L128,66 L106,8 Z" fill="#5a4bd1"/><path d="M66,66 Q100,74 134,66 L134,70 Q100,80 66,70Z" fill="#43379e"/><path d="M98,40 l2,-5 l2,5 l5,0 l-4,3 l2,5 l-5,-3 l-5,3 l2,-5 l-4,-3z" fill="#f2c14e"/>`,
- crown:`<path d="M76,64 L80,40 L92,54 L100,34 L108,54 L120,40 L124,64 Z" fill="#f2c14e" stroke="#c9952b" stroke-width="2"/><circle cx="100" cy="56" r="4" fill="#d23b3b"/><circle cx="86" cy="58" r="3" fill="#3f9fd8"/><circle cx="114" cy="58" r="3" fill="#3dbb72"/>`,
- glasses:`<circle cx="88" cy="90" r="9" fill="rgba(255,255,255,.18)" stroke="#222" stroke-width="3"/><circle cx="112" cy="90" r="9" fill="rgba(255,255,255,.18)" stroke="#222" stroke-width="3"/><path d="M97,90 L103,90" stroke="#222" stroke-width="3"/>`,
- shades:`<rect x="76" y="83" width="21" height="13" rx="5" fill="#151515"/><rect x="103" y="83" width="21" height="13" rx="5" fill="#151515"/><path d="M97,87 L103,87" stroke="#151515" stroke-width="3"/><path d="M80,86 L86,86" stroke="#fff" stroke-width="1.5" opacity=".5"/>`,
- scarf:`<path d="M70,118 Q100,132 130,118 L131,128 Q100,142 69,128 Z" fill="#d23b3b"/><path d="M114,128 L120,152 L108,152 L106,130 Z" fill="#b02c2c"/><path d="M74,122 L74,128 M84,126 L84,132 M94,128 L94,134" stroke="#f4efe4" stroke-width="2"/>`,
- bowtie:`<path d="M100,124 L84,116 L84,134 Z" fill="#5a4bd1"/><path d="M100,124 L116,116 L116,134 Z" fill="#5a4bd1"/><circle cx="100" cy="124" r="4" fill="#43379e"/>`,
- beads:`${[72,80,89,100,111,120,128].map((x,i)=>`<circle cx="${x}" cy="${118+[0,5,8,9,8,5,0][i]}" r="4.2" fill="${["#3fb5a5","#ef6a3c","#f2c14e"][i%3]}"/>`).join("")}`,
- medal:`<path d="M90,114 L100,132 L110,114" stroke="#3f7fd8" stroke-width="6" fill="none"/><circle cx="100" cy="138" r="9" fill="#f2c14e" stroke="#c9952b" stroke-width="2"/><path d="M100,133 l1.6,3.4 3.6,.4 -2.7,2.4 .8,3.6 -3.3,-1.9 -3.3,1.9 .8,-3.6 -2.7,-2.4 3.6,-.4z" fill="#c9952b"/>`,
- bg_steppe:`<rect width="200" height="200" fill="#9fc6e8"/><circle cx="158" cy="44" r="16" fill="#ffe08a"/><path d="M0,150 Q60,138 120,148 T200,144 V200 H0Z" fill="#d9b85c"/><path d="M0,170 Q80,160 200,168 V200 H0Z" fill="#c9a447"/><path d="M22,150 Q36,128 50,150 Z" fill="#f4efe4"/><rect x="22" y="150" width="28" height="8" fill="#f4efe4"/><path d="M33,150 h6 v8 h-6z" fill="#a2733a"/>`,
- bg_forest:`<rect width="200" height="200" fill="#1e3a2b"/>${[10,40,150,182].map((x,i)=>`<path d="M${x},${170-i%2*10} l18,-60 l18,60z" fill="${i%2?"#2f6b46":"#24573a"}"/>`).join("")}<rect y="168" width="200" height="32" fill="#1a2f22"/>`,
- bg_mount:`<rect width="200" height="200" fill="#26384d"/><path d="M-10,170 L50,70 L95,140 L135,80 L210,170 Z" fill="#3d5470"/><path d="M50,70 L62,90 L54,86 L46,92 L40,86 Z" fill="#f4efe4"/><path d="M135,80 L148,100 L140,96 L130,100 L124,96Z" fill="#f4efe4"/><rect y="168" width="200" height="32" fill="#2b3e55"/>`,
- bg_sunset:`<defs><linearGradient id="gs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d1b4e"/><stop offset=".6" stop-color="#e8653a"/><stop offset="1" stop-color="#ffd27a"/></linearGradient></defs><rect width="200" height="200" fill="url(#gs)"/><circle cx="100" cy="150" r="34" fill="#ffd27a" opacity=".9"/><rect y="168" width="200" height="32" fill="#3a2440"/>`,
- bg_space:`<rect width="200" height="200" fill="#0f1030"/>${[[20,30],[60,18],[150,26],[180,70],[30,90],[170,120],[90,40],[130,60],[14,150]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.6" fill="#fff"/>`).join("")}<circle cx="160" cy="40" r="14" fill="#7c6cf0"/><ellipse cx="160" cy="40" rx="24" ry="5" fill="none" stroke="#c9c1ff" stroke-width="2"/><rect y="170" width="200" height="30" fill="#1c1d4a"/>`
+ crown:`<image href="img/it/crown.webp" x="75.3" y="8.0" width="49.4" height="60.0"/>`,
+ wizard:`<image href="img/it/wizard.webp" x="60.0" y="11.2" width="80.0" height="56.8"/>`,
+ aviator:`<image href="img/it/aviator.webp" x="75.2" y="8.0" width="49.6" height="60.0"/>`,
+ knight:`<image href="img/it/knight.webp" x="74.7" y="8.0" width="50.6" height="60.0"/>`,
+ wreath:`<image href="img/it/wreath.webp" x="60.0" y="26.9" width="80.0" height="41.1"/>`,
+ goggles:`<image href="img/it/goggles.webp" x="68.2" y="73.0" width="63.5" height="34.0"/>`,
+ patch:`<image href="img/it/patch.webp" x="73.7" y="73.0" width="52.5" height="34.0"/>`,
+ glasses:`<image href="img/it/glasses.webp" x="71.4" y="73.0" width="57.2" height="34.0"/>`,
+ mask:`<image href="img/it/mask.webp" x="78.1" y="73.0" width="43.8" height="34.0"/>`,
+ bandana:`<image href="img/it/bandana.webp" x="74.7" y="104.0" width="50.6" height="44.0"/>`,
+ spiked:`<image href="img/it/spiked.webp" x="65.0" y="105.8" width="70.0" height="40.3"/>`,
+ bell:`<image href="img/it/bell.webp" x="75.0" y="104.0" width="50.0" height="44.0"/>`,
+ jewel:`<image href="img/it/jewel.webp" x="77.6" y="104.0" width="44.8" height="44.0"/>`,
+ scarf:`<image href="img/it/scarf.webp" x="79.0" y="104.0" width="42.1" height="44.0"/>`,
+ runes:`<image href="img/it/runes.webp" x="78.8" y="104.0" width="42.5" height="44.0"/>`,
+ "bg_forest":`<image href="img/it/bg_forest.webp" x="0" y="0" width="200" height="200" preserveAspectRatio="xMidYMid slice"/>`,
+ "bg_autumn":`<image href="img/it/bg_autumn.webp" x="0" y="0" width="200" height="200" preserveAspectRatio="xMidYMid slice"/>`,
+ "bg_oasis":`<image href="img/it/bg_oasis.webp" x="0" y="0" width="200" height="200" preserveAspectRatio="xMidYMid slice"/>`,
+ "bg_night":`<image href="img/it/bg_night.webp" x="0" y="0" width="200" height="200" preserveAspectRatio="xMidYMid slice"/>`,
+ "bg_tavern":`<image href="img/it/bg_tavern.webp" x="0" y="0" width="200" height="200" preserveAspectRatio="xMidYMid slice"/>`,
+ "bg_lava":`<image href="img/it/bg_lava.webp" x="0" y="0" width="200" height="200" preserveAspectRatio="xMidYMid slice"/>`,
+ "bg_ruins":`<image href="img/it/bg_ruins.webp" x="0" y="0" width="200" height="200" preserveAspectRatio="xMidYMid slice"/>`,
+ "bg_ice":`<image href="img/it/bg_ice.webp" x="0" y="0" width="200" height="200" preserveAspectRatio="xMidYMid slice"/>`,
+ "bg_isle":`<image href="img/it/bg_isle.webp" x="0" y="0" width="200" height="200" preserveAspectRatio="xMidYMid slice"/>`,
+ "bg_throne":`<image href="img/it/bg_throne.webp" x="0" y="0" width="200" height="200" preserveAspectRatio="xMidYMid slice"/>`
 };
 
 function eggSVG(col,spots,cracks){
@@ -1768,7 +1776,7 @@ function petSVG(p,stage,mood,cls,nobg){
   const inner=`<ellipse cx="100" cy="179" rx="${iw*.42*k}" ry="6.5" fill="rgba(0,0,0,.32)"/><g transform="translate(100 178) scale(${k}) translate(-100 -178)">
       ${stage===4?`<circle cx="100" cy="112" r="86" fill="#f2c14e" opacity=".12"/><circle cx="100" cy="112" r="66" fill="#f2c14e" opacity=".1"/>`:""}
       <image href="img/${key}.webp" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${iw.toFixed(1)}" height="${ih.toFixed(1)}"${dim}/>${crack}
-      ${stage?put(eq.neck,a.neck,.5,100,124,0,4)+put(eq.face,a.face,.42,100,90,-2,-2)+put(eq.head,a.head,.5,100,58,0,-6):""}</g>
+      ${stage?put(eq.neck,a.neck,.8,100,126,0,14)+put(eq.face,a.face,.72,100,90,-1,1)+put(eq.head,a.head,.78,100,62,0,6):""}</g>
       ${stage===4?[[30,44],[176,40],[170,150],[26,150]].map(([x,y])=>`<path d="M${x},${y-7} L${x+2},${y-2} L${x+7},${y} L${x+2},${y+2} L${x},${y+7} L${x-2},${y+2} L${x-7},${y} L${x-2},${y-2} Z" fill="#f2c14e"/>`).join(""):""}`;
   return `<svg viewBox="0 0 200 200" class="${cls||""}" role="img" aria-label="${SPEC[p.sp].n}, ${STG[stage]}">${bg}${inner}</svg>`;
 }
@@ -1824,14 +1832,14 @@ function openPet(){
   if($("newEgg"))$("newEgg").onclick=()=>{archivePet();save();sheetClose();pickEgg()};
   $("pOk").onclick=sheetClose;
 }
-const thumbVB={head:"58 6 84 80",face:"70 76 60 30",neck:"62 108 76 50",bg:"0 0 200 200"};
+const thumbVB={head:"56 4 88 70",face:"62 64 76 52",neck:"58 96 84 60",bg:"0 0 200 200"};
 function openShop(tab){
   const p=S.pet,st=petStage(),slot=tab||"head";
   sheet(`<div class="shoph"><h2>Магазин</h2><b class="coins">${coinIco} ${S.coins}</b></div>
    <div class="cel sm">${petSVG(p,st,"happy","big")}</div>
    <div class="stabs">${Object.entries(SLOTN).map(([k,n])=>`<button data-s="${k}" aria-pressed="${k===slot}">${n}</button>`).join("")}</div>
    <div class="items">${ITEMS.filter(i=>i.slot===slot).map(i=>{const own=S.own.includes(i.id),on=(p.eq||{})[i.slot]===i.id;
-     return `<button class="itm${on?" on":""}" data-i="${i.id}"><svg viewBox="${thumbVB[i.slot]}">${i.slot==="bg"?"":'<circle cx="100" cy="92" r="34" fill="#3a3632"/>'}${IT[i.id]}</svg><b>${i.n}</b><span>${on?"надето":own?"надеть":coinIco+" "+i.p}</span></button>`}).join("")}</div>
+     return `<button class="itm${on?" on":""}" data-i="${i.id}"><svg viewBox="${thumbVB[i.slot]}">${IT[i.id]}</svg><b>${i.n}</b><span>${on?"надето":own?"надеть":coinIco+" "+i.p}</span></button>`}).join("")}</div>
    <p class="hint">Монеты: +10 за тренировку, +10 за силовую, +5 за короткую и за замер. Вещи остаются у тебя и подходят любому питомцу.</p>
    <p class="hint" id="shmsg"></p><button class="go" id="shOk">Готово</button>`);
   $("shc").querySelectorAll(".stabs button").forEach(b=>b.onclick=()=>openShop(b.dataset.s));
