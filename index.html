@@ -243,7 +243,7 @@ body{padding-bottom:calc(env(safe-area-inset-bottom) + 76px)}
 </style>
 <section id="arena"></section></div>
 <div class="tab" id="t-profile"><style>
-.phd{display:flex;align-items:center;gap:14px}.avb{position:relative;padding:0;background:none;border-radius:50%;min-height:0;line-height:0}.avb svg{border-radius:50%;display:block}
+.phd{display:flex;align-items:center;gap:14px}.avb{position:relative;padding:0;background:none;border-radius:50%;min-height:0;line-height:0}.avb svg{border-radius:50%;display:block}.phero .avb svg{border-radius:0}.phero .avs{filter:drop-shadow(0 3px 6px #0006)}
 .avb i{position:absolute;right:-2px;bottom:-2px;width:30px;height:30px;border-radius:50%;background:var(--acc);color:#fff;font-style:normal;font-size:15px;line-height:30px;text-align:center;border:3px solid var(--bg)}
 .pnm{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0}.pnm b{font-size:24px;line-height:1.15;word-break:break-word}.lnk{background:none;color:var(--accd);font-weight:700;padding:0;min-height:32px}
 .pst{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:14px}.pst div{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:8px 2px;text-align:center}
@@ -2297,7 +2297,7 @@ const AVK=[["bg","Фон",12],["skin","Кожа",8],["hair","Причёска",1
 const AVDEF={m:{bg:0,skin:2,hair:1,hc:1,eyes:0,brows:1,beard:0,mouth:1,det:0,acc:0,outfit:0,shirt:3},f:{bg:8,skin:2,hair:9,hc:2,eyes:3,brows:2,beard:0,mouth:4,det:1,acc:7,outfit:0,shirt:6}};
 function avNorm(a){a=a&&typeof a==="object"?a:{};const o={};AVK.forEach(([k,,n])=>{const v=Math.floor(+a[k]);o[k]=v>=0&&v<n?v:0});return o}
 let avN=0;
-function avSVG(a0,sz){
+function avSVG(a0,sz,nb){
   sz=sz||64;
   if(!a0)return `<svg viewBox="0 0 100 100" width="${sz}" height="${sz}" class="avs"><circle cx="50" cy="50" r="50" fill="#2a2724"/><circle cx="50" cy="40" r="16" fill="#4a4540"/><path d="M20 90 Q22 62 50 60 Q78 62 80 90Z" fill="#4a4540"/></svg>`;
   const a=avNorm(a0),sk=AVC.skin[a.skin],hc=AVC.hc[a.hc],sd=`color-mix(in srgb, ${sk} 78%, #000)`,sh=AVC.sh[a.shirt],shd=`color-mix(in srgb, ${sh} 72%, #000)`,id="avc"+(++avN);
@@ -2351,7 +2351,7 @@ function avSVG(a0,sz){
     `<path d="M41,73 L50,84 L59,73 L55,72 L50,79 L45,72Z" fill="#f1ece4"/><circle cx="50" cy="90" r="1.3" fill="#f1ece4"/><circle cx="50" cy="97" r="1.3" fill="#f1ece4"/>`,
     `<rect x="40" y="63" width="20" height="15" rx="6" fill="${shd}"/>`][a.outfit];
   const hatOn=a.acc===5||a.acc===6;
-  return `<svg viewBox="0 0 100 100" width="${sz}" height="${sz}" class="avs"><defs><clipPath id="${id}"><circle cx="50" cy="50" r="50"/></clipPath></defs><g clip-path="url(#${id})"><rect width="100" height="100" fill="${AVC.bg[a.bg]}"/>
+  return `<svg viewBox="0 0 100 100" width="${sz}" height="${sz}" class="avs"><defs><clipPath id="${id}">${nb?'<rect width="100" height="100"/>':'<circle cx="50" cy="50" r="50"/>'}</clipPath></defs><g clip-path="url(#${id})">${nb?"":`<rect width="100" height="100" fill="${AVC.bg[a.bg]}"/>`}
    ${H[0]}${bodyP}<rect x="43" y="62" width="14" height="14" rx="4" fill="${sd}"/>${outfit}
    <circle cx="30" cy="49" r="5" fill="${sk}"/><circle cx="70" cy="49" r="5" fill="${sk}"/><ellipse cx="50" cy="47" rx="20" ry="23" fill="${sk}"/>
    ${det}${beard}${eye(42)}${eye(58)}${brow}<path d="M50,49 L48,55 L51,55" stroke="${sd}" stroke-width="1.6" fill="none" stroke-linecap="round"/>${mouth}${hatOn?"":H[1]}${acc}</g></svg>`}
@@ -2372,7 +2372,7 @@ function openAvatar(first){
 
 /* ---- фон профиля ---- */
 const PBG=[["none","Обычный",0],["dawn","Рассвет в степи",60],["mount","Горы Алатау",90],["ocean","Океан",90],["night","Звёздная ночь",120],["forest","Лес",120],["dunes","Барханы",150],["aurora","Северное сияние",200],["space","Космос",250],["gold","Золотой храм",300]];
-if(!S.pbgRef){let rf=0;(S.pbgOwn||[]).forEach(id=>{const x=PBG.find(q=>q[0]===id);if(x)rf+=x[2]});S.pbgRef=1;S.pbg="none";S.pbgOwn=["none"];if(rf){S.coins=(S.coins||0)+rf;setTimeout(()=>{try{toastMsg("Фоны профиля убраны: вернули "+rf+" монет")}catch(e){}},2600)}try{save()}catch(e){}}
+if(!S.pbgRef){let rf=0;(S.pbgOwn||[]).forEach(id=>{const x=PBG.find(q=>q[0]===id);if(x)rf+=x[2]});S.pbgRef=1;S.pbgOwn=["none"];if(rf){S.coins=(S.coins||0)+rf;setTimeout(()=>{try{toastMsg("Фоны профиля теперь бесплатные — вернули "+rf+" монет")}catch(e){}},2600)}try{save()}catch(e){}}
 function pbgSVG(id){
   const W=(c)=>`<svg class="pbgs" viewBox="0 0 400 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${c}</svg>`,g=(i,a,b)=>`<defs><linearGradient id="${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>`;
   const st=n=>Array.from({length:n},(_,i)=>`<circle cx="${(i*97)%400}" cy="${(i*53)%150}" r="${i%3?.8:1.4}" fill="#fff" opacity="${.4+(i%4)/6}"/>`).join("");
@@ -2391,10 +2391,10 @@ function pbgSVG(id){
 function openPbg(){
   S.pbgOwn=S.pbgOwn||["none"];
   sheet(`<div class="shoph"><h2>Фон профиля</h2><b class="coins">${coinIco} ${S.coins}</b></div><p class="hint">Фон видят друзья, когда открывают твой профиль.</p>
-   <div class="pbgg">${PBG.map(([id,n,p])=>{const own=S.pbgOwn.includes(id),on=(S.pbg||"none")===id;return `<button class="pbgt${on?" on":""}" data-b="${id}"><div class="pbgp">${pbgSVG(id)||'<div style="height:100%;background:var(--pan)"></div>'}</div><b>${n}</b><span>${on?"Выбран":own?"Выбрать":coinIco+" "+p}</span></button>`}).join("")}</div>
+   <div class="pbgg">${PBG.map(([id,n,p])=>{const own=true,on=(S.pbg||"none")===id;return `<button class="pbgt${on?" on":""}" data-b="${id}"><div class="pbgp">${pbgSVG(id)||'<div style="height:100%;background:var(--pan)"></div>'}</div><b>${n}</b><span>${on?"Выбран":own?"Выбрать":coinIco+" "+p}</span></button>`}).join("")}</div>
    <p class="hint" id="pbM"></p><button class="go" id="pbOk">Готово</button>`);
   $("shc").querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{const [id,,p]=PBG.find(x=>x[0]===b.dataset.b);
-    if(!S.pbgOwn.includes(id)){if(S.coins<p){$("pbM").textContent="Не хватает "+(p-S.coins)+" монет. Монеты дают тренировки и победы на Арене.";return}S.coins-=p;S.pbgOwn.push(id)}
+    if(0){if(S.coins<p){$("pbM").textContent="Не хватает "+(p-S.coins)+" монет. Монеты дают тренировки и победы на Арене.";return}S.coins-=p;S.pbgOwn.push(id)}
     S.pbg=id;save();openPbg()});
   $("pbOk").onclick=()=>{sheetClose();renderProfile()};
 }
@@ -2420,8 +2420,8 @@ function profCard(d){
     <div class="astats"><span>${ICO.hp}${d.st.hp}</span><span>${ICO.atk}${d.st.atk}</span><span>${ICO.def}${d.st.def}</span></div>${d.pet&&d.pet.stage?`<small class="skl">✦ ${esc(SKILL[d.pet.sp].n)}</small>`:""}</div></div>
    <div class="slots" style="margin-top:8px">${sl("weapon")}${sl("armor")}${sl("amulet")}</div>${d.gear.some(x=>x.t==="artifact")?`<div class="arts">${d.gear.filter(x=>x.t==="artifact").map(x=>`<div class="artc" style="--rc:${RAR[x.r].c}">${artIcon(x,36)}<span><b>${esc(artName(x))}</b><small>${esc(artDesc(x))}</small></span></div>`).join("")}</div>`:""}`}
 const statRow=d=>`<div class="pst"><div><b>${d.lvl}</b><span>уровень</span></div><div><b>${d.world}</b><span>мир</span></div><div><b>${d.boss}</b><span>боссов</span></div><div><b>${d.done}</b><span>тренировок</span></div><div><b>${d.streak}</b><span>серия</span></div></div>`;
-const hero=(d,mine)=>`<div class="phero"><div class="phin">${mine?`<button class="avb" id="avEdit" aria-label="Изменить аватар">${avSVG(d.av,88)}<i>✎</i></button>`:avSVG(d.av,84)}
-  <div class="pnm"><b>${esc(d.name||"Без имени")}</b>${mine?(!S.nick?`<button class="lnk" id="nmEdit">${myName()?"Изменить имя":"Указать имя"}</button>`:(S.nickCh||0)<1?`<button class="lnk" id="nmEdit">Изменить имя · 1 раз</button>`:""):`<span>${d.pet&&d.pet.stage?esc(d.pet.name||SPEC[d.pet.sp].n)+" · ур. "+d.lvl:"уровень "+d.lvl}</span>`}</div></div></div>`;
+const hero=(d,mine)=>`<div class="phero${d.pbg&&d.pbg!=="none"?" hasbg":""}">${pbgSVG(d.pbg)}<div class="phin">${mine?`<button class="avb" id="avEdit" aria-label="Изменить аватар">${avSVG(d.av,96,1)}<i>✎</i></button>`:avSVG(d.av,92,1)}
+  <div class="pnm"><b>${esc(d.name||"Без имени")}</b>${mine?(!S.nick?`<button class="lnk" id="nmEdit">${myName()?"Изменить имя":"Указать имя"}</button>`:(S.nickCh||0)<1?`<button class="lnk" id="nmEdit">Изменить имя · 1 раз</button>`:""):`<span>${d.pet&&d.pet.stage?esc(d.pet.name||SPEC[d.pet.sp].n)+" · ур. "+d.lvl:"уровень "+d.lvl}</span>`}</div></div>${mine?`<button class="pbgb" id="pbgB">Фон</button>`:""}</div>`;
 
 /* ---- друзья ---- */
 let SOCD=null,socLoading=null,frTab="fr";
@@ -2474,7 +2474,7 @@ function renderProfile(){
    <h3 class="lh">Оформление</h3><div class="ftabs" id="thm" role="group" aria-label="Тема">${[["dark","Тёмная"],["light","Светлая"],["auto","Как в системе"]].map(([k,n])=>`<button data-th="${k}" aria-pressed="${(S.theme||"dark")===k}">${n}</button>`).join("")}</div>`;
   el.querySelectorAll("[data-th]").forEach(b=>b.onclick=()=>{S.theme=b.dataset.th;save();applyTheme();renderProfile()});
   el.querySelectorAll("[data-md]").forEach(b=>b.onclick=()=>setMode(b.dataset.md));
-  $("avEdit").onclick=()=>openAvatar();if($("avNew"))$("avNew").onclick=()=>openAvatar();
+  $("avEdit").onclick=()=>openAvatar();if($("avNew"))$("avNew").onclick=()=>openAvatar();$("pbgB").onclick=openPbg;
   if($("nmEdit"))$("nmEdit").onclick=()=>{const chg=!!S.nick;sheet(`<h2>Твоё имя</h2><p class="hint">Его увидят друзья. По нему тебя можно будет найти.</p>${chg?`<p class="hint" style="color:#ff9b7a"><b>Изменить имя можно только один раз.</b> После этого поменять его уже не получится.</p>`:`<p class="hint">Потом имя можно будет изменить только один раз — выбирай внимательно.</p>`}<input id="nmI" class="tin" maxlength="30" value="${esc(myName())}" autocomplete="nickname"><p class="hint" id="nmM"></p><button class="go" id="nmOk">Сохранить</button>`);
     $("nmI").focus();$("nmOk").onclick=()=>{const v=$("nmI").value.trim().replace(/\s+/g," ");if(v.length<2){$("nmM").textContent="Минимум 2 буквы.";return}if(chg&&v===S.nick){sheetClose();return}if(chg&&(S.nickCh||0)>=1)return;if(chg)S.nickCh=(S.nickCh||0)+1;S.nick=v;save();sheetClose();renderProfile()}};
   if($("socIn"))$("socIn").onclick=async()=>{const u=await window.__showAuth(false);if(u){try{localStorage.removeItem(KEY0+"-guest")}catch(e){}location.reload()}};
