@@ -2801,7 +2801,7 @@ let hiHiddenAt=0;
 function hiShow(){
   const el=$("hi");if(!el||!PROF||!S.pet||!S.av)return;
   if($("ob").classList.contains("on")||$("pl").classList.contains("on")||(typeof BT!=="undefined"&&BT))return;
-  try{sessionStorage.setItem("gs-hi","1")}catch(e){}
+  try{sessionStorage.setItem("gs-hi","1");localStorage.setItem("gs-hi-t",Date.now())}catch(e){}
   const p=S.pet,st=petStage(),psv=petSVG(p,st,"happy","",true),kind=!st?"egg":["dragon","phoenix","griffin","tulpar","manticore","samruk"].includes(p.sp)?"fly":p.sp==="hydra"?"rise":"run",nm=myName(),h=new Date().getHours(),f=PROF.sex==="f",gym=GYM(),sk=streak();
   const hello=(h<5?"Доброй ночи":h<12?"Доброе утро":h<18?"Добрый день":"Добрый вечер")+(nm?", "+nm.split(" ")[0]:"")+"!";
   const ask=`С какой целью ${f?"пришла":"пришёл"} сегодня?`;
@@ -2831,8 +2831,8 @@ function hiShow(){
       if((m==="gym")!==GYM())setMode(m);else{location.hash="today";setTimeout(dailyCheck,500)}},520)});
 }
 document.addEventListener("visibilitychange",()=>{if(document.hidden){hiHiddenAt=Date.now();return}
-  if(hiHiddenAt&&Date.now()-hiHiddenAt>30*60e3&&!$("sh").classList.contains("on"))setTimeout(hiShow,300)});
-(()=>{let seen=false;try{seen=!!sessionStorage.getItem("gs-hi")}catch(e){}if(!seen)setTimeout(hiShow,250)})();
+  if(hiHiddenAt&&Date.now()-hiHiddenAt>10*60e3&&!$("sh").classList.contains("on"))setTimeout(hiShow,300)});
+(()=>{let seen=false;try{seen=!!sessionStorage.getItem("gs-hi")&&Date.now()-(+localStorage.getItem("gs-hi-t")||0)<3*60e3}catch(e){}if(!seen)setTimeout(hiShow,250)})();
 
 /* ================= РЕЙТИНГ: ТОП НЕДЕЛИ И МЕСЯЦА ================= */
 const lbKeys=()=>({w:"w"+wkKey().replace(/-/g,""),m:"m"+ymd(new Date()).slice(0,7).replace("-","")});
