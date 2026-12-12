@@ -267,6 +267,14 @@ body{padding-bottom:calc(env(safe-area-inset-bottom) + 76px)}
 .arbar{position:sticky;top:env(safe-area-inset-top);z-index:3;display:flex;gap:6px;justify-content:space-between;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:8px 0;margin:0 0 6px}
 .arbar span{flex:1;display:flex;align-items:center;justify-content:center;gap:4px;background:var(--pan);border:1px solid var(--line);border-radius:99px;min-height:36px;font-size:14px;color:var(--mut)}.arbar b{color:var(--ink)}.arbar svg{width:16px;height:16px}
 .ent{margin:-2px 0 8px;text-align:center;font-size:12px;color:var(--mut)}
+.agc{background:var(--pan);border:1px solid var(--line);border-radius:20px;padding:12px;margin-bottom:6px}.agt{display:flex;gap:12px;align-items:center}.apet2{width:84px;flex:none}.apet2 svg{width:100%;display:block}
+.skl2{background:none;padding:0;min-height:28px;color:#f2c14e;font-weight:700;font-size:13px;text-align:left}
+.slr{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:10px}.slr i{width:1px;height:30px;background:var(--line)}
+.slm{padding:3px;min-height:0;border-radius:12px;background:#1b1a18;border:2px solid var(--rc);line-height:0}
+.atl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.atile{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;background:var(--pan);border:1px solid var(--line);border-radius:18px;padding:12px;color:var(--ink);min-height:0;font:inherit}
+.atile .atk{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#f2c14e}.atile b{font-size:15px;line-height:1.2}.atile small{color:var(--mut);font-size:12px;line-height:1.3}.atile .hpb{width:100%;height:7px}
+.atart{width:64px;height:58px;align-self:center}.atart svg,.atart img{width:100%;height:100%;object-fit:contain}.atbig{font-size:40px;line-height:58px;align-self:center}
 .chq{width:100%;min-height:48px;border-radius:14px;background:#3a2a12;border:1px solid #f2c14e66;color:#f2c14e;font-weight:800;margin-bottom:6px}
 .setbox{background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:10px}
 .hlp{background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:0 14px;margin:0 0 10px;font-size:15px}.hlp>summary{min-height:50px;display:flex;align-items:center;font-weight:800;cursor:pointer}.hlp ul{padding-left:18px;margin:0 0 12px}.hlp li{margin-bottom:6px}
@@ -2092,41 +2100,37 @@ const enemyHTML=(type,col,boss)=>{const a=SPR[type]||{w:100,h:100},B=boss?186:16
   return `<svg viewBox="0 0 200 200" class="ensvg"><ellipse cx="100" cy="181" rx="${iw*.4}" ry="6" fill="rgba(0,0,0,.3)"/><g${MFLIP.has(type)?' transform="translate(200 0) scale(-1 1)"':""}><image href="img/${type}.webp" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${iw.toFixed(1)}" height="${ih.toFixed(1)}"/></g></svg>`};
 
 /* ---- вкладка Арена ---- */
-let arTab="map";
 function renderArena(){try{eTick()}catch(e){}
   const el=$("arena");if(!el)return;
   const p=S.pet,st=p?petStage():0,ps=petStats(),w=G.world,W=world(w),prog=G.prog[w]||0,eqH=t=>{const it=G.gear.find(x=>x.id===G.eq[t]);
     return `<button class="slot" data-slot="${t}" style="--rc:${it?RAR[it.r].c:"#3a3632"}">${it?itemIcon(it,44):`<svg viewBox="0 0 40 40" width="44" height="44"><rect width="40" height="40" rx="10" fill="#2a2724"/><path d="M20 13v14M13 20h14" stroke="#6e665c" stroke-width="3" stroke-linecap="round"/></svg>`}<b>${it?gearName(it):t.startsWith("art")?"Артефакт":GT[t].n}</b><span>${it?itemStat(it):"пусто"}</span></button>`};
   const nodes=[[40,250],[120,212],[60,168],[140,128],[70,86],[150,40]];
+  const eqS=t=>{const it=G.gear.find(x=>x.id===G.eq[t]);return `<button class="slm" data-slot="${t}" style="--rc:${it?RAR[it.r].c:"#3a3632"}" aria-label="${it?esc(gearName(it)):t.startsWith("art")?"Артефакт":GT[t].n}">${it?itemIcon(it,34):`<svg viewBox="0 0 40 40" width="34" height="34"><rect width="40" height="40" rx="10" fill="#2a2724"/><path d="M20 13v14M13 20h14" stroke="#6e665c" stroke-width="3" stroke-linecap="round"/></svg>`}</button>`};
+  const T=tbTeam(),tLeft=Math.max(0,T.hp-T.sum),TB=TBOSS[wkIdx()%TBOSS.length],myLb=lbState()[lbPer].p;
   el.innerHTML=`<div class="phd2"><h2 class="ph">Арена</h2><button class="qm" id="arHelp" aria-label="Как это работает">?</button></div>
    <div class="arbar"><span>${ICO.en}<b>${G.energy}</b>/${EMAX}</span><span>${coinIco}<b>${S.coins}</b></span><span>${ICO.pot}<b>${G.potions}</b></span><span class="arl">ур. <b>${petLvl()}</b></span></div><p class="ent" id="enT">${eTxt()}</p>
-   <div class="ftabs stabs" id="aTabs" role="group" aria-label="Раздел Арены" style="grid-template-columns:repeat(4,minmax(0,1fr))">${[["map","Карта"],["gear","Снаряжение"],["boss","Босс"],["lb","Рейтинг"]].map(([k,n])=>`<button data-a="${k}" aria-pressed="${arTab===k}">${n}${k==="gear"&&(G.chests||G.mini)?' <i class="cnt">'+(G.chests+G.mini)+'</i>':""}</button>`).join("")}</div>
-   <div data-as="gear"${arTab==="gear"?"":" hidden"}>
-   <div class="ahead"><div class="apet">${p?petSVG(p,st,"happy"):""}</div><div class="ainfo"><b>${p?(st?p.name||SPEC[p.sp].n:"Яйцо"):"Нет питомца"}</b><span>Уровень ${petLvl()} · до следующего ${10-G.xp%10} оп.</span>
-    <div class="astats"><span>${ICO.hp}${ps.hp}</span><span>${ICO.atk}${ps.atk}</span><span>${ICO.def}${ps.def}</span></div></div></div>
-   ${p&&st?`<p class="skl">✦ Навык: <b>${esc(SKILL[p.sp].n)}</b> — ${SKILL[p.sp].d}${st>=4?" (+20% на взрослой стадии)":""}</p>`:""}
-   ${G.mini?`<button class="go chestb minib" id="openMini">Мини-сундук · ${G.mini}</button>`:""}
-   ${G.chests?`<button class="go chestb" id="openCh">Открыть сундук · ${G.chests}</button>`:""}
-   <h3 class="lh">Снаряжение</h3><div class="slots">${eqH("weapon")}${eqH("armor")}${eqH("amulet")}</div><div class="slots slots2">${eqH("art1")}${eqH("art2")}</div>
-   <div class="abtn"><button id="gShop">Кузница</button><button id="gInv">Инвентарь · ${G.gear.length}</button></div></div>
-   <div data-as="boss"${arTab==="boss"?"":" hidden"}><div class="tbc" id="tbc"></div></div>
-   <div data-as="map"${arTab==="map"?"":" hidden"}>
-   ${G.chests||G.mini?`<button class="chq" id="goGear">🎁 Есть сундуки: ${G.chests+G.mini} — открыть</button>`:""}
-   <h3 class="lh" style="margin-top:6px">Мир ${w}: ${W.n}</h3>
+   ${G.chests?`<button class="go chestb" id="openCh">Открыть сундук · ${G.chests}</button>`:""}${G.mini?`<button class="go chestb minib" id="openMini">Мини-сундук · ${G.mini}</button>`:""}
+   <div class="agc"><div class="agt"><div class="apet2">${p?petSVG(p,st,"happy"):""}</div><div class="ainfo"><b>${p?(st?p.name||SPEC[p.sp].n:"Яйцо"):"Нет питомца"}</b>
+     <div class="astats"><span>${ICO.hp}${ps.hp}</span><span>${ICO.atk}${ps.atk}</span><span>${ICO.def}${ps.def}</span></div>${p&&st?`<button class="skl2" id="skI">✦ ${esc(SKILL[p.sp].n)}</button>`:""}</div></div>
+    <div class="slr">${eqS("weapon")}${eqS("armor")}${eqS("amulet")}<i></i>${eqS("art1")}${eqS("art2")}</div>
+    <div class="abtn" style="margin-top:8px"><button id="gShop">Кузница</button><button id="gInv">Инвентарь · ${G.gear.length}</button></div></div>
+   <h3 class="lh">Мир ${w}: ${W.n}</h3>
    ${G.maxWorld>1?`<div class="wsel">${Array.from({length:G.maxWorld},(_,i)=>`<button data-w="${i+1}" aria-pressed="${i+1===w}">${i+1}</button>`).join("")}</div>`:""}
    <div class="map" style="--b1:${W.bg[0]};--b2:${W.bg[1]}"><svg viewBox="0 0 200 290" class="mapsvg"><path d="M${nodes.map(n=>n.join(",")).join(" L")}" stroke="#ffffff" stroke-opacity=".5" stroke-width="4" stroke-dasharray="2 8" stroke-linecap="round" fill="none"/>
     ${nodes.map(([x,y],i)=>{const done=i<prog,lk=i===prog&&lockLeft()&&G.lock.w===w&&G.lock.i===i,cur=i===prog&&!lk,boss=i===5,r=boss?20:14;
       return `<g class="node${cur?" cur":""}" data-n="${i}" style="cursor:${done||cur?"pointer":"default"}"><circle cx="${x}" cy="${y}" r="${r+4}" fill="#000" opacity=".25"/><circle cx="${x}" cy="${y}" r="${r}" fill="${done?"#3dbb72":cur?"#ef6a3c":lk?"#8a3a3a":"#5a544c"}" stroke="#fff" stroke-width="2.5"/>
        ${boss?`<path d="M${x-9},${y+4} L${x-9},${y-6} L${x-4},${y-1} L${x},${y-8} L${x+4},${y-1} L${x+9},${y-6} L${x+9},${y+4}Z" fill="#fff"/>`:done?`<path d="M${x-6},${y} l4,4 l8,-8" stroke="#fff" stroke-width="3" fill="none"/>`:`<text x="${x}" y="${y+5}" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">${i+1}</text>`}</g>`}).join("")}</svg></div>
-   <p class="sub">${prog>=6?"Мир пройден! Можно переигрывать бои за монеты.":lockLeft()&&G.lock.w===w&&G.lock.i===prog?`🔒 ${esc(G.lock.name)}: реванш через ${Math.ceil(lockLeft()/60000)} мин или после короткой тренировки.`:`Следующий бой: ${prog===5?"БОСС — "+W.boss[1]:W.en[prog][1]}. Нажми на оранжевую точку.`}</p></div>
-   <div data-as="lb"${arTab==="lb"?"":" hidden"}><h3 class="lh" style="margin-top:6px">Рейтинг игроков</h3>${SOCB?(myName()?`<div id="lbx"></div>`:`<p class="sub">Укажи имя в «Профиле», чтобы попасть в рейтинг.</p>`):`<p class="sub">${typeof window.firebase!=="undefined"?"Войди в аккаунт, чтобы соревноваться в рейтинге недели и месяца.":"Рейтинг работает в версии на сайте с аккаунтом."}</p>`}</div>`;
-  renderTB();if($("lbx")&&arTab==="lb")renderLB();
-  el.querySelectorAll("#aTabs button").forEach(b=>b.onclick=()=>{arTab=b.dataset.a;renderArena()});
-  if($("goGear"))$("goGear").onclick=()=>{arTab="gear";renderArena()};
+   <p class="sub">${prog>=6?"Мир пройден! Можно переигрывать бои за монеты.":lockLeft()&&G.lock.w===w&&G.lock.i===prog?`🔒 ${esc(G.lock.name)}: реванш через ${Math.ceil(lockLeft()/60000)} мин или после короткой тренировки.`:`Следующий бой: ${prog===5?"БОСС — "+W.boss[1]:W.en[prog][1]}. Нажми на оранжевую точку.`}</p>
+   <div class="atl"><button class="atile" id="tbOpen"><span class="atk">Босс недели</span><div class="atart">${enemyHTML(TB[0],TB[2],true)}</div><b>${TB[1]}</b><div class="hpb"><i style="width:${Math.min(100,tLeft/T.hp*100)}%;background:#e5484d"></i></div><small>${tLeft?tLeft+" / "+T.hp:"Повержен!"}</small></button>
+    <button class="atile" id="lbOpen"><span class="atk">Рейтинг</span><div class="atbig">🏆</div><b>${myLb} очк.</b><small>за ${lbPer==="w"?"неделю":"месяц"} · нажми, чтобы увидеть всех</small></button></div>`;
+  renderTB();if($("lbx"))renderLB();
   $("arHelp").onclick=()=>{sheet(`<h2>Как работает Арена</h2><p class="hint"><b>Уровень питомца</b> растёт от тренировок: +10 очков за тренировку из программы, +5 за силовую, +4 за короткую.</p><p class="hint"><b>Энергия</b> ${ICO.en} для боёв прибавляется сама — по 1 каждый час, до ${EMAX}. Тренировки дают больше: +3 за тренировку из программы, +1 за силовую и короткую.</p><p class="hint"><b>Карта:</b> побеждай врагов по порядку, в конце мира — босс. После победы над боссом открывается следующий мир.</p><p class="hint"><b>Сундуки</b> выпадают с боссов, мини-сундуки — после тренировок. Открывай их во вкладке «Снаряжение».</p><p class="hint"><b>Босс недели</b> — общий для тебя и друзей: каждая тренировка бьёт его.</p><button class="go" id="ahOk">Понятно</button>`);$("ahOk").onclick=sheetClose};
+  if($("skI"))$("skI").onclick=()=>{sheet(`<h2>✦ ${esc(SKILL[p.sp].n)}</h2><p class="hint">${SKILL[p.sp].d}${st>=4?" (+20% на взрослой стадии)":""}</p><p class="hint">Навык можно использовать в бою раз в несколько ходов.</p><button class="go" id="skOk">Понятно</button>`);$("skOk").onclick=sheetClose};
+  $("tbOpen").onclick=()=>{sheet(`<div class="tbc" id="tbc" style="margin-top:0"></div><button class="go" id="tbX" style="background:#2a2724">Закрыть</button>`);renderTB();$("tbX").onclick=()=>{sheetClose();renderArena()}};
+  $("lbOpen").onclick=()=>{sheet(`<h2>Рейтинг игроков</h2>${SOCB?(myName()?`<div id="lbx"></div>`:`<p class="hint">Укажи имя в «Профиле», чтобы попасть в рейтинг.</p>`):`<p class="hint">${typeof window.firebase!=="undefined"?"Войди в аккаунт, чтобы соревноваться в рейтинге недели и месяца.":"Рейтинг работает в версии на сайте с аккаунтом."}</p>`}<button class="go" id="lbX" style="background:#2a2724">Закрыть</button>`);if($("lbx"))renderLB();$("lbX").onclick=()=>{sheetClose();renderArena()}};
   if($("openCh"))$("openCh").onclick=()=>openChest();if($("openMini"))$("openMini").onclick=()=>openMini();
   $("gShop").onclick=()=>openForge();$("gInv").onclick=()=>openInv();
-  el.querySelectorAll(".slot").forEach(b=>b.onclick=()=>openInv(b.dataset.slot));
+  el.querySelectorAll(".slm").forEach(b=>b.onclick=()=>openInv(b.dataset.slot));
   el.querySelectorAll(".wsel button").forEach(b=>b.onclick=()=>{G.world=+b.dataset.w;save();renderArena()});
   el.querySelectorAll(".node").forEach(n=>n.addEventListener("click",()=>{const i=+n.dataset.n;if(i<=prog&&i<6)startBattle(w,i)}));
 }
