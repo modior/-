@@ -2903,7 +2903,7 @@ function hiShow(){
   const yHint=yd?"Сделано ✓":(()=>{try{const d=DAYS.find(x=>!S.done[x.n]);if(!DAYS.length)return "Растяжка";return d?"День "+d.n:"Пройдено"}catch(e){return "Растяжка"}})();
   const gHint=gd?"Записано ✓":(()=>{try{const pl=gPlan(td);return pl&&pl.length?pl.join(", "):"Дневник"}catch(e){return "Дневник"}})();
   el.innerHTML=`<div class="hz">
-    <div class="hzl"><div class="hzr"></div><div class="hzd"></div><img class="hzf" src="img/ui/logo_fig.png" alt=""></div>
+    <div class="hzl"><div class="hzr"></div><div class="hzd"></div><img class="hzf" src="img/ui/logo_fig.webp" alt=""></div>
     <div class="hzt"><b>${esc(hello)}</b><span>${esc(ask)}</span></div>
     <div class="hzc"><button class="hzb${gym?"":" prev"}" data-hm="yoga"><span class="hzi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5c1.9 2 2.9 4.4 2.9 7s-1 5-2.9 6.5c-1.9-1.5-2.9-3.9-2.9-6.5s1-5 2.9-7z"/><path d="M8.6 9.3C6.5 9.1 4.6 9.7 3 11c.7 3.8 4 6.7 9 7"/><path d="M15.4 9.3c2.1-.2 4 .4 5.6 1.7-.7 3.8-4 6.7-9 7"/><path d="M6 21h12"/></svg></span><span class="hzx"><b>Йога</b><small>${esc(yHint)}</small></span></button>
      <button class="hzb${gym?" prev":""}" data-hm="gym"><span class="hzi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg></span><span class="hzx"><b>Зал</b><small>${esc(gHint)}</small></span></button></div>
