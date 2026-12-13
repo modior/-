@@ -99,6 +99,17 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 [data-fu]{cursor:pointer}.fdfr{font-style:normal;font-size:11px;font-weight:800;color:var(--ok,#3dbb72);margin-left:4px}
 
 #pfig .pim{transform-box:fill-box;transform-origin:50% 100%;animation:pimB 5s ease-in-out infinite}@keyframes pimB{50%{transform:scale(1.015)}}
+
+/* прогресс йоги */
+#yProg .gyc{background:var(--pan);border:1px solid var(--line);border-radius:20px;padding:14px;margin-top:10px}
+#yProg select{font:inherit;font-size:16px;min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px;width:100%;margin-top:4px}
+.ysh{font-size:18px;margin:0 0 8px}
+.yst{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.yst div{background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column}.yst b{font-size:28px;font-weight:900;line-height:1.1}.yst b small{font-size:15px;color:var(--mut);font-weight:700}.yst span{font-size:13px;color:var(--mut)}
+.ych{width:100%;display:block;overflow:visible}.ylb{font-size:10px;font-weight:800;fill:var(--ink)}.yax{font-size:9.5px;fill:var(--mut)}.ygr{stroke:var(--line);stroke-width:1}
+.yln{fill:none;stroke:var(--acc);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}.ydt{fill:var(--acc);stroke:var(--pan);stroke-width:2}
+.ycal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.ycal span{text-align:center;font-size:11px;color:var(--mut);font-weight:700}.ycal i{height:26px;border-radius:7px;background:var(--chip)}.ycal i.on{background:var(--ok)}.ycal i.td{outline:2px solid var(--acc);outline-offset:-2px}.ycal i.fu{opacity:.3}
+.ypc{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center;margin:10px 0 4px}.ypc .th{--figbg:var(--bg);background:var(--bg);border-radius:14px;color:var(--ink)}.ypc .th svg{width:100%;display:block}.ypc b{display:block;font-size:17px}.ypc small{display:block;color:var(--mut);font-size:13px}.ypc em{font-style:normal;color:var(--ink);font-weight:800}
+.ytop{display:grid;grid-template-columns:8em minmax(0,1fr) 4.4em;gap:10px;align-items:center;width:100%;background:none;color:var(--ink);text-align:left;min-height:34px;padding:0;font-size:14px}.ytop span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ytop .bar{height:10px;background:var(--chip);border-radius:6px;overflow:hidden;margin:0}.ytop .bar i{display:block;height:100%;background:var(--ok);border-radius:6px}.ytop em{font-style:normal;color:var(--mut);text-align:right;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -504,8 +515,8 @@ body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area
 .libd{margin-top:26px;border-top:1px solid var(--line)}.libd>summary{list-style:none;cursor:pointer;min-height:52px;display:flex;align-items:center;justify-content:space-between;font-weight:800;font-size:18px}
 .libd>summary::-webkit-details-marker{display:none}.libd>summary::after{content:"";width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-right:6px}.libd[open]>summary::after{transform:rotate(-135deg)}
 </style>
-<h2 class="ph">Тело</h2><div class="ftabs stabs" id="bTabs" role="group" aria-label="Раздел"><button data-b="map" aria-pressed="true">Карта</button><button data-b="lib" aria-pressed="false">Позы</button><button data-b="meas" aria-pressed="false">Замеры</button></div>
-<div data-bs="map"><section class="bm">
+<h2 class="ph">Тело</h2><div class="ftabs stabs" id="bTabs" role="group" aria-label="Раздел" style="grid-template-columns:repeat(4,minmax(0,1fr))"><button data-b="prg" aria-pressed="true">Прогресс</button><button data-b="map" aria-pressed="false">Карта</button><button data-b="lib" aria-pressed="false">Позы</button><button data-b="meas" aria-pressed="false">Замеры</button></div>
+<div data-bs="prg" id="yProg"></div><div data-bs="map" hidden><section class="bm">
   <h3 class="lh" style="margin-top:4px">Карта тела</h3>
   <p class="sub">Что ты проработал за последние 7 дней. Нажми на зону.</p>
   <div class="figs"><div class="fg2"><svg id="bF" viewBox="0 0 120 262" aria-label="Тело спереди"></svg><span>спереди</span></div><div class="fg2"><svg id="bB" viewBox="0 0 120 262" aria-label="Тело сзади"></svg><span>сзади</span></div></div>
@@ -3175,8 +3186,41 @@ function renderTop(){
     return `<span class="wd${x?(S.done[x.n]?" dn":x.n===cur?" cu":" tr"):""}${i===td?" td":""}"><small>${n}</small><i>${x?(S.done[x.n]?"✓":x.n):"·"}</i></span>`}).join("")}</span>`;
   w.onclick=()=>location.hash="program"}
 /* разделы «Тела» */
-let bTab="map";
-function bSub(k){bTab=k;document.querySelectorAll("#bTabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.b===k));document.querySelectorAll("[data-bs]").forEach(d=>d.hidden=d.dataset.bs!==k);if(k==="meas")setTimeout(drawChart,0)}
+let bTab="prg",yPose="";
+function yogaProg(){const el=$("yProg");if(!el)return;
+  const ses=(S.ses||[]).filter(x=>x&&x.it&&x.it.length),days=new Set(Object.values(S.done||{}).concat(S.hist||[]));ses.forEach(x=>days.add(x.d));
+  const tot=ses.reduce((a,x)=>a+x.it.reduce((b,[,t])=>b+(+t||0),0),0),poses=new Set(ses.flatMap(x=>x.it.map(([id])=>id)).filter(id=>P[id]||SX[id]));
+  const allN=Object.keys(P).length+Object.keys(SX).filter(k=>F[k]).length;
+  // недели
+  const mon=d=>{const x=new Date(d);x.setHours(0,0,0,0);x.setDate(x.getDate()-(x.getDay()+6)%7);return x};const w0=mon(new Date()),W=[];
+  for(let i=7;i>=0;i--){const a=new Date(w0);a.setDate(a.getDate()-7*i);const b=new Date(a);b.setDate(b.getDate()+7);const as=ymd(a),bs=ymd(b);
+    W.push({l:a.getDate()+"."+String(a.getMonth()+1).padStart(2,"0"),m:Math.round(ses.filter(x=>x.d>=as&&x.d<bs).reduce((s1,x)=>s1+x.it.reduce((q,[,t])=>q+(+t||0),0),0)/60),n:[...days].filter(d=>d>=as&&d<bs).length})}
+  const wm=Math.max(10,...W.map(w=>w.m)),bw=320/8;
+  const bars=W.map((w,i)=>{const h=Math.round(w.m/wm*96);return `<rect x="${i*bw+7}" y="${112-h}" width="${bw-14}" height="${Math.max(h,2)}" rx="5" fill="${i===7?"var(--acc)":"var(--ok)"}" opacity="${w.m?1:.25}"/>${w.m?`<text x="${i*bw+bw/2}" y="${106-h}" text-anchor="middle" class="ylb">${w.m}</text>`:""}<text x="${i*bw+bw/2}" y="128" text-anchor="middle" class="yax">${i===7?"эта":w.l}</text>`}).join("");
+  // календарь 5 недель
+  let cal="";const st=new Date(w0);st.setDate(st.getDate()-28);const td=ymd(new Date());
+  for(let k=0;k<35;k++){const d=new Date(st);d.setDate(st.getDate()+k);const s1=ymd(d);cal+=`<i class="${days.has(s1)?"on":""} ${s1===td?"td":""} ${s1>td?"fu":""}" title="${s1}"></i>`}
+  // позы
+  const byP={};ses.forEach(x=>x.it.forEach(([id,t])=>{if(!(P[id]||SX[id]))return;const o=byP[id]||(byP[id]={t:0,n:0,best:0,pts:{}});o.t+=+t||0;o.n++;o.best=Math.max(o.best,+t||0);o.pts[x.d]=Math.max(o.pts[x.d]||0,+t||0)}));
+  const ids=Object.keys(byP).sort((a,b)=>byP[b].t-byP[a].t);if(!ids.includes(yPose))yPose=ids[0]||"";
+  const top=ids.slice(0,6),tm=Math.max(1,...top.map(id=>byP[id].t));
+  const fmt=sec=>!sec?"0 мин":sec>=3600?(sec/3600).toFixed(1).replace(".",",")+" ч":Math.max(1,Math.round(sec/60))+" мин";
+  let pc="";if(yPose){const o=byP[yPose],pts=Object.entries(o.pts).sort((a,b)=>a[0]<b[0]?-1:1).slice(-12),mx=Math.max(...pts.map(p=>p[1])),mn=Math.min(...pts.map(p=>p[1])),rg=Math.max(10,mx-mn),
+    X=i=>pts.length<2?160:14+i*(292/(pts.length-1)),Y=v=>100-(v-mn+rg*.15)/(rg*1.3)*84;
+    pc=`<div class="ypc"><div class="th">${svgOf(yPose,P[yPose]?undefined:frames(yPose).slice(-1)[0])}</div><div><b>${esc(nm(yPose))}</b><small>${o.n} раз · всего ${fmt(o.t)}</small><small>Лучшее удержание: <em>${o.best} сек</em></small></div></div>
+     <svg class="ych" viewBox="0 0 320 120" aria-label="Время в позе по тренировкам"><line x1="0" y1="104" x2="320" y2="104" class="ygr"/>${pts.length>1?`<polyline points="${pts.map((p,i)=>X(i)+","+Y(p[1])).join(" ")}" class="yln"/>`:""}${pts.map((p,i)=>`<circle cx="${X(i)}" cy="${Y(p[1])}" r="4" class="ydt"/><text x="${X(i)}" y="${Y(p[1])-9}" text-anchor="middle" class="ylb">${p[1]}</text>`).join("")}<text x="2" y="118" class="yax">${pts[0][0].slice(5).split("-").reverse().join(".")}</text><text x="318" y="118" text-anchor="end" class="yax">${pts[pts.length-1][0].slice(5).split("-").reverse().join(".")}</text></svg>
+     <p class="sub" style="margin:4px 0 0">Секунды в позе за тренировку. Растёт вместе с программой.</p>`}
+  el.innerHTML=`<div class="yst"><div><b>${days.size}</b><span>тренировок</span></div><div><b>${fmt(tot)}</b><span>йоги всего</span></div><div><b>${streak()}</b><span>серия, дней</span></div><div><b>${poses.size}<small>/${allN}</small></b><span>поз освоено</span></div></div>
+   <div class="gyc"><h3 class="ysh">Минуты по неделям</h3><svg class="ych" viewBox="0 0 320 132" aria-label="Минуты йоги по неделям">${bars}</svg></div>
+   <div class="gyc"><h3 class="ysh">Последние 5 недель</h3><div class="ycal">${"Пн Вт Ср Чт Пт Сб Вс".split(" ").map(d=>`<span>${d}</span>`).join("")}${cal}</div></div>
+   ${ids.length?`<div class="gyc"><h3 class="ysh">Позы</h3><label class="sub" for="ySel">Поза</label><select id="ySel">${ids.map(id=>`<option value="${id}"${id===yPose?" selected":""}>${esc(nm(id))}</option>`).join("")}</select>${pc}</div>
+   <div class="gyc"><h3 class="ysh">Больше всего времени</h3>${top.map(id=>`<button class="ytop" data-yp="${id}"><span>${esc(nm(id))}</span><div class="bar"><i style="width:${byP[id].t/tm*100}%"></i></div><em>${fmt(byP[id].t)}</em></button>`).join("")}</div>`
+   :`<div class="gyc gyempty">Пройди первую тренировку — здесь появятся графики по позам.</div>`}`;
+  if($("ySel"))$("ySel").onchange=e=>{yPose=e.target.value;yogaProg()};
+  el.querySelectorAll("[data-yp]").forEach(b=>b.onclick=()=>{yPose=b.dataset.yp;yogaProg();$("ySel").scrollIntoView({behavior:"smooth",block:"center"})});
+}
+
+function bSub(k){bTab=k;document.querySelectorAll("#bTabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.b===k));document.querySelectorAll("[data-bs]").forEach(d=>d.hidden=d.dataset.bs!==k);if(k==="meas")setTimeout(drawChart,0);if(k==="prg")yogaProg()}
 document.querySelectorAll("#bTabs button").forEach(b=>b.onclick=()=>bSub(b.dataset.b));
 /* настройки */
 function renderSettings(){const el=$("setx");if(!el)return;
