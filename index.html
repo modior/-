@@ -56,6 +56,25 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .hii{width:44px;height:44px;margin:0;border-radius:50%;flex:none}.hic.y .hii{background:#3dbb72}.hic.g .hii{background:#ef6a3c}.hii svg{width:24px;height:24px}
 .hit{display:flex;flex-direction:column;min-width:0}.hic b{font-size:19px;line-height:1.15}.hic small{font-size:12px;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hic em{display:none}
+
+/* приветствие: единый стиль */
+.hi{background:#fff;color:#141416}
+.hz{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:calc(env(safe-area-inset-top) + 20px) 22px calc(env(safe-area-inset-bottom) + 24px);max-width:480px;margin:0 auto}
+.hzl{position:relative;width:min(62vw,240px);aspect-ratio:1;display:grid;place-items:center;animation:hzIn .9s cubic-bezier(.2,1,.3,1) both}
+.hzd{position:absolute;inset:12%;border-radius:50%;background:#eceae6}
+.hzr{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,#14141600 0deg,#14141600 200deg,#141416 360deg);-webkit-mask:radial-gradient(farthest-side,#0000 calc(100% - 3px),#000 calc(100% - 2px));mask:radial-gradient(farthest-side,#0000 calc(100% - 3px),#000 calc(100% - 2px));animation:hzSpin 2.4s linear infinite}
+.hzr::after{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid #1414161a}
+.hzf{position:relative;width:62%;height:auto;animation:hzBr 4s ease-in-out .9s infinite}
+@keyframes hzSpin{to{transform:rotate(360deg)}}@keyframes hzIn{from{opacity:0;transform:scale(.85)}}@keyframes hzBr{50%{transform:scale(1.035)}}
+.hzt{text-align:center;display:flex;flex-direction:column;gap:6px;animation:hzUp .6s .6s both}.hzt b{color:#141416!important;font-size:24px;font-weight:800;letter-spacing:-.01em}.hzt span{font-size:16px;color:#6b6a68}
+.hzc{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;animation:hzUp .6s .9s both}
+@keyframes hzUp{from{opacity:0;transform:translateY(16px)}}
+.hzb{display:flex;align-items:center;gap:12px;padding:14px;border-radius:18px;background:#f2f1ef;border:1px solid #e4e2de;color:#141416;text-align:left;min-height:0;font:inherit;transition:transform .2s,background .2s}
+.hzb.prev{background:#e7e5e1;border-color:#c9c6c0}.hzb:active{transform:scale(.97)}.hzb.pick{background:#141416;color:#fff;border-color:#141416}.hzb.pick .hzi{background:#fff}.hzb.pick .hzi svg{stroke:#141416}.hzb.pick small{color:#ffffffaa}
+.hzi{width:42px;height:42px;border-radius:50%;background:#141416;display:grid;place-items:center;flex:none}.hzi svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.hzx{display:flex;flex-direction:column;min-width:0}.hzx b{font-size:18px;line-height:1.15}.hzx small{font-size:12px;color:#7a7874;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hi.out .hz{animation:hzOut .5s both}@keyframes hzOut{to{opacity:0;transform:scale(1.04)}}
+@media (prefers-reduced-motion:reduce){.hzr,.hzf{animation:none}}
 </style>
 </head>
 <body>
@@ -2883,25 +2902,15 @@ function hiShow(){
   const td=ymd(new Date()),yd=Object.values(S.done||{}).includes(td),gd=!!(S.gym&&S.gym[td]&&S.gym[td].fin);
   const yHint=yd?"Сделано ✓":(()=>{try{const d=DAYS.find(x=>!S.done[x.n]);if(!DAYS.length)return "Растяжка";return d?"День "+d.n:"Пройдено"}catch(e){return "Растяжка"}})();
   const gHint=gd?"Записано ✓":(()=>{try{const pl=gPlan(td);return pl&&pl.length?pl.join(", "):"Дневник"}catch(e){return "Дневник"}})();
-  const sp=Array.from({length:18},(_,i)=>`<i style="left:${(i*53)%100}%;animation-delay:${(i*.37)%6}s;animation-duration:${6+(i%5)}s;--s:${.5+(i%4)*.25}"></i>`).join("");
-  const hbg=PBGS.includes(p.bgv)?p.bgv:"bg_night";
-  el.innerHTML=`<div class="hibg"><div class="hiimg" style="background-image:url(img/pbg/${hbg}.webp)"></div>${sp}</div>
-   <div class="hiw">
-    <div class="hibub" role="status"><b id="hiT1"></b><span id="hiT2"></span></div>
-    <button class="hipet k-${kind}${st?"":" egg"}" id="hiPet" aria-label="Погладить питомца"><span class="higlow"></span><span class="hish"></span>${kind==="rise"?'<span class="hirip"><i></i><i></i></span>':""}<span class="hisv">${psv}</span><span class="hidust"><i></i><i></i><i></i></span></button>
-    <div class="hinm">${esc(st?p.name||SPEC[p.sp].n:"Яйцо "+SPEC[p.sp].n)}${sk?` · <span>🔥 ${sk} ${plural(sk,["день","дня","дней"])} подряд</span>`:""}</div>
-    <div class="hich">
-     <button class="hic y${gym?"":" prev"}" data-hm="yoga"><span class="hii"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5c1.9 2 2.9 4.4 2.9 7s-1 5-2.9 6.5c-1.9-1.5-2.9-3.9-2.9-6.5s1-5 2.9-7z"/><path d="M8.6 9.3C6.5 9.1 4.6 9.7 3 11c.7 3.8 4 6.7 9 7"/><path d="M15.4 9.3c2.1-.2 4 .4 5.6 1.7-.7 3.8-4 6.7-9 7"/><path d="M6 21h12"/></svg></span>
-<span class="hit"><b>Йога</b><small>${esc(yHint)}</small></span></button>
-     <button class="hic g${gym?" prev":""}" data-hm="gym"><span class="hii"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg></span>
-<span class="hit"><b>Зал</b><small>${esc(gHint)}</small></span></button>
-    </div>
+  el.innerHTML=`<div class="hz">
+    <div class="hzl"><div class="hzr"></div><div class="hzd"></div><img class="hzf" src="img/ui/logo_fig.png" alt=""></div>
+    <div class="hzt"><b>${esc(hello)}</b><span>${esc(ask)}</span></div>
+    <div class="hzc"><button class="hzb${gym?"":" prev"}" data-hm="yoga"><span class="hzi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5c1.9 2 2.9 4.4 2.9 7s-1 5-2.9 6.5c-1.9-1.5-2.9-3.9-2.9-6.5s1-5 2.9-7z"/><path d="M8.6 9.3C6.5 9.1 4.6 9.7 3 11c.7 3.8 4 6.7 9 7"/><path d="M15.4 9.3c2.1-.2 4 .4 5.6 1.7-.7 3.8-4 6.7-9 7"/><path d="M6 21h12"/></svg></span><span class="hzx"><b>Йога</b><small>${esc(yHint)}</small></span></button>
+     <button class="hzb${gym?" prev":""}" data-hm="gym"><span class="hzi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg></span><span class="hzx"><b>Зал</b><small>${esc(gHint)}</small></span></button></div>
    </div>`;
   el.classList.add("on");document.body.style.overflow="hidden";
   const type=(id,txt,d)=>new Promise(r=>{const e=$(id);let i=0;const t=setInterval(()=>{if(!e){clearInterval(t);return r()}e.textContent=txt.slice(0,++i);if(i>=txt.length){clearInterval(t);r()}},d)});
-  setTimeout(()=>type("hiT1",hello,32).then(()=>type("hiT2",ask,26)).then(()=>el.classList.add("ready")),1550);
-  $("hiPet").onclick=()=>{const b=$("hiPet");b.classList.remove("jump");void b.offsetWidth;b.classList.add("jump");
-    const hrt=document.createElement("span");hrt.className="hiheart";hrt.textContent=["❤","✨","💪","⭐"][Math.floor(Math.random()*4)];hrt.style.left=(35+Math.random()*30)+"%";b.append(hrt);setTimeout(()=>hrt.remove(),1200);try{beep(880,.06)}catch(e){}};
+  setTimeout(()=>el.classList.add("ready"),1400);
   el.querySelectorAll("[data-hm]").forEach(b=>b.onclick=()=>{const m=b.dataset.hm;b.classList.add("pick");el.classList.add("out");
     setTimeout(()=>{el.classList.remove("on","out","ready");el.innerHTML="";document.body.style.overflow="";
       if((m==="gym")!==GYM())setMode(m);else{location.hash="today";setTimeout(dailyCheck,500)}},520)});
