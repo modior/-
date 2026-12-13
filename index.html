@@ -45,6 +45,17 @@ h1,h2,h3{font-weight:900;line-height:1.05;margin:0;text-wrap:balance}
 button{font:inherit;color:inherit;cursor:pointer;border:0;min-height:44px;border-radius:14px}
 button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* приветствие: фон и минималистичные кнопки */
+.hiimg{position:absolute;inset:0;background-size:cover;background-position:center;filter:saturate(1.05);transform:scale(1.08);animation:hiPan 30s ease-in-out infinite alternate}@keyframes hiPan{to{transform:scale(1.16) translateY(-2%)}}
+.hibg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0b0a12cc 0%,#0b0a1233 30%,#0b0a1222 55%,#0b0a12ee 82%,#0b0a12 100%)}
+.hibg i{z-index:1}
+.hich{grid-template-columns:1fr 1fr;gap:10px}
+.hic,.hic.y,.hic.g{flex-direction:row;align-items:center;gap:12px;padding:12px 14px;border-radius:20px;background:#ffffff14!important;border:1px solid #ffffff2e;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:none}
+.hic.prev::before{content:none!important;display:none!important}
+.hic.prev{border-color:#ffffff80;background:#ffffff26!important}
+.hii{width:44px;height:44px;margin:0;border-radius:50%;flex:none}.hic.y .hii{background:#3dbb72}.hic.g .hii{background:#ef6a3c}.hii svg{width:24px;height:24px}
+.hit{display:flex;flex-direction:column;min-width:0}.hic b{font-size:19px;line-height:1.15}.hic small{font-size:12px;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hic em{display:none}
 </style>
 </head>
 <body>
@@ -304,6 +315,7 @@ body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area
 .cfb{width:min(340px,100%);background:var(--pan);border:1px solid var(--line);border-radius:22px;padding:18px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;animation:rise .2s}
 .cfb b{font-size:18px}.cfb p{margin:4px 0 0;font-size:16px}.cfp{font-weight:900;color:#f2c14e;white-space:nowrap}.cfb small{color:var(--mut)}.cfb .coin,.cfb svg{vertical-align:-3px}
 .cfx{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;margin-top:10px}.cfx button{min-height:48px;border-radius:14px;font-weight:800;background:#2a2724;color:var(--ink)}.cfx .pri{background:var(--acc);color:#fff}
+
 .blog{color:#fff;text-align:center;font-weight:700;min-height:24px;text-shadow:0 1px 3px #000;margin:4px 0 10px}
 
 /* --- HUD боя --- */
@@ -2869,19 +2881,20 @@ function hiShow(){
   const hello=(h<5?"Доброй ночи":h<12?"Доброе утро":h<18?"Добрый день":"Добрый вечер")+(nm?", "+nm.split(" ")[0]:"")+"!";
   const ask=`С какой целью ${f?"пришла":"пришёл"} сегодня?`;
   const td=ymd(new Date()),yd=Object.values(S.done||{}).includes(td),gd=!!(S.gym&&S.gym[td]&&S.gym[td].fin);
-  const yHint=yd?"Сегодня уже сделано ✓":(()=>{try{const d=DAYS.find(x=>!S.done[x.n]);if(!DAYS.length)return "Растяжка и гибкость";return d?"Следующая: день "+d.n:"Программа пройдена"}catch(e){return "Растяжка и гибкость"}})();
-  const gHint=gd?"Сегодня уже записано ✓":(()=>{try{const pl=gPlan(td);return pl&&pl.length?"По плану: "+pl.join(", "):"Подходы, веса, рекорды"}catch(e){return "Подходы, веса, рекорды"}})();
+  const yHint=yd?"Сделано ✓":(()=>{try{const d=DAYS.find(x=>!S.done[x.n]);if(!DAYS.length)return "Растяжка";return d?"День "+d.n:"Пройдено"}catch(e){return "Растяжка"}})();
+  const gHint=gd?"Записано ✓":(()=>{try{const pl=gPlan(td);return pl&&pl.length?pl.join(", "):"Дневник"}catch(e){return "Дневник"}})();
   const sp=Array.from({length:18},(_,i)=>`<i style="left:${(i*53)%100}%;animation-delay:${(i*.37)%6}s;animation-duration:${6+(i%5)}s;--s:${.5+(i%4)*.25}"></i>`).join("");
-  el.innerHTML=`<div class="hibg">${sp}</div>
+  const hbg=PBGS.includes(p.bgv)?p.bgv:"bg_night";
+  el.innerHTML=`<div class="hibg"><div class="hiimg" style="background-image:url(img/pbg/${hbg}.webp)"></div>${sp}</div>
    <div class="hiw">
     <div class="hibub" role="status"><b id="hiT1"></b><span id="hiT2"></span></div>
     <button class="hipet k-${kind}${st?"":" egg"}" id="hiPet" aria-label="Погладить питомца"><span class="higlow"></span><span class="hish"></span>${kind==="rise"?'<span class="hirip"><i></i><i></i></span>':""}<span class="hisv">${psv}</span><span class="hidust"><i></i><i></i><i></i></span></button>
     <div class="hinm">${esc(st?p.name||SPEC[p.sp].n:"Яйцо "+SPEC[p.sp].n)}${sk?` · <span>🔥 ${sk} ${plural(sk,["день","дня","дней"])} подряд</span>`:""}</div>
     <div class="hich">
      <button class="hic y${gym?"":" prev"}" data-hm="yoga"><span class="hii"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5c1.9 2 2.9 4.4 2.9 7s-1 5-2.9 6.5c-1.9-1.5-2.9-3.9-2.9-6.5s1-5 2.9-7z"/><path d="M8.6 9.3C6.5 9.1 4.6 9.7 3 11c.7 3.8 4 6.7 9 7"/><path d="M15.4 9.3c2.1-.2 4 .4 5.6 1.7-.7 3.8-4 6.7-9 7"/><path d="M6 21h12"/></svg></span>
-      <b>Йога</b><small>Гибкость, растяжка, спокойствие</small><em>${esc(yHint)}</em></button>
+<span class="hit"><b>Йога</b><small>${esc(yHint)}</small></span></button>
      <button class="hic g${gym?" prev":""}" data-hm="gym"><span class="hii"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg></span>
-      <b>Зал</b><small>Дневник: подходы, веса, рекорды</small><em>${esc(gHint)}</em></button>
+<span class="hit"><b>Зал</b><small>${esc(gHint)}</small></span></button>
     </div>
    </div>`;
   el.classList.add("on");document.body.style.overflow="hidden";
