@@ -121,6 +121,8 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .yst{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important}.yst div{padding:9px 4px!important;border-radius:14px!important;align-items:center;justify-content:center;text-align:center}.yst b{font-size:19px!important;white-space:nowrap}.yst b small{font-size:11px!important}.yst span{font-size:11px!important;line-height:1.2;margin-top:2px}
 
 .wd.lg i{background:var(--chip);color:var(--ink);border:2px dashed var(--ok)}.wd.ms i{background:var(--chip);color:var(--mut);opacity:.55}
+
+.astats .uico{width:20px;height:20px}
 </style>
 </head>
 <body>
@@ -2127,9 +2129,9 @@ function gameReward(kind){if(kind!=="measure")G.lock=null;
 
 /* ---- значки ---- */
 const ICO={
- hp:`<svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 21s-7.5-4.6-9.4-9.2C1.3 8.6 3.4 5 7 5c2 0 3.3 1.1 5 3 1.7-1.9 3-3 5-3 3.6 0 5.7 3.6 4.4 6.8C19.5 16.4 12 21 12 21z" fill="#e5484d"/></svg>`,
- atk:`<svg viewBox="0 0 24 24" width="16" height="16"><path d="M14.5 3H21v6.5L10 20.5 7 21l.5-3z" fill="#d8d2c8"/><path d="M4 16l4 4-2 2-4-4z" fill="#a2733a"/><path d="M3 13l8 8" stroke="#f2c14e" stroke-width="2.4"/></svg>`,
- def:`<svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 2l8 3v6c0 5-3.4 9.2-8 11-4.6-1.8-8-6-8-11V5z" fill="#4b8ef0"/><path d="M12 4.5l5.8 2.2V11c0 3.8-2.4 7-5.8 8.6z" fill="#7aaef5"/></svg>`,
+ hp:`<img src="img/ui/hp_s.webp" width="16" height="16" class="uico" alt="">`,
+ atk:`<img src="img/ui/atk_s.webp" width="16" height="16" class="uico" alt="">`,
+ def:`<img src="img/ui/def_s.webp" width="16" height="16" class="uico" alt="">`,
  en:`<img src="img/ui/en_s.webp" width="16" height="16" class="uico" alt="">`,
  pot:`<img src="img/ui/pot_s.webp" width="16" height="16" class="uico" alt="">`};
 let gearN=0;
