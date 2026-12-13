@@ -119,6 +119,8 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 
 .fdsc{display:grid!important;grid-template-columns:1fr 1fr;width:calc(50% - 3px);box-sizing:border-box}.fdsc button{min-height:34px!important}
 .yst{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important}.yst div{padding:9px 4px!important;border-radius:14px!important;align-items:center;justify-content:center;text-align:center}.yst b{font-size:19px!important;white-space:nowrap}.yst b small{font-size:11px!important}.yst span{font-size:11px!important;line-height:1.2;margin-top:2px}
+
+.wd.lg i{background:var(--chip);color:var(--ink);border:2px dashed var(--ok)}.wd.ms i{background:var(--chip);color:var(--mut);opacity:.55}
 </style>
 </head>
 <body>
@@ -3188,7 +3190,10 @@ function showTab(){let h=location.hash.slice(1);if(h==="progress")h="poses";cons
 /* верх «Сегодня»: режим и неделя */
 function renderTop(){
   ["modeSw","modeSwG"].forEach(id=>{const e=$(id);if(!e)return;e.innerHTML=`<button data-md="yoga" aria-pressed="${!GYM()}">Йога</button><button data-md="gym" aria-pressed="${GYM()}">Зал</button>`;e.querySelectorAll("button").forEach(b=>b.onclick=()=>{if((b.dataset.md==="gym")!==GYM())setMode(b.dataset.md)})});
-  const g=$("wkG");if(g)g.onclick=()=>location.hash="program";
+  const g=$("wkG");if(g){g.onclick=()=>location.hash="program";try{if(!S.gsch)S.gsch=JSON.parse(JSON.stringify(GSCH0));const mo=new Date();mo.setDate(mo.getDate()-(mo.getDay()+6)%7);const tds=ymd(new Date());let pl=0,dn=0;
+    const cells=WD.map((n,i)=>{const d=new Date(mo);d.setDate(mo.getDate()+i);const ds=ymd(d),w=S.gym&&S.gym[ds],has=w&&w.ex&&w.ex.length,fin=has&&w.fin,plan=gPlan(ds).length>0;if(plan)pl++;if(fin)dn++;
+      const cls=fin?" dn":has?" lg":plan?(ds===tds?" cu":ds<tds?" ms":" tr"):"";return `<span class="wd${cls}${ds===tds?" td":""}"><small>${n}</small><i>${fin?"✓":plan||has?d.getDate():"·"}</i></span>`}).join("");
+    g.className="wks";g.innerHTML=`<span class="wkt"><b>Эта неделя · ${dn} из ${Math.max(pl,dn)}</b><small>Расписание ›</small></span><span class="wkd">${cells}</span>`}catch(e){}}
   const w=$("wkS");if(!w||GYM())return;if(!DAYS.length){w.hidden=true;return}w.hidden=false;
   const cur=nextDay(),cd=DAYS[cur-1]||DAYS[DAYS.length-1],wk=cd.w,td=(new Date().getDay()+6)%7;
   w.innerHTML=`<span class="wkt"><b>Неделя ${wk+1} из 4</b><small>Вся программа ›</small></span><span class="wkd">${WD.map((n,i)=>{const x=DAYS.find(q=>q.w===wk&&q.wd===i);
