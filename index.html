@@ -75,6 +75,18 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .hzx{display:flex;flex-direction:column;min-width:0}.hzx b{font-size:18px;line-height:1.15}.hzx small{font-size:12px;color:#7a7874;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hi.out .hz{animation:hzOut .5s both}@keyframes hzOut{to{opacity:0;transform:scale(1.04)}}
 @media (prefers-reduced-motion:reduce){.hzr,.hzf{animation:none}}
+
+/* смайлики */
+.emj{width:1.7em;height:1.7em;vertical-align:-.5em;margin:0 1px;object-fit:contain}
+.emb .emj{width:64px;height:64px;vertical-align:middle}.msg.emb{background:none!important;box-shadow:none!important;border:0!important;padding:2px 4px}
+.emk{flex:none;width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;background:none!important;border:0;display:grid;place-items:center;opacity:.85}.emk img{width:30px;height:30px}.emk.on{opacity:1;background:var(--chip)!important}
+.emp{display:grid;grid-template-columns:repeat(6,1fr);gap:2px;padding:8px;margin:6px 0 8px;background:var(--pan);border:1px solid var(--line);border-radius:16px;max-height:220px;overflow:auto;animation:empIn .2s ease-out}
+.emp button{background:none;border:0;padding:4px;min-height:0;border-radius:12px;aspect-ratio:1;display:grid;place-items:center}.emp button:active{background:var(--chip);transform:scale(.9)}.emp img{width:100%;max-width:46px}
+@keyframes empIn{from{opacity:0;transform:translateY(-6px)}}
+.chf{grid-template-columns:minmax(0,1fr) 40px 52px!important;align-items:center}
+
+.fdr{flex-wrap:nowrap;gap:4px!important;overflow-x:auto;scrollbar-width:none;margin-right:-4px}.fdr::-webkit-scrollbar{display:none}.fdr button{flex:none;padding:0 4px!important;min-height:32px}.fdr .rxb{min-width:32px;gap:2px;display:inline-flex;align-items:center;justify-content:center}.rxi{width:23px;height:23px;object-fit:contain;transition:transform .2s}
+.rxb[aria-pressed=true] .rxi{transform:scale(1.15);filter:drop-shadow(0 0 6px #ffb34788)}.rxb:active .rxi{transform:scale(.85)}
 </style>
 </head>
 <body>
@@ -2702,7 +2714,17 @@ const cidOf=u=>[SOCB.uid,u].sort().join("_");
 const relOf=u=>{if(!SOCD)return(S.fr||[]).includes(u)?"out":"none";if(SOCD.friends.some(x=>x.uid===u))return"friend";if(SOCD.reqs.some(x=>x.uid===u))return"in";return(S.fr||[]).includes(u)?"out":"none"};
 const unread=f=>{const m=SOCD&&SOCD.last[f.uid];return !!(m&&m.from!==SOCB.uid&&+m.t>((S.read||{})[cidOf(f.uid)]||0))};
 function updBadge(){const a=document.querySelector('.nav a[data-t="friends"]');if(!a||!SOCD)return;a.classList.toggle("dot",SOCD.reqs.length>0||SOCD.friends.some(unread))}
-const RXE=["🔥","👏","💪"];
+const RXE=["🔥","👏","💪","🪷","❤️","😂"],RXN=["Огонь","Респект","Сила","Спокойствие","Люблю","Смешно"];
+const rxI=r=>`<img class="rxi" src="img/emo/r${RXE.indexOf(r)+1}.webp" alt="">`;
+const EMN=30,EMR=/:e([1-9]|[12]\d|30):/g;
+const emo=h=>h.replace(EMR,(m,n)=>`<img class="emj" src="img/emo/e${n}.webp" alt="" draggable="false">`);
+const emoOnly=t=>{const r=String(t||"").replace(EMR,"").trim();const n=(String(t||"").match(EMR)||[]).length;return !r&&n>0&&n<=3};
+const EMB=`<button type="button" class="emk" aria-label="Смайлики"><img src="img/emo/e14.webp" alt=""></button>`;
+function emoBind(form,inp){const b=form.querySelector(".emk");if(!b)return;b.onclick=()=>{let p=form.nextElementSibling;if(p&&p.classList.contains("emp")){p.remove();b.classList.remove("on");return}
+  document.querySelectorAll(".emp").forEach(x=>x.remove());document.querySelectorAll(".emk.on").forEach(x=>x.classList.remove("on"));b.classList.add("on");
+  p=document.createElement("div");p.className="emp";p.innerHTML=Array.from({length:EMN},(_,i)=>`<button type="button" data-e="${i+1}" aria-label="Смайлик ${i+1}"><img src="img/emo/e${i+1}.webp" alt=""></button>`).join("");
+  form.after(p);p.onclick=e=>{const t=e.target.closest("[data-e]");if(!t)return;const tok=`:e${t.dataset.e}:`,ml=+inp.maxLength||999;if(inp.value.length+tok.length>ml)return;
+    const a=inp.selectionStart??inp.value.length,z=inp.selectionEnd??a;inp.value=inp.value.slice(0,a)+tok+inp.value.slice(z);const c=a+tok.length;try{inp.setSelectionRange(c,c)}catch(_){}inp.dispatchEvent(new Event("input"))}}}
 function evText(e){switch(e.k){
   case"post":return e.x;
   case"wo":return e.q==="workout"?(e.g?"Тренировка в зале":"Тренировка "+(e.n?"№"+e.n+" ":"")+"пройдена")+" 💪":e.q==="strength"?"Силовая тренировка 🏋️":"Короткая тренировка ⚡";
@@ -2717,22 +2739,22 @@ function renderFeed(el){
   const ppl=[me,...(SOCD?SOCD.friends:[])],items=[],cms={};
   ppl.forEach(p=>{(p.ev||[]).forEach(e=>items.push({p,e,key:p.uid+"_"+e.t}));(p.cm||[]).forEach(c=>(cms[c.k]=cms[c.k]||[]).push({p,c}))});
   items.sort((a,b)=>b.e.t-a.e.t);
-  const comp=`<form class="fdp" id="fdP"><div class="fda">${avSVG(me.av,38)}</div><textarea maxlength="300" rows="1" placeholder="Что нового?" aria-label="Новый пост"></textarea><button aria-label="Опубликовать">➤</button></form>`;
-  const bindComp=()=>{const f=$("fdP");if(!f)return;const ta=f.querySelector("textarea");ta.oninput=()=>{ta.style.height="auto";ta.style.height=Math.min(140,ta.scrollHeight)+"px"};
+  const comp=`<form class="fdp" id="fdP"><div class="fda">${avSVG(me.av,38)}</div><textarea maxlength="300" rows="1" placeholder="Что нового?" aria-label="Новый пост"></textarea>${EMB}<button aria-label="Опубликовать">➤</button></form>`;
+  const bindComp=()=>{const f=$("fdP");if(!f)return;const ta=f.querySelector("textarea");ta.oninput=()=>{ta.style.height="auto";ta.style.height=Math.min(140,ta.scrollHeight)+"px"};emoBind(f,ta);
     f.onsubmit=e=>{e.preventDefault();const v=ta.value.trim().replace(/\n{3,}/g,"\n\n");if(!v)return;logEv("post",{x:v.slice(0,300)});renderFeed(el)}};
   if(!items.length){el.innerHTML=comp+`<p class="sub">Здесь будут тренировки, победы над боссами и находки — твои и друзей. Пройди тренировку или напиши пост, чтобы появилась первая запись.</p>`;bindComp();return}
   el.innerHTML=comp+items.slice(0,fdN).map(({p,e,key})=>{const cnt={};ppl.forEach(q=>{const v=q.mine?(S.rx||{})[key]:q.rx&&q.rx[key];if(v)cnt[v]=(cnt[v]||0)+1});const mine=(S.rx||{})[key],cl=(cms[key]||[]).sort((a,b)=>a.c.t-b.c.t),op=fdOpen===key;
-    return `<div class="fdi"><div class="fda">${avSVG(p.av,42)}</div><div class="fdb"><div class="fdh"><b>${p.mine?"Ты":esc(p.name)}</b><span>${ago(e.t)}${p.mine&&e.k==="post"?` <button class="fdx" data-dp="${e.t}" aria-label="Удалить пост">×</button>`:""}</span></div><p class="${e.k==="post"?"fdpost":""}">${esc(evText(e))}</p>
-     <div class="fdr">${RXE.map(r=>`<button data-rx="${r}" data-k="${key}" aria-pressed="${mine===r}">${r}${cnt[r]?` <i>${cnt[r]}</i>`:""}</button>`).join("")}<button data-cm="${key}" aria-pressed="${op}">💬${cl.length?` <i>${cl.length}</i>`:""}</button></div>
-     ${cl.length&&!op?`<div class="fdc1"><b>${cl[cl.length-1].p.mine?"Ты":esc(cl[cl.length-1].p.name)}:</b> ${esc(cl[cl.length-1].c.x)}${cl.length>1?` <span>· ещё ${cl.length-1}</span>`:""}</div>`:""}
-     ${op?`<div class="fdcs">${cl.map(({p:q,c})=>`<div class="fdc"><span class="fdca">${avSVG(q.av,24)}</span><div><b>${q.mine?"Ты":esc(q.name)}</b> <small>${ago(c.t)}</small>${q.mine?` <button class="fdx" data-del="${c.t}" aria-label="Удалить">×</button>`:""}<p>${esc(c.x)}</p></div></div>`).join("")||`<p class="sub" style="margin:0">Комментариев пока нет</p>`}
-       <form class="fdf" data-f="${key}"><input maxlength="200" placeholder="Написать комментарий…" enterkeyhint="send" aria-label="Комментарий"><button aria-label="Отправить">➤</button></form></div>`:""}</div></div>`}).join("")+(items.length>fdN?`<button class="fdmore" id="fdMore">Показать ещё</button>`:"");
+    return `<div class="fdi"><div class="fda">${avSVG(p.av,42)}</div><div class="fdb"><div class="fdh"><b>${p.mine?"Ты":esc(p.name)}</b><span>${ago(e.t)}${p.mine&&e.k==="post"?` <button class="fdx" data-dp="${e.t}" aria-label="Удалить пост">×</button>`:""}</span></div><p class="${e.k==="post"?"fdpost":""}${e.k==="post"&&emoOnly(e.x)?" emb":""}">${emo(esc(evText(e)))}</p>
+     <div class="fdr">${RXE.map((r,ri)=>`<button class="rxb" data-rx="${r}" data-k="${key}" aria-pressed="${mine===r}" aria-label="${RXN[ri]}">${rxI(r)}${cnt[r]?`<i>${cnt[r]}</i>`:""}</button>`).join("")}<button data-cm="${key}" aria-pressed="${op}">💬${cl.length?` <i>${cl.length}</i>`:""}</button></div>
+     ${cl.length&&!op?`<div class="fdc1"><b>${cl[cl.length-1].p.mine?"Ты":esc(cl[cl.length-1].p.name)}:</b> ${emo(esc(cl[cl.length-1].c.x))}${cl.length>1?` <span>· ещё ${cl.length-1}</span>`:""}</div>`:""}
+     ${op?`<div class="fdcs">${cl.map(({p:q,c})=>`<div class="fdc"><span class="fdca">${avSVG(q.av,24)}</span><div><b>${q.mine?"Ты":esc(q.name)}</b> <small>${ago(c.t)}</small>${q.mine?` <button class="fdx" data-del="${c.t}" aria-label="Удалить">×</button>`:""}<p${emoOnly(c.x)?' class="emb"':""}>${emo(esc(c.x))}</p></div></div>`).join("")||`<p class="sub" style="margin:0">Комментариев пока нет</p>`}
+       <form class="fdf" data-f="${key}"><input maxlength="200" placeholder="Написать комментарий…" enterkeyhint="send" aria-label="Комментарий">${EMB}<button aria-label="Отправить">➤</button></form></div>`:""}</div></div>`}).join("")+(items.length>fdN?`<button class="fdmore" id="fdMore">Показать ещё</button>`:"");
   el.querySelectorAll("[data-rx]").forEach(b=>b.onclick=()=>{S.rx=S.rx||{};const k=b.dataset.k;if(S.rx[k]===b.dataset.rx)delete S.rx[k];else S.rx[k]=b.dataset.rx;save();renderFeed(el)});
   el.querySelectorAll("[data-cm],.fdc1").forEach(b=>b.onclick=()=>{const k=b.dataset.cm||b.closest(".fdb").querySelector("[data-cm]").dataset.cm;fdOpen=fdOpen===k?"":k;renderFeed(el);const i=el.querySelector(".fdf input");if(i)i.focus()});
   if($("fdMore"))$("fdMore").onclick=()=>{fdN+=40;renderFeed(el)};
   bindComp();el.querySelectorAll("[data-dp]").forEach(b=>b.onclick=()=>{if(!confirm("Удалить пост?"))return;S.ev=(S.ev||[]).filter(x=>!(x.k==="post"&&x.t===+b.dataset.dp));save();renderFeed(el)});
   el.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{S.cm=(S.cm||[]).filter(c=>c.t!==+b.dataset.del);save();renderFeed(el)});
-  el.querySelectorAll(".fdf").forEach(f=>f.onsubmit=e=>{e.preventDefault();const v=f.querySelector("input").value.trim().replace(/\s+/g," ");if(!v)return;S.cm=S.cm||[];S.cm.push({k:f.dataset.f,t:Date.now(),x:v.slice(0,200)});save();renderFeed(el)});
+  el.querySelectorAll(".fdf").forEach(f=>emoBind(f,f.querySelector("input")));el.querySelectorAll(".fdf").forEach(f=>f.onsubmit=e=>{e.preventDefault();const v=f.querySelector("input").value.trim().replace(/\s+/g," ");if(!v)return;S.cm=S.cm||[];S.cm.push({k:f.dataset.f,t:Date.now(),x:v.slice(0,200)});save();renderFeed(el)});
 }
 function loadSoc(){if(!SOCB)return Promise.resolve();if(socLoading)return socLoading;
   socLoading=(async()=>{try{
@@ -2817,7 +2839,8 @@ let chatT=null;
 function openChat(f){if(!f||!SOCB)return;const c=cidOf(f.uid);let lastJ="",myMark=0;
   sheet(`<div class="chh"><button class="uopen" id="chP">${avSVG(f.av,40)}<span><b>${esc(f.name)}</b><small>Уровень ${f.lvl} · мир ${f.world}</small></span></button><button class="duelb" id="chD">⚔ Бой</button><button class="x" id="chX" aria-label="Закрыть">×</button></div>
    <div class="msgs" id="msgs" aria-live="polite"><p class="hint">Загружаю…</p></div>
-   <form class="chf" id="chF"><input id="chI" maxlength="500" placeholder="Сообщение" autocomplete="off" enterkeyhint="send" aria-label="Сообщение"><button aria-label="Отправить">➤</button></form>`);
+   <form class="chf" id="chF"><input id="chI" maxlength="500" placeholder="Сообщение" autocomplete="off" enterkeyhint="send" aria-label="Сообщение">${EMB}<button aria-label="Отправить">➤</button></form>`);
+  emoBind($("chF"),$("chI"));
   const stop=()=>{clearInterval(chatT);chatT=null};
   const load=async()=>{if(!$("msgs")||!$("sh").classList.contains("on")||$("msgs").dataset.c!==c)return stop();
     try{const [l,or]=await Promise.all([SOCB.msgs(c),SOCB.readOf(c,f.uid).catch(()=>0)]);const j=l.map(m=>m.t).join(",")+"|"+or;if(j===lastJ)return;lastJ=j;drawMsgs(l,f,or);
@@ -2826,8 +2849,8 @@ function openChat(f){if(!f||!SOCB)return;const c=cidOf(f.uid);let lastJ="",myMar
       S.read=S.read||{};S.read[c]=Date.now();if(SOCD&&l.length)SOCD.last[f.uid]=l[l.length-1];save();updBadge()}
     catch(e){$("msgs").innerHTML=`<p class="hint" style="color:#ff9b7a">Не получилось загрузить: ${esc(e&&e.code||e)}</p>`}};
   $("msgs").dataset.c=c;stop();chatT=setInterval(load,4000);load();
-  $("chF").onsubmit=async e=>{e.preventDefault();const t=$("chI").value.trim();if(!t)return;$("chI").value="";
-    const pd=document.createElement("div");pd.className="msg me";pd.textContent=t.slice(0,500);const ps=document.createElement("small");ps.innerHTML='<span class="tk pend" aria-label="отправляется">🕓</span>';pd.append(ps);
+  $("chF").onsubmit=async e=>{e.preventDefault();const t=$("chI").value.trim();if(!t)return;$("chI").value="";document.querySelectorAll(".emp").forEach(x=>x.remove());$("chF").querySelector(".emk").classList.remove("on");
+    const pd=document.createElement("div");pd.className="msg me"+(emoOnly(t)?" emb":"");pd.innerHTML=emo(esc(t.slice(0,500)));const ps=document.createElement("small");ps.innerHTML='<span class="tk pend" aria-label="отправляется">🕓</span>';pd.append(ps);
     const ms=$("msgs");if(ms.querySelector("p.hint"))ms.innerHTML="";ms.append(pd);ms.scrollTop=ms.scrollHeight;
     try{await SOCB.send(c,{from:SOCB.uid,t:Date.now(),text:t.slice(0,500)});lastJ="";load()}catch(err){pd.remove();$("chI").value=t;toastMsg("Не отправилось: "+(err&&err.code||err))}};
   $("chD").onclick=()=>duelStart(f);$("chP").onclick=()=>openFriend(f);$("chX").onclick=()=>{stop();sheetClose();renderProfile()};
@@ -2840,7 +2863,7 @@ function drawMsgs(l,f,or){const el=$("msgs");el.innerHTML="";or=+or||0;
     const me=m.from===SOCB.uid,d=document.createElement("div");d.className="msg"+(me?" me":"");
     if(m.duel&&typeof m.duel==="object"){d.className+=" duelm";const b=document.createElement("b");b.textContent="⚔ Бой питомцев";const s=document.createElement("span");
       const w=m.duel.wu===SOCB.uid;s.textContent=`${m.duel.an||"?"} против ${m.duel.bn||"?"} — победа: ${m.duel.wn||"?"}${w?" 🏆":""}`;d.append(b,s)}
-    else d.textContent=String(m.text||"");
+    else{const tx=String(m.text||"");d.innerHTML=emo(esc(tx));if(emoOnly(tx))d.className+=" emb"}
     const tm=document.createElement("small");tm.textContent=dt.toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"});
     if(me){const k=document.createElement("span"),rd=or>=(+m.t||0);k.className="tk"+(rd?" rd":"");k.textContent=rd?"✓✓":"✓";k.setAttribute("aria-label",rd?"прочитано":"доставлено");tm.append(" ",k)}
     d.append(tm);el.append(d)});
