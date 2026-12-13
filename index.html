@@ -123,6 +123,9 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .wd.lg i{background:var(--chip);color:var(--ink);border:2px dashed var(--ok)}.wd.ms i{background:var(--chip);color:var(--mut);opacity:.55}
 
 .astats .uico{width:20px;height:20px}
+
+.mfig{position:relative;width:100%;max-width:150px;margin:0 auto;aspect-ratio:300/558}.mfig img{width:100%;height:100%;display:block;-webkit-user-drag:none}
+.mfig i{position:absolute;inset:0;background:var(--acc);-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;mix-blend-mode:normal}
 </style>
 </head>
 <body>
@@ -3067,11 +3070,11 @@ const GMF=[["M44,30 Q38,33 32,37 L45,37Z","Спина"],["M32,37 Q22,38 20.5,50 
 const GMB=[["M50,26 Q44,30 32,37 Q40,42 46,44 L50,62Z","Спина"],["M32,37 Q22,38 20.5,50 Q23,56 28,55 Q30,45 36,40Z","Плечи"],["M36,44 Q45,46 49.3,64 L49.3,84 Q42,86 34,78 Q30,60 36,44Z","Спина"],
  ["M20.5,52 Q18,62 19,72 Q23.5,74.5 27,72 Q29.5,62 28,56Z","Трицепс"],["M19,74.5 Q15,88 16,100 Q19.5,102 22,100 Q26,88 27,74.5Z",""],["M39,85 L49.3,86.5 L49.3,97 L40,95Z","Спина"],
  ["M32,96 Q42,94 49.3,100 L49.3,116 Q40,120 33,114 Q30,104 32,96Z","Ноги"],["M33,117 Q42,121 49,119 Q48.5,134 45.5,142 Q38,146 34,142 Q31,128 33,117Z","Ноги"],["M34,152 Q32,162 36,174 Q40,176.5 44,172 Q46.5,160 44.5,152Z","Ноги"],["M36,176 Q37,185 38,189 L42.5,189 Q43.5,183 43.5,175Z",""]];
-function gFig(back,v,mx){
-  const shape=([d,g])=>{const n=g?v[g]||0:0;return `<path d="${d}" fill="var(--chip)"/>${n?`<path d="${d}" fill="var(--acc)" opacity="${(.35+.65*n/mx).toFixed(2)}"/>`:""}`};
-  const half=(back?GMB:GMF).map(shape).join("");
-  const base=`<ellipse cx="50" cy="15" rx="9.5" ry="11.5" fill="var(--chip)"/><path d="M45,25 h10 v8 h-10Z" fill="var(--chip)"/><ellipse cx="18" cy="106" rx="4" ry="6" fill="var(--chip)"/><ellipse cx="82" cy="106" rx="4" ry="6" fill="var(--chip)"/><ellipse cx="40" cy="148" rx="4.5" ry="4" fill="var(--chip)"/><ellipse cx="60" cy="148" rx="4.5" ry="4" fill="var(--chip)"/><ellipse cx="40" cy="193" rx="6" ry="3.2" fill="var(--chip)"/><ellipse cx="60" cy="193" rx="6" ry="3.2" fill="var(--chip)"/>${back?"":`<path d="M41,99 Q50,104 59,99 L55,108 L50,110 L45,108Z" fill="var(--chip)"/>`}`;
-  return `<svg viewBox="8 0 84 200" aria-hidden="true"><g stroke="var(--bg)" stroke-width=".9" stroke-linejoin="round">${base}<g>${half}</g><g transform="translate(100 0) scale(-1 1)">${half}</g></g>${back?`<path d="M50,30 V98" stroke="var(--bg)" stroke-width="1"/>`:""}</svg>`}
+const MMK={f:["ch","sh","bi","tr","fa","ab","ub","la","qu","ad","ca"],b:["sh","tr","fa","ub","la","lb","gl","hm","ca"]};
+function mFig(back,L){const v=back?"b":"f";
+  return `<div class="mfig"><img src="img/mm/${v}.webp" alt="" draggable="false">${MMK[v].map(k=>{const n=L[k]||0;return n>0?`<i style="-webkit-mask-image:url(img/mm/${v}_${k}.webp);mask-image:url(img/mm/${v}_${k}.webp);opacity:${(.4+.6*Math.min(1,n)).toFixed(2)}"></i>`:""}).join("")}</div>`}
+const GMAP={"Грудь":["ch"],"Плечи":["sh"],"Бицепс":["bi","fa"],"Трицепс":["tr","fa"],"Пресс":["ab"],"Спина":["ub","la","lb"],"Ноги":["qu","ad","hm","gl","ca"]};
+function gFig(back,v,mx){const L={};Object.entries(GMAP).forEach(([g,ks])=>{const n=(v[g]||0)/mx;ks.forEach(k=>L[k]=Math.max(L[k]||0,n))});return mFig(back,L)}
 function gHeat(){const t=new Date(),f=new Date(t);f.setDate(t.getDate()-6);const fs=ymd(f),v={};
   const td=ymd(t);gDates().filter(d=>d>=fs&&d<=td).forEach(d=>S.gym[d].ex.forEach(e=>{v[e.g]=(v[e.g]||0)+e.s.filter(x=>gNum(x.r)>0).length}));
   const mx=Math.max(1,...Object.values(v)),miss=Object.keys(GG).filter(g=>g!=="Кардио"&&!v[g]);
@@ -3204,10 +3207,10 @@ function renderTop(){
 /* разделы «Тела» */
 let bTab="prg",yPose="";
 
-function yHeat(){const z=zoneLoad(7),G={"Грудь":z.ch,"Спина":z.ub+z.lb,"Плечи":z.sh,"Бицепс":z.ar,"Трицепс":z.ar,"Пресс":z.co,"Ноги":z.qu+z.hm+z.gl+z.ca+z.hp},mx=Math.max(1,...Object.values(G));
+function yHeat(){const z=zoneLoad(7),zm=Math.max(1,...Object.values(z)),q=k=>(z[k]||0)/zm,YL={ch:q("ch"),sh:q("sh"),bi:q("ar"),tr:q("ar"),fa:q("ar")*.6,ab:q("co"),ub:q("ub"),la:q("ub"),lb:q("lb"),gl:q("gl"),qu:q("qu"),ad:q("hp"),hm:q("hm"),ca:q("ca")},G={"Грудь":z.ch,"Спина":z.ub+z.lb,"Плечи":z.sh,"Бицепс":z.ar,"Трицепс":z.ar,"Пресс":z.co,"Ноги":z.qu+z.hm+z.gl+z.ca+z.hp},mx=Math.max(1,...Object.values(G));
   const rows=Object.keys(ZN).sort((a,b)=>z[b]-z[a]),miss=rows.filter(r=>z[r]<=0).map(r=>ZN[r].toLowerCase());
   return `<div class="gyc"><h3 class="ysh">Мышцы за 7 дней</h3><p class="sub" style="margin:0">Чем ярче, тем больше зона работала. ${miss.length?(miss.length===rows.length?"Пройди тренировку — зоны загорятся.":"Не прорабатывал: "+miss.join(", ")+"."):"Все зоны проработаны — отлично!"}</p>
-   <div class="ghm"><figure>${gFig(false,G,mx)}<figcaption>Спереди</figcaption></figure><figure>${gFig(true,G,mx)}<figcaption>Сзади</figcaption></figure></div>
+   <div class="ghm"><figure>${mFig(false,YL)}<figcaption>Спереди</figcaption></figure><figure>${mFig(true,YL)}<figcaption>Сзади</figcaption></figure></div>
    </div>`}
 function yogaProg(){const el=$("yProg");if(!el)return;
   const ses=(S.ses||[]).filter(x=>x&&x.it&&x.it.length),days=new Set(Object.values(S.done||{}).concat(S.hist||[]));ses.forEach(x=>days.add(x.d));
