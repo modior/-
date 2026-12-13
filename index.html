@@ -94,6 +94,9 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .rxpop button{background:none!important;border:0!important;padding:3px!important;min-height:0!important;border-radius:50%}.rxpop .rxi{width:36px;height:36px;animation:rxPop .3s var(--d) cubic-bezier(.2,1.6,.4,1) both}
 .rxpop button[aria-pressed=true]{background:color-mix(in srgb,var(--acc) 25%,transparent)!important}.rxpop button:active .rxi{transform:scale(1.3)}
 @keyframes rxIn{from{opacity:0;transform:translateY(8px) scale(.9)}}@keyframes rxPop{from{transform:scale(0) translateY(10px)}}
+
+.fdsc{display:inline-flex;gap:4px;margin:0 0 10px;padding:3px;border-radius:99px;background:var(--pan);border:1px solid var(--line)}.fdsc button{min-height:32px;padding:0 14px;border-radius:99px;background:none;font-size:14px;font-weight:700;color:var(--mut)}.fdsc button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+[data-fu]{cursor:pointer}.fdfr{font-style:normal;font-size:11px;font-weight:800;color:var(--ok,#3dbb72);margin-left:4px}
 </style>
 </head>
 <body>
@@ -739,7 +742,7 @@ button:disabled{opacity:.6}
 <div id="cloudNew" hidden style="position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top) + 10px);z-index:45;background:#14291c;border:1px solid #3dbb72;color:#e9f7ee;border-radius:14px;padding:12px;font:600 15px Archivo,system-ui,sans-serif">В облаке есть более свежий прогресс. <a href="#today" onclick="location.reload();return false" style="color:#3dbb72">Загрузить</a></div>
 <nav class="nav" aria-label="Разделы">
   <a href="#today" data-t="today"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5c1.9 2 2.9 4.4 2.9 7s-1 5-2.9 6.5c-1.9-1.5-2.9-3.9-2.9-6.5s1-5 2.9-7z"/><path d="M8.6 9.3C6.5 9.1 4.6 9.7 3 11c.7 3.8 4 6.7 9 7"/><path d="M15.4 9.3c2.1-.2 4 .4 5.6 1.7-.7 3.8-4 6.7-9 7"/><path d="M6 21h12"/></svg>Сегодня</a>
-  <a href="#friends" data-t="friends"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.3"/><path d="M3 19.5a6 6 0 0 1 12 0"/><circle cx="16.8" cy="9.5" r="2.6"/><path d="M15.6 14.2a5 5 0 0 1 5.9 4.8"/></svg>Друзья</a>
+  <a href="#friends" data-t="friends"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.3"/><path d="M3 19.5a6 6 0 0 1 12 0"/><circle cx="16.8" cy="9.5" r="2.6"/><path d="M15.6 14.2a5 5 0 0 1 5.9 4.8"/></svg>Клуб</a>
   <a href="#poses" data-t="poses"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.3" r="2"/><path d="M5 3.5l4.5 5h5L19 3.5"/><path d="M9.5 8.5l.8 5.5h3.4l.8-5.5"/><path d="M10.3 14l-2 7M13.7 14l2 7"/></svg>Тело</a>
   <a href="#arena" data-t="arena"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6M16 16l4 4M19 21l2-2"/><path d="M14.5 6.5L18 3h3v3l-3.5 3.5"/><path d="M5 14l4 4M7 17l-3 3M3 19l2 2"/></svg>Арена</a>
   <a href="#profile" data-t="profile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.3"/><circle cx="12" cy="10" r="3.2"/><path d="M6.3 18.5a7 7 0 0 1 11.4 0"/></svg>Профиль</a>
@@ -868,6 +871,7 @@ if(FB&&FB.initializeApp){
       return{uid,put:d=>c.doc(uid).set(d),get:async u=>{const x=await c.doc(u).get();return x.exists?x.data():null},
        search:async q=>m(await c.orderBy("nl").startAt(q).endAt(q+"\uf8ff").limit(20).get()),
        top:async(f,k)=>m(await c.orderBy(f+"."+k,"desc").limit(50).get()),
+       recent:async()=>m(await c.orderBy("t","desc").limit(80).get()),
        incoming:async u=>m(await c.where("fr","array-contains",u).limit(300).get()),
        send:(cid,msg)=>fs.collection("chats").doc(cid).collection("msgs").add(msg),
        msgs:async cid=>m(await fs.collection("chats").doc(cid).collection("msgs").orderBy("t","desc").limit(80).get()).reverse(),
@@ -2740,18 +2744,22 @@ function evText(e){switch(e.k){
   case"leg":return "Легендарная находка: "+e.nm+" ✨";
   case"st":return "Питомец вырос: "+(e.nm||SPEC[e.sp]&&SPEC[e.sp].n||"")+" — "+(STG[e.st]||"").toLowerCase()+" 🐣";}return""}
 const ago=t=>{const m=Math.floor((Date.now()-t)/6e4);return m<1?"только что":m<60?m+" мин назад":m<1440?Math.floor(m/60)+" ч назад":Math.floor(m/1440)+" дн назад"};
-let fdOpen="",fdN=40,rxOpen="";
+let fdOpen="",fdN=40,rxOpen="",fdAll=1;
 function renderFeed(el){
   const me=cleanPub(myPub());me.mine=1;
-  const ppl=[me,...(SOCD?SOCD.friends:[])],items=[],cms={};
-  ppl.forEach(p=>{(p.ev||[]).forEach(e=>items.push({p,e,key:p.uid+"_"+e.t}));(p.cm||[]).forEach(c=>(cms[c.k]=cms[c.k]||[]).push({p,c}))});
+  const fu=new Set((SOCD?SOCD.friends:[]).map(x=>x.uid)),seen=new Set([me.uid]),ppl=[me];
+  [...(SOCD?SOCD.friends:[]),...(fdAll&&SOCD&&SOCD.pub||[])].forEach(q=>{if(q&&!seen.has(q.uid)){seen.add(q.uid);ppl.push(q)}});
+  const items=[],cms={};
+  ppl.forEach(p=>{(p.ev||[]).forEach(e=>{if(!fdAll||p.mine||fu.has(p.uid)||e.k==="post"||Date.now()-e.t<3*864e5)items.push({p,e,key:p.uid+"_"+e.t})});(p.cm||[]).forEach(c=>(cms[c.k]=cms[c.k]||[]).push({p,c}))});
   items.sort((a,b)=>b.e.t-a.e.t);
-  const comp=`<form class="fdp" id="fdP"><div class="fda">${avSVG(me.av,38)}</div><textarea maxlength="300" rows="1" placeholder="Что нового?" aria-label="Новый пост"></textarea>${EMB}<button aria-label="Опубликовать">➤</button></form>`;
+  const sc=`<div class="fdsc" role="group"><button data-sc="1" aria-pressed="${!!fdAll}">Все</button><button data-sc="0" aria-pressed="${!fdAll}">Друзья</button></div>`;
+  const comp=sc+`<form class="fdp" id="fdP"><div class="fda">${avSVG(me.av,38)}</div><textarea maxlength="300" rows="1" placeholder="Что нового?" aria-label="Новый пост"></textarea>${EMB}<button aria-label="Опубликовать">➤</button></form>`;
   const bindComp=()=>{const f=$("fdP");if(!f)return;const ta=f.querySelector("textarea");ta.oninput=()=>{ta.style.height="auto";ta.style.height=Math.min(140,ta.scrollHeight)+"px"};emoBind(f,ta);
     f.onsubmit=e=>{e.preventDefault();const v=ta.value.trim().replace(/\n{3,}/g,"\n\n");if(!v)return;logEv("post",{x:v.slice(0,300)});renderFeed(el)}};
-  if(!items.length){el.innerHTML=comp+`<p class="sub">Здесь будут тренировки, победы над боссами и находки — твои и друзей. Пройди тренировку или напиши пост, чтобы появилась первая запись.</p>`;bindComp();return}
+  const bindSc=()=>el.querySelectorAll("[data-sc]").forEach(b=>b.onclick=()=>{fdAll=+b.dataset.sc;fdN=40;renderFeed(el)});
+  if(!items.length){bindSc();el.innerHTML=comp+`<p class="sub">Здесь будут тренировки, победы над боссами и находки — твои, друзей и всех участников. Пройди тренировку или напиши пост, чтобы появилась первая запись.</p>`;bindComp();return}
   el.innerHTML=comp+items.slice(0,fdN).map(({p,e,key})=>{const cnt={};ppl.forEach(q=>{const v=q.mine?(S.rx||{})[key]:q.rx&&q.rx[key];if(v)cnt[v]=(cnt[v]||0)+1});const mine=(S.rx||{})[key],cl=(cms[key]||[]).sort((a,b)=>a.c.t-b.c.t),op=fdOpen===key;
-    return `<div class="fdi"><div class="fda">${avSVG(p.av,42)}</div><div class="fdb"><div class="fdh"><b>${p.mine?"Ты":esc(p.name)}</b><span>${ago(e.t)}${p.mine&&e.k==="post"?` <button class="fdx" data-dp="${e.t}" aria-label="Удалить пост">×</button>`:""}</span></div><p class="${e.k==="post"?"fdpost":""}${e.k==="post"&&emoOnly(e.x)?" emb":""}">${emo(esc(evText(e)))}</p>
+    return `<div class="fdi"><div class="fda"${p.mine?"":` data-fu="${esc(p.uid)}" role="button"`}>${avSVG(p.av,42)}</div><div class="fdb"><div class="fdh"><b${p.mine?"":` data-fu="${esc(p.uid)}" role="button"`}>${p.mine?"Ты":esc(p.name)}${!p.mine&&fu.has(p.uid)?' <i class="fdfr">друг</i>':""}</b><span>${ago(e.t)}${p.mine&&e.k==="post"?` <button class="fdx" data-dp="${e.t}" aria-label="Удалить пост">×</button>`:""}</span></div><p class="${e.k==="post"?"fdpost":""}${e.k==="post"&&emoOnly(e.x)?" emb":""}">${emo(esc(evText(e)))}</p>
      <div class="fdr">${RXE.map((r,ri)=>cnt[r]?`<button class="rxb" data-rx="${r}" data-k="${key}" aria-pressed="${mine===r}" aria-label="${RXN[ri]}">${rxI(r)}<i>${cnt[r]}</i></button>`:"").join("")}<span class="rxw"><button class="rxp" data-rxp="${key}" aria-pressed="${rxOpen===key}" aria-label="Реакция">${`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="12.5" r="7.5"/><path d="M8.3 14.6c1.5 1.5 3.9 1.5 5.4 0M8.6 10.6h.01M13.4 10.6h.01M19 2.5v5M16.5 5h5"/></svg>`}</button>${rxOpen===key?`<span class="rxpop" role="menu">${RXE.map((r,ri)=>`<button data-rx="${r}" data-k="${key}" aria-pressed="${mine===r}" aria-label="${RXN[ri]}" role="menuitem" style="--d:${ri*35}ms">${rxI(r)}</button>`).join("")}</span>`:""}</span><button data-cm="${key}" aria-pressed="${op}">💬${cl.length?` <i>${cl.length}</i>`:""}</button></div>
      ${cl.length&&!op?`<div class="fdc1"><b>${cl[cl.length-1].p.mine?"Ты":esc(cl[cl.length-1].p.name)}:</b> ${emo(esc(cl[cl.length-1].c.x))}${cl.length>1?` <span>· ещё ${cl.length-1}</span>`:""}</div>`:""}
      ${op?`<div class="fdcs">${cl.map(({p:q,c})=>`<div class="fdc"><span class="fdca">${avSVG(q.av,24)}</span><div><b>${q.mine?"Ты":esc(q.name)}</b> <small>${ago(c.t)}</small>${q.mine?` <button class="fdx" data-del="${c.t}" aria-label="Удалить">×</button>`:""}<p${emoOnly(c.x)?' class="emb"':""}>${emo(esc(c.x))}</p></div></div>`).join("")||`<p class="sub" style="margin:0">Комментариев пока нет</p>`}
@@ -2760,6 +2768,7 @@ function renderFeed(el){
   if(rxOpen){const cl=ev=>{if(!ev.target.closest(".rxw")){document.removeEventListener("pointerdown",cl,true);if(rxOpen){rxOpen="";renderFeed(el)}}};setTimeout(()=>document.addEventListener("pointerdown",cl,true))}
   el.querySelectorAll("[data-rx]").forEach(b=>b.onclick=()=>{rxOpen="";S.rx=S.rx||{};const k=b.dataset.k;if(S.rx[k]===b.dataset.rx)delete S.rx[k];else S.rx[k]=b.dataset.rx;save();renderFeed(el)});
   el.querySelectorAll("[data-cm],.fdc1").forEach(b=>b.onclick=()=>{const k=b.dataset.cm||b.closest(".fdb").querySelector("[data-cm]").dataset.cm;fdOpen=fdOpen===k?"":k;renderFeed(el);const i=el.querySelector(".fdf input");if(i)i.focus()});
+  bindSc();el.querySelectorAll("[data-fu]").forEach(b=>b.onclick=()=>{const q=ppl.find(x=>x.uid===b.dataset.fu);if(q)openFriend(q)});
   if($("fdMore"))$("fdMore").onclick=()=>{fdN+=40;renderFeed(el)};
   bindComp();el.querySelectorAll("[data-dp]").forEach(b=>b.onclick=()=>{if(!confirm("Удалить пост?"))return;S.ev=(S.ev||[]).filter(x=>!(x.k==="post"&&x.t===+b.dataset.dp));save();renderFeed(el)});
   el.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{S.cm=(S.cm||[]).filter(c=>c.t!==+b.dataset.del);save();renderFeed(el)});
@@ -2771,7 +2780,8 @@ function loadSoc(){if(!SOCB)return Promise.resolve();if(socLoading)return socLoa
     const friends=inc.filter(x=>my.includes(x.uid)),reqs=inc.filter(x=>!my.includes(x.uid)&&!(S.frHide||[]).includes(x.uid));
     const out=(await Promise.all(my.filter(u=>!incU.has(u)).map(u=>SOCB.get(u).catch(()=>null)))).map(cleanPub).filter(Boolean);
     const last={};await Promise.all(friends.map(async f=>{try{last[f.uid]=await SOCB.last(cidOf(f.uid))}catch(e){}}));
-    SOCD={friends,reqs,out,last};socErr="";
+    let pub=[];try{pub=(await SOCB.recent()).map(cleanPub).filter(x=>x&&x.uid&&x.uid!==SOCB.uid)}catch(e){}
+    SOCD={friends,reqs,out,last,pub};socErr="";
   }catch(e){socErr=e&&e.code||String(e);SOCD=SOCD||{friends:[],reqs:[],out:[],last:{}}}
   socLoading=null;updBadge()})();return socLoading}
 function addFr(u){S.fr=S.fr||[];if(!S.fr.includes(u))S.fr.push(u);S.frHide=(S.frHide||[]).filter(x=>x!==u);save();pubSoon()}
@@ -2784,7 +2794,7 @@ function frAction(u,rel){if(rel==="friend"||rel==="out"){delFr(u)}else addFr(u);
   updBadge()}
 const relBtn={none:"Добавить",out:"Заявка отправлена",in:"Принять",friend:"Друг"};
 const uRow=(d,mode)=>{const rel=relOf(d.uid),m=SOCD&&SOCD.last[d.uid],un=rel==="friend"&&unread(d);
-  return `<div class="urow"><button class="uopen" data-u="${esc(d.uid)}">${avSVG(d.av,44)}<span><b>${esc(d.name)}${un?'<i class="udot"></i>':""}</b><small>${rel==="friend"&&m?esc(m.duel?"⚔ Бой питомцев":(m.from===SOCB.uid?"Ты: ":"")+String(m.text||"").slice(0,40)):"Уровень "+d.lvl+" · мир "+d.world}</small></span></button>
+  return `<div class="urow"><button class="uopen" data-u="${esc(d.uid)}">${avSVG(d.av,44)}<span><b>${esc(d.name)}${un?'<i class="udot"></i>':""}</b><small>${rel==="friend"&&m?emo(esc(m.duel?"⚔ Бой питомцев":(m.from===SOCB.uid?"Ты: ":"")+String(m.text||"").slice(0,40))):"Уровень "+d.lvl+" · мир "+d.world}</small></span></button>
    ${rel==="friend"?`<button class="ufol chatb" data-c="${esc(d.uid)}" aria-label="Написать ${esc(d.name)}">Чат</button>`:rel==="in"?`<span class="ubtns"><button class="ufol" data-f="${esc(d.uid)}">Принять</button><button class="ufol on" data-h="${esc(d.uid)}" aria-label="Отклонить">×</button></span>`:`<button class="ufol${rel==="out"?" on":""}" data-f="${esc(d.uid)}">${relBtn[rel]}</button>`}</div>`};
 function bindRows(root,l,after){
   const find=u=>l.find(x=>x.uid===u);
@@ -2810,7 +2820,7 @@ function renderFriends(){
   const el=$("friends");if(!el)return;if(frTab!=="feed")frTab="fr";
   const lists=SOCD?{fr:SOCD.friends,req:SOCD.reqs,out:SOCD.out}:null,nreq=lists?lists.req.length:0;
   const sec=(id,title,arr,empty)=>`<h3 class="lh frh">${title}${arr.length?" · "+arr.length:""}</h3><div class="ulist" id="${id}">${arr.length?arr.map(d=>uRow(d)).join(""):`<p class="sub frempty">${empty}</p>`}</div>`;
-  el.innerHTML=`<h2 class="ph">Друзья</h2>
+  el.innerHTML=`<h2 class="ph">Клуб</h2>
    ${SOCB?`${myName()?"":`<div class="nosoc"><b>Укажи своё имя</b><p>По нему друзья найдут тебя.</p><button id="frNm">Указать имя</button></div>`}
     <div class="ftabs" id="frTabs" role="group" style="grid-template-columns:repeat(2,minmax(0,1fr))"><button data-t="feed" aria-pressed="${frTab==="feed"}">Лента</button><button data-t="fr" aria-pressed="${frTab==="fr"}">Друзья${lists?" · "+lists.fr.length:""}${nreq?` <i class="cnt">${nreq}</i>`:""}</button></div>
     ${frTab==="feed"?`<div id="feedx"></div>`:`
@@ -2912,7 +2922,7 @@ function mkSocClaude(db,id){const col=db.collection("profiles");
   const mc=c=>db.collection("chats/"+c+"/msgs");
   const msgs=async c=>arr(await mc(c).limit(500).get()).sort((a,b)=>a.t-b.t).slice(-80);
   return{uid:id,put:d=>col.doc(id).set(d),get:async u=>{const s=await col.doc(u).get();return s&&s.exists?s.data():null},
-   search:async q=>(await all()).filter(d=>String(d.nl||"").includes(q)),top:async(f,k)=>(await all()).filter(d=>d[f]&&+d[f][k]>0).sort((a,b)=>b[f][k]-a[f][k]).slice(0,50),incoming:async u=>(await all()).filter(d=>(d.fr||[]).includes(u)),
+   search:async q=>(await all()).filter(d=>String(d.nl||"").includes(q)),top:async(f,k)=>(await all()).filter(d=>d[f]&&+d[f][k]>0).sort((a,b)=>b[f][k]-a[f][k]).slice(0,50),incoming:async u=>(await all()).filter(d=>(d.fr||[]).includes(u)),recent:async()=>(await all()).sort((a,b)=>(b.t||0)-(a.t||0)).slice(0,80),
    send:(c,m)=>mc(c).doc(Date.now().toString(36)+Math.random().toString(36).slice(2,6)).set(m),markRead:(c,t)=>db.collection("chats/"+c+"/read").doc(id).set({t}),readOf:async(c,u)=>{const s=await db.collection("chats/"+c+"/read").doc(u).get();return s&&s.exists?+(s.data().t)||0:0},msgs,last:async c=>(await msgs(c)).slice(-1)[0]||null}}
 setInterval(()=>{if(SOCB&&!document.hidden&&!socLoading)loadSoc().then(()=>{if((($("t-profile")&&$("t-profile").classList.contains("on"))||($("t-friends")&&$("t-friends").classList.contains("on")))&&!$("sh").classList.contains("on"))renderProfile()})},60000);
 setTimeout(()=>{if(SOCB)loadSoc()},4000);
