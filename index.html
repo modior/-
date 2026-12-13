@@ -155,6 +155,8 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .bres{color:#f3eee6!important}.bres h2,.bres b{color:#f3eee6!important}.bres .hint,.bres p{color:#cfc6ba!important}
 
 .qc .th .qeye{width:100%;height:100%;object-fit:contain;display:block;padding:6px 2px;box-sizing:border-box}
+
+.tbart.tbdead{display:grid;place-items:center}.tbart.tbdead img{width:100%;height:100%;object-fit:contain;animation:tbKO .6s cubic-bezier(.2,1.4,.4,1) both}@keyframes tbKO{from{transform:scale(.6) rotate(-8deg);opacity:0}}.tbko{color:#3dbb72!important;font-weight:800}
 </style>
 </head>
 <body>
@@ -2625,7 +2627,7 @@ function tbTeam(){const me={uid:"me",name:myName()||"Ты",av:S.av,dmg:tbState()
 function renderTB(){
   const el=$("tbc");if(!el)return;const t=tbState(),B=TBOSS[wkIdx()%TBOSS.length],T=tbTeam(),left=Math.max(0,T.hp-T.sum),dead=left<=0;
   const ends=new Date(wkKey()+"T00:00:00");ends.setDate(ends.getDate()+7);const dl=Math.max(1,Math.ceil((ends-Date.now())/864e5));
-  el.innerHTML=`<div class="tbh"><div class="tbart">${enemyHTML(B[0],B[2],true)}</div><div class="tbi"><span class="tbk">Командный босс недели</span><b>${B[1]}</b><span>${dead?"Повержен!":"Осталось "+dl+" дн."}</span></div></div>
+  el.innerHTML=`<div class="tbh"><div class="tbart${dead?" tbdead":""}">${dead?`<img src="img/${B[0]}_dead.webp" alt="${B[1]} повержен">`:enemyHTML(B[0],B[2],true)}</div><div class="tbi"><span class="tbk">Командный босс недели</span><b>${B[1]}</b><span${dead?' class="tbko"':""}>${dead?uI("skull")+" Повержен!":"Осталось "+dl+" дн."}</span></div></div>
    <div class="hpb tbbar"><i style="width:${Math.min(100,(left/T.hp)*100)}%;background:#e5484d"></i></div><small class="tbhp">${dead?"Здоровье: 0":"Здоровье: "+left+" из "+T.hp}</small>
    <p class="sub tbs">Каждая тренировка бьёт его. Бьёте вместе с друзьями.</p>
    <div class="tbteam">${T.team.slice(0,8).map(x=>`<div>${avSVG(x.av,30)}<span>${esc(x.name)}</span><b>${x.dmg}</b></div>`).join("")}</div>
