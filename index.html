@@ -97,6 +97,8 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 
 .fdsc{display:inline-flex;gap:4px;margin:0 0 10px;padding:3px;border-radius:99px;background:var(--pan);border:1px solid var(--line)}.fdsc button{min-height:32px;padding:0 14px;border-radius:99px;background:none;font-size:14px;font-weight:700;color:var(--mut)}.fdsc button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 [data-fu]{cursor:pointer}.fdfr{font-style:normal;font-size:11px;font-weight:800;color:var(--ok,#3dbb72);margin-left:4px}
+
+#pfig .pim{transform-box:fill-box;transform-origin:50% 100%;animation:pimB 5s ease-in-out infinite}@keyframes pimB{50%{transform:scale(1.015)}}
 </style>
 </head>
 <body>
@@ -985,7 +987,9 @@ function fig(a){
    `<g class="sn">${cap(px,py,cx,cy,8.6,9.6,"bn")}${cap(cx,cy,nx,ny,9.6,10.4,"bn")}${leg(k1x,k1y,f1x,f1y,"bn")}${cap(nx,ny,nx+hdx/hl*6,ny+hdy/hl*6,4.4,4.4,"bn")}${arm(e1x,e1y,a1x,a1y,"bn")}<circle class="bn" cx="${hx}" cy="${hy}" r="10.5"/></g>`;
 }
 const frames=id=>F[id].map(s=>pts(num(s)));
-const art=(id,a)=>fig(a);
+const PIMG={breath:[405,456],catcow:[514,405],child:[547,188],dog:[533,362],lunge:[438,594],runner:[522,376],squat:[344,464],pigeon:[529,270],twist:[526,308],plank:[583,325],cobra:[697,295],chair:[307,667],war2:[646,555],tri:[486,661],tree:[269,756],fold:[328,426],bridge:[596,260],boat:[490,380],locust:[660,215],thread:[500,290]};
+function pimg(id){let [w,h]=PIMG[id],k=124/620;if(w*k>192)k=192/w;if(h*k>126)k=126/h;w*=k;h*=k;return `<line class="gr" x1="6" y1="132" x2="194" y2="132"/><image class="pim" href="img/pose/${id}.webp" x="${(100-w/2).toFixed(1)}" y="${(131-h).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}"/>`}
+const art=(id,a)=>PIMG[id]?pimg(id):fig(a);
 const nm=id=>P[id]?P[id][0]:SX[id].n;
 const svgOf=(id,a)=>`<svg viewBox="0 0 200 140" role="img" aria-label="${nm(id)}">${art(id,a||frames(id)[0])}</svg>`;
 const SX={
@@ -1386,7 +1390,7 @@ function hold(){prep=false;left=day.steps[idx].s;beep(880,.25);draw();say(day.st
 let shown="",raf;
 function animate(id){
   cancelAnimationFrame(raf);const fr=frames(id),el=$("pfig");if(!el)return;
-  el.innerHTML=svgOf(id);if(fr.length<2)return;
+  el.innerHTML=svgOf(id);if(fr.length<2||PIMG[id])return;
   const per=id==="sava"||id==="breath"?5000:3200;
   const loop=t=>{const k=(1-Math.cos(t/per*2*Math.PI))/2,a=fr[0].map((v,i)=>v+(fr[1][i]-v)*k);
     const s=el.querySelector("svg");if(s)s.innerHTML=art(id,a);raf=requestAnimationFrame(loop)};
