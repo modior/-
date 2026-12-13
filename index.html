@@ -153,6 +153,8 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .ey-ebrow .emd{animation:emBr 2.4s ease-in-out infinite}.ey-ebrow .emd:nth-of-type(odd){animation-name:emBl}@keyframes emBl{0%,100%{transform:translateX(30px)}50%{transform:translateX(-10px)}}@keyframes emBr{0%,100%{transform:translateX(-30px)}50%{transform:translateX(10px)}}
 
 .bres{color:#f3eee6!important}.bres h2,.bres b{color:#f3eee6!important}.bres .hint,.bres p{color:#cfc6ba!important}
+
+.qc .th .qeye{width:100%;height:100%;object-fit:contain;display:block;padding:6px 2px;box-sizing:border-box}
 </style>
 </head>
 <body>
@@ -1803,7 +1805,7 @@ const QE={key:"eyes",title:"Гимнастика для глаз",quick:true,eye
 QE.steps=QE.ids.map(id=>({id,n:EYE[id][0],c:EYE[id][1],s:EYE[id][2]}));QE.min=Math.round(QE.steps.reduce((a,x)=>a+x.s+5,0)/60);
 QW.push(QE);
 
-$("qg").innerHTML=QW.map((q,i)=>`<button class="qc" data-q="${i}"><div class="th">${svgOf(q.ids[Math.min(1,q.ids.length-1)])}</div><b>${q.title}</b><span>≈ ${q.min} мин</span></button>`).join("");
+$("qg").innerHTML=QW.map((q,i)=>`<button class="qc" data-q="${i}"><div class="th">${q.eye?`<img class="qeye" src="img/ui/eyes_card.webp" alt="">`:svgOf(q.ids[Math.min(1,q.ids.length-1)])}</div><b>${q.title}</b><span>≈ ${q.min} мин</span></button>`).join("");
 $("qg").onclick=e=>{const b=e.target.closest(".qc");if(b)start(QW[+b.dataset.q])};
 
 /* ---- карта тела ---- */
