@@ -126,6 +126,8 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 
 .mfig{position:relative;width:100%;max-width:150px;margin:0 auto;aspect-ratio:300/558}.mfig img{width:100%;height:100%;display:block;-webkit-user-drag:none}
 .mfig i{position:absolute;inset:0;background:var(--acc);-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;mix-blend-mode:normal}
+
+.uii{width:1.3em;height:1.3em;vertical-align:-.28em;object-fit:contain;display:inline-block}.atbig2 .uii{width:30px;height:30px;vertical-align:middle}[data-cm] .uii{width:22px;height:22px}
 </style>
 </head>
 <body>
@@ -2042,7 +2044,7 @@ function celebrate(st){
 function openPet(){
   const p=S.pet,st=petStage(),C=SPEC[p.sp];
   sheet(`<div class="cel">${petSVG(p,st,petMood(),"big")}</div><h2>${st?p.name||C.n:"Загадочное яйцо"}</h2><p class="hint">${st?C.n+" · "+STG[st]+". "+C.lore:"Пройди первую тренировку — и узнаешь, кто внутри."}</p>
-   <h3 class="lh" style="margin-top:6px">Фон</h3><div class="pbgpick">${[null,...PBGS].map(b=>`<button data-pb="${b||""}" aria-pressed="${(p.bgv||null)===b}" aria-label="${b?PBGI[b].n:"Без картинки"}" class="${b&&!bgHas(b)?"lk":""}">${b?`<img src="img/pbg/${b}_s.webp" alt="">${bgHas(b)?"":PBGI[b].p?`<em>${coinIco}${PBGI[b].p}</em>`:`<em>🔒 Босс ${PBGI[b].w}</em>`}`:`<span style="background:linear-gradient(${mixc(C.c,"#20242c",.72)},${mixc(C.c,"#0e0f12",.86)})"></span>`}</button>`).join("")}</div>
+   <h3 class="lh" style="margin-top:6px">Фон</h3><div class="pbgpick">${[null,...PBGS].map(b=>`<button data-pb="${b||""}" aria-pressed="${(p.bgv||null)===b}" aria-label="${b?PBGI[b].n:"Без картинки"}" class="${b&&!bgHas(b)?"lk":""}">${b?`<img src="img/pbg/${b}_s.webp" alt="">${bgHas(b)?"":PBGI[b].p?`<em>${coinIco}${PBGI[b].p}</em>`:`<em>${uI("lock")} Босс ${PBGI[b].w}</em>`}`:`<span style="background:linear-gradient(${mixc(C.c,"#20242c",.72)},${mixc(C.c,"#0e0f12",.86)})"></span>`}</button>`).join("")}</div>
    ${st?`<div class="stg">${STG.map((s,i)=>`<span class="${i<=st?"on":""}">${s}</span>`).join("")}</div><button class="go" id="ren" style="background:#2a2724">Переименовать</button>${GYM()&&st>=4?`<button class="go" id="newEgg">В коллекцию и новое яйцо</button>`:""}`:""}<button class="go" id="pOk">Закрыть</button>`);
   if($("ren"))$("ren").onclick=()=>{sheet(`<h2>Новое имя</h2><label class="nmf">Имя<input id="pnm" maxlength="16" value="${p.name||""}"></label><button class="go" id="pnmOk">Сохранить</button>`);$("pnmOk").onclick=()=>{const v=$("pnm").value.trim().slice(0,16);if(v)p.name=v;save();sheetClose()}};
   if($("newEgg"))$("newEgg").onclick=()=>{archivePet();save();sheetClose();pickEgg()};
@@ -2059,7 +2061,7 @@ function openShop(tab){
   sheet(`<div class="shoph"><h2>Магазин</h2><b class="coins">${coinIco} ${S.coins}</b></div>
    <div class="cel sm">${petSVG(p,st,"happy","big")}</div>
    <div class="stabs">${Object.entries(SLOTN).map(([k,n])=>`<button data-s="${k}" aria-pressed="${k===slot}">${n}</button>`).join("")}</div>
-   ${lockC?`<div class="clock"><b>🔒 Одежда — со стадии «Взрослый»</b><span>Одежду можно покупать и носить только взрослому питомцу и легенде. ${esc(petNext())}. Фоны доступны уже сейчас.</span></div>`:""}
+   ${lockC?`<div class="clock"><b>${uI("lock")} Одежда — со стадии «Взрослый»</b><span>Одежду можно покупать и носить только взрослому питомцу и легенде. ${esc(petNext())}. Фоны доступны уже сейчас.</span></div>`:""}
    <div class="items${lockC?" locked":""}">${ITEMS.filter(i=>i.slot===slot).map(i=>{const own=S.own.includes(i.id),on=(p.eq||{})[i.slot]===i.id;
      return `<button class="itm${on?" on":""}" data-i="${i.id}"><svg viewBox="${thumbVB[i.slot]}">${IT[i.id]}</svg><b>${i.n}</b><span>${on?"надето":own?"надеть":coinIco+" "+i.p}</span></button>`}).join("")}</div>
    <p class="hint">Монеты: +10 за тренировку, +10 за силовую, +5 за короткую и за замер. Вещи остаются у тебя и подходят любому питомцу.</p>
@@ -2102,7 +2104,7 @@ const eLeft=()=>G.energy>=EMAX?0:Math.max(0,36e5-(Date.now()-G.eT));
 try{eTick()}catch(e){}
 setInterval(()=>{if(document.hidden)return;const a=eTick();const t=$("t-arena");if(t&&t.classList.contains("on")&&!$("sh").classList.contains("on")&&!(typeof BT!=="undefined"&&BT)){const e=$("enT");if(a)renderArena();else if(e)e.textContent=eTxt()}},30000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)try{eTick()}catch(e){}});
-if(!S.gift1){S.gift1=1;G.energy=(G.energy||0)+5;try{save()}catch(e){}setTimeout(()=>{try{toastMsg("🎁 Подарок: +5 энергии для боёв!")}catch(e){}},3500)}
+if(!S.gift1){S.gift1=1;G.energy=(G.energy||0)+5;try{save()}catch(e){}setTimeout(()=>{try{toastMsg(uI("gift")+" Подарок: +5 энергии для боёв!",1)}catch(e){}},3500)}
 const eTxt=()=>G.energy>=EMAX?"энергия полная":"+1 через "+Math.ceil(eLeft()/6e4)+" мин";
 const RAR=[{n:"Обычный",c:"#a8a29a",m:1},{n:"Редкий",c:"#4b8ef0",m:1.6},{n:"Эпический",c:"#a35cf0",m:2.4},{n:"Легендарный",c:"#f2b13e",m:3.5}];
 const GT={weapon:{n:"Оружие",st:"урон",names:["Деревянный меч","Бронзовая секира","Стальной клинок","Ледяное копьё","Звёздный меч"],leg:["Коготь Самрука","Клинок Тэнгри","Жало Мантикоры"]},
@@ -2273,7 +2275,7 @@ function renderArena(){try{eTick()}catch(e){}
    <div class="tbc" id="tbc"></div>
    ${G.chests?`<button class="go chestb" id="openCh">Открыть сундук · ${G.chests}</button>`:""}${G.mini?`<button class="go chestb minib" id="openMini">Мини-сундук · ${G.mini}</button>`:""}
    <div class="agc"><div class="agt"><div class="apet2">${p?petSVG(p,st,"happy"):""}</div><div class="ainfo"><b>${p?(st?p.name||SPEC[p.sp].n:"Яйцо"):"Нет питомца"}</b>
-     <div class="astats"><span>${ICO.hp}${ps.hp}</span><span>${ICO.atk}${ps.atk}</span><span>${ICO.def}${ps.def}</span></div>${p&&st?`<button class="skl2" id="skI">✦ ${esc(SKILL[p.sp].n)}</button>`:""}</div></div>
+     <div class="astats"><span>${ICO.hp}${ps.hp}</span><span>${ICO.atk}${ps.atk}</span><span>${ICO.def}${ps.def}</span></div>${p&&st?`<button class="skl2" id="skI">${uI("star")} ${esc(SKILL[p.sp].n)}</button>`:""}</div></div>
     <div class="slr">${eqS("weapon")}${eqS("armor")}${eqS("amulet")}<i></i>${eqS("art1")}${eqS("art2")}</div>
     <div class="abtn" style="margin-top:8px"><button id="gShop">Кузница</button><button id="gInv">Инвентарь · ${G.gear.length}</button></div></div>
    <h3 class="lh">Мир ${w}: ${W.n}</h3>
@@ -2282,11 +2284,11 @@ function renderArena(){try{eTick()}catch(e){}
     ${nodes.map(([x,y],i)=>{const done=i<prog,lk=i===prog&&lockLeft()&&G.lock.w===w&&G.lock.i===i,cur=i===prog&&!lk,boss=i===5,r=boss?20:14;
       return `<g class="node${cur?" cur":""}" data-n="${i}" style="cursor:${done||cur?"pointer":"default"}"><circle cx="${x}" cy="${y}" r="${r+4}" fill="#000" opacity=".25"/><circle cx="${x}" cy="${y}" r="${r}" fill="${done?"#3dbb72":cur?"#ef6a3c":lk?"#8a3a3a":"#5a544c"}" stroke="#fff" stroke-width="2.5"/>
        ${boss?`<path d="M${x-9},${y+4} L${x-9},${y-6} L${x-4},${y-1} L${x},${y-8} L${x+4},${y-1} L${x+9},${y-6} L${x+9},${y+4}Z" fill="#fff"/>`:done?`<path d="M${x-6},${y} l4,4 l8,-8" stroke="#fff" stroke-width="3" fill="none"/>`:`<text x="${x}" y="${y+5}" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">${i+1}</text>`}</g>`}).join("")}</svg></div>
-   <p class="sub">${prog>=6?"Мир пройден! Можно переигрывать бои за монеты.":lockLeft()&&G.lock.w===w&&G.lock.i===prog?`🔒 ${esc(G.lock.name)}: реванш через ${Math.ceil(lockLeft()/60000)} мин или после короткой тренировки.`:`Следующий бой: ${prog===5?"БОСС — "+W.boss[1]:W.en[prog][1]}. Нажми на оранжевую точку.`}</p>
-   <button class="lbrow" id="lbOpen"><span class="atbig2">🏆</span><span><b>Рейтинг игроков</b><small>У тебя ${myLb} очк. за ${lbPer==="w"?"неделю":"месяц"}</small></span><i>›</i></button>`;
+   <p class="sub">${prog>=6?"Мир пройден! Можно переигрывать бои за монеты.":lockLeft()&&G.lock.w===w&&G.lock.i===prog?`${uI("lock")} ${esc(G.lock.name)}: реванш через ${Math.ceil(lockLeft()/60000)} мин или после короткой тренировки.`:`Следующий бой: ${prog===5?"БОСС — "+W.boss[1]:W.en[prog][1]}. Нажми на оранжевую точку.`}</p>
+   <button class="lbrow" id="lbOpen"><span class="atbig2">${uI("trophy")}</span><span><b>Рейтинг игроков</b><small>У тебя ${myLb} очк. за ${lbPer==="w"?"неделю":"месяц"}</small></span><i>›</i></button>`;
   renderTB();if($("lbx"))renderLB();
   $("arHelp").onclick=()=>{sheet(`<h2>Как работает Арена</h2><p class="hint"><b>Уровень питомца</b> растёт от тренировок: +10 очков за тренировку из программы, +5 за силовую, +4 за короткую.</p><p class="hint"><b>Энергия</b> ${ICO.en} для боёв прибавляется сама — по 1 каждый час, до ${EMAX}. Тренировки дают больше: +3 за тренировку из программы, +1 за силовую и короткую.</p><p class="hint"><b>Карта:</b> побеждай врагов по порядку, в конце мира — босс. После победы над боссом открывается следующий мир.</p><p class="hint"><b>Сундуки</b> выпадают с боссов, мини-сундуки — после тренировок. Открывай их во вкладке «Снаряжение».</p><p class="hint"><b>Босс недели</b> — общий для тебя и друзей: каждая тренировка бьёт его.</p><button class="go" id="ahOk">Понятно</button>`);$("ahOk").onclick=sheetClose};
-  if($("skI"))$("skI").onclick=()=>{sheet(`<h2>✦ ${esc(SKILL[p.sp].n)}</h2><p class="hint">${SKILL[p.sp].d}${st>=4?" (+20% на взрослой стадии)":""}</p><p class="hint">Навык можно использовать в бою раз в несколько ходов.</p><button class="go" id="skOk">Понятно</button>`);$("skOk").onclick=sheetClose};
+  if($("skI"))$("skI").onclick=()=>{sheet(`<h2>${uI("star")} ${esc(SKILL[p.sp].n)}</h2><p class="hint">${SKILL[p.sp].d}${st>=4?" (+20% на взрослой стадии)":""}</p><p class="hint">Навык можно использовать в бою раз в несколько ходов.</p><button class="go" id="skOk">Понятно</button>`);$("skOk").onclick=sheetClose};
   $("lbOpen").onclick=()=>{sheet(`<h2>Рейтинг игроков</h2>${SOCB?(myName()?`<div id="lbx"></div>`:`<p class="hint">Укажи имя в «Профиле», чтобы попасть в рейтинг.</p>`):`<p class="hint">${typeof window.firebase!=="undefined"?"Войди в аккаунт, чтобы соревноваться в рейтинге недели и месяца.":"Рейтинг работает в версии на сайте с аккаунтом."}</p>`}<button class="go" id="lbX" style="background:#2a2724">Закрыть</button>`);if($("lbx"))renderLB();$("lbX").onclick=()=>{sheetClose();renderArena()}};
   if($("openCh"))$("openCh").onclick=()=>openChest();if($("openMini"))$("openMini").onclick=()=>openMini();
   $("gShop").onclick=()=>openForge();$("gInv").onclick=()=>openInv();
@@ -2501,7 +2503,7 @@ const SKI={dragon:"flame",phoenix:"flame",griffin:"dive",tulpar:"hoof",kitsune:"
 const bIco=(k,c)=>`<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="${c||"currentColor"}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${BI[k]}</svg>`;
 function hudHTML(side,name,sub,face){return `<div class="hud1 ${side}"><div class="hface">${face}</div><div class="hmain"><div class="hn"><b>${name}</b><span class="hst" id="hs${side}"></span></div><div class="hbar"><i class="hlag" id="hl${side}"></i><i class="hfill" id="hf${side}"></i></div><div class="hnum"><span id="hn${side}"></span><small>${sub}</small></div></div></div>`}
 function hudSet(side,x){const f=$("hf"+side);if(!f)return;const pc=Math.max(0,x.cur/x.hp*100);f.style.width=pc+"%";$("hl"+side).style.width=pc+"%";f.classList.toggle("low",pc<30);
-  $("hn"+side).textContent=Math.max(0,x.cur)+" / "+x.hp;$("hs"+side).innerHTML=(x.poison?'<em title="Яд">☠</em>':"")+(x.stun?'<em title="Оглушён">💫</em>':"")+(x.shield?'<em title="Иллюзия">✨</em>':"")}
+  $("hn"+side).textContent=Math.max(0,x.cur)+" / "+x.hp;$("hs"+side).innerHTML=(x.poison?'<em title="Яд">'+uI("skull")+'</em>':"")+(x.stun?'<em title="Оглушён">💫</em>':"")+(x.shield?'<em title="Иллюзия">✨</em>':"")}
 function arenaHTML(top,P,E){return `<div class="btop">${top}</div><div class="hud">${P}<div class="hvs">VS</div>${E}</div>
     <div class="scene"><div class="fighter" id="fP"><div class="fsvg"><div class="f3">${P.fig}</div></div><div class="dmg" id="dP"></div></div>
      <div class="fighter" id="fE"><div class="fsvg"><div class="f3${E.fl?" fl":""}">${E.fig}</div></div><div class="dmg" id="dE"></div></div></div>
@@ -2591,7 +2593,7 @@ function dailyCheck(){
   $("dlyOk").onclick=()=>{S.daily={d:td,n};S.coins+=DAILY[n-1][0];G.potions+=DAILY[n-1][1];save();sheetClose();toastMsg("+"+DAILY[n-1][0]+" монет");render()};
 }
 
-function toastMsg(t){const e=$("toast");e.textContent=t;e.classList.add("on");setTimeout(()=>e.classList.remove("on"),2600)}
+function toastMsg(t,h){const e=$("toast");if(h)e.innerHTML=t;else e.textContent=t;e.classList.add("on");setTimeout(()=>e.classList.remove("on"),2600)}
 
 /* ================= ПРОФИЛЬ, АВАТАР, ДРУЗЬЯ, ЧАТ ================= */
 const esc=x=>String(x==null?"":x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
@@ -2744,7 +2746,7 @@ function cleanPub(d){if(!d||typeof d!=="object")return null;const o={uid:String(
 function profCard(d,short){
   const sl=t=>{const it=d.gear.find(x=>x.t===t);return `<div class="slot" style="--rc:${it?RAR[it.r].c:"#3a3632"}">${it?itemIcon(it,40):`<svg viewBox="0 0 40 40" width="40" height="40"><rect width="40" height="40" rx="10" fill="#2a2724"/></svg>`}<b>${it?esc(gearName(it)):GT[t].n}</b><span style="color:${it?RAR[it.r].c:"var(--mut)"}">${it?RAR[it.r].n+" · +"+it.v:"пусто"}</span></div>`};
   return `<div class="pcard"><div class="ppet">${d.pet?petSVG(d.pet,d.pet.stage,"happy"):""}</div><div class="pinf"><b>${d.pet?esc(d.pet.stage?d.pet.name||SPEC[d.pet.sp].n:"Яйцо"):"Нет питомца"}</b><span>${d.pet?SPEC[d.pet.sp].n:""}</span>
-    <div class="astats"><span>${ICO.hp}${d.st.hp}</span><span>${ICO.atk}${d.st.atk}</span><span>${ICO.def}${d.st.def}</span></div>${d.pet&&d.pet.stage?`<small class="skl">✦ ${esc(SKILL[d.pet.sp].n)}</small>`:""}</div></div>${short?"":`
+    <div class="astats"><span>${ICO.hp}${d.st.hp}</span><span>${ICO.atk}${d.st.atk}</span><span>${ICO.def}${d.st.def}</span></div>${d.pet&&d.pet.stage?`<small class="skl">${uI("star")} ${esc(SKILL[d.pet.sp].n)}</small>`:""}</div></div>${short?"":`
    <div class="slots" style="margin-top:8px">${sl("weapon")}${sl("armor")}${sl("amulet")}</div>${d.gear.some(x=>x.t==="artifact")?`<div class="arts">${d.gear.filter(x=>x.t==="artifact").map(x=>`<div class="artc" style="--rc:${RAR[x.r].c}">${artIcon(x,36)}<span><b>${esc(artName(x))}</b><small>${esc(artDesc(x))}</small></span></div>`).join("")}</div>`:""}`}`}
 const statRow=d=>`<div class="pst"><div><b>${d.lvl}</b><span>уровень</span></div><div><b>${d.world}</b><span>мир</span></div><div><b>${d.boss}</b><span>боссов</span></div><div><b>${d.done}</b><span>тренировок</span></div><div><b>${d.streak}</b><span>серия</span></div></div>`;
 const hero=(d,mine)=>`<div class="phero${d.pbg&&d.pbg!=="none"?" hasbg":""}${d.av&&d.av.p&&/^[pg]\d/.test(d.av.p)?" tbust":""}">${pbgSVG(d.pbg)}<div class="phin">${mine?`<button class="avb" id="avEdit" aria-label="Изменить аватар">${avSVG(d.av,96,1)}<i>✎</i></button>`:avSVG(d.av,92,1)}
@@ -2759,7 +2761,8 @@ function updBadge(){const a=document.querySelector('.nav a[data-t="friends"]');i
 const RXE=["🔥","👏","💪","🪷","❤️","😂"],RXN=["Огонь","Респект","Сила","Спокойствие","Люблю","Смешно"];
 const rxI=r=>`<img class="rxi" src="img/emo/r${RXE.indexOf(r)+1}.webp" alt="">`;
 const EMN=30,EMR=/:e([1-9]|[12]\d|30):/g;
-const emo=h=>h.replace(EMR,(m,n)=>`<img class="emj" src="img/emo/e${n}.webp" alt="" draggable="false">`);
+const uI=n=>`<img class="uii" src="img/ui/i_${n}.webp" alt="" draggable="false">`;
+const emo=h=>h.replace(EMR,(m,n)=>`<img class="emj" src="img/emo/e${n}.webp" alt="" draggable="false">`).replace(/:i-(trophy|crown|fire|lock|gift|duel|skull|egg|chat|star):/g,(m,n)=>uI(n));
 const emoOnly=t=>{const r=String(t||"").replace(EMR,"").trim();const n=(String(t||"").match(EMR)||[]).length;return !r&&n>0&&n<=3};
 const EMB=`<button type="button" class="emk" aria-label="Смайлики"><img src="img/emo/e14.webp" alt=""></button>`;
 function emoBind(form,inp){const b=form.querySelector(".emk");if(!b)return;b.onclick=()=>{let p=form.nextElementSibling;if(p&&p.classList.contains("emp")){p.remove();b.classList.remove("on");return}
@@ -2770,10 +2773,10 @@ function emoBind(form,inp){const b=form.querySelector(".emk");if(!b)return;b.onc
 function evText(e){switch(e.k){
   case"post":return e.x;
   case"wo":return e.q==="workout"?(e.g?"Тренировка в зале":"Тренировка "+(e.n?"№"+e.n+" ":"")+"пройдена")+" 💪":e.q==="strength"?"Силовая тренировка 🏋️":"Короткая тренировка ⚡";
-  case"sk":return "Серия "+e.n+" "+(e.n%10===1&&e.n!==11?"день":[2,3,4].includes(e.n%10)&&![12,13,14].includes(e.n)?"дня":"дней")+" подряд 🔥";
-  case"boss":return "Победа над боссом: "+e.nm+" 👑";
-  case"leg":return "Легендарная находка: "+e.nm+" ✨";
-  case"st":return "Питомец вырос: "+(e.nm||SPEC[e.sp]&&SPEC[e.sp].n||"")+" — "+(STG[e.st]||"").toLowerCase()+" 🐣";}return""}
+  case"sk":return "Серия "+e.n+" "+(e.n%10===1&&e.n!==11?"день":[2,3,4].includes(e.n%10)&&![12,13,14].includes(e.n)?"дня":"дней")+" подряд :i-fire:";
+  case"boss":return "Победа над боссом: "+e.nm+" :i-crown:";
+  case"leg":return "Легендарная находка: "+e.nm+" :i-star:";
+  case"st":return "Питомец вырос: "+(e.nm||SPEC[e.sp]&&SPEC[e.sp].n||"")+" — "+(STG[e.st]||"").toLowerCase()+" :i-egg:";}return""}
 const ago=t=>{const m=Math.floor((Date.now()-t)/6e4);return m<1?"только что":m<60?m+" мин назад":m<1440?Math.floor(m/60)+" ч назад":Math.floor(m/1440)+" дн назад"};
 let fdOpen="",fdN=40,rxOpen="",fdAll=1;
 function renderFeed(el){
@@ -2791,7 +2794,7 @@ function renderFeed(el){
   if(!items.length){bindSc();el.innerHTML=comp+`<p class="sub">Здесь будут тренировки, победы над боссами и находки — твои, друзей и всех участников. Пройди тренировку или напиши пост, чтобы появилась первая запись.</p>`;bindComp();return}
   el.innerHTML=comp+items.slice(0,fdN).map(({p,e,key})=>{const cnt={};ppl.forEach(q=>{const v=q.mine?(S.rx||{})[key]:q.rx&&q.rx[key];if(v)cnt[v]=(cnt[v]||0)+1});const mine=(S.rx||{})[key],cl=(cms[key]||[]).sort((a,b)=>a.c.t-b.c.t),op=fdOpen===key;
     return `<div class="fdi"><div class="fda"${p.mine?"":` data-fu="${esc(p.uid)}" role="button"`}>${avSVG(p.av,42)}</div><div class="fdb"><div class="fdh"><b${p.mine?"":` data-fu="${esc(p.uid)}" role="button"`}>${p.mine?"Ты":esc(p.name)}${!p.mine&&fu.has(p.uid)?' <i class="fdfr">друг</i>':""}</b><span>${ago(e.t)}${p.mine&&e.k==="post"?` <button class="fdx" data-dp="${e.t}" aria-label="Удалить пост">×</button>`:""}</span></div><p class="${e.k==="post"?"fdpost":""}${e.k==="post"&&emoOnly(e.x)?" emb":""}">${emo(esc(evText(e)))}</p>
-     <div class="fdr">${RXE.map((r,ri)=>cnt[r]?`<button class="rxb" data-rx="${r}" data-k="${key}" aria-pressed="${mine===r}" aria-label="${RXN[ri]}">${rxI(r)}<i>${cnt[r]}</i></button>`:"").join("")}<span class="rxw"><button class="rxp" data-rxp="${key}" aria-pressed="${rxOpen===key}" aria-label="Реакция">${`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="12.5" r="7.5"/><path d="M8.3 14.6c1.5 1.5 3.9 1.5 5.4 0M8.6 10.6h.01M13.4 10.6h.01M19 2.5v5M16.5 5h5"/></svg>`}</button>${rxOpen===key?`<span class="rxpop" role="menu">${RXE.map((r,ri)=>`<button data-rx="${r}" data-k="${key}" aria-pressed="${mine===r}" aria-label="${RXN[ri]}" role="menuitem" style="--d:${ri*35}ms">${rxI(r)}</button>`).join("")}</span>`:""}</span><button data-cm="${key}" aria-pressed="${op}">💬${cl.length?` <i>${cl.length}</i>`:""}</button></div>
+     <div class="fdr">${RXE.map((r,ri)=>cnt[r]?`<button class="rxb" data-rx="${r}" data-k="${key}" aria-pressed="${mine===r}" aria-label="${RXN[ri]}">${rxI(r)}<i>${cnt[r]}</i></button>`:"").join("")}<span class="rxw"><button class="rxp" data-rxp="${key}" aria-pressed="${rxOpen===key}" aria-label="Реакция">${`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="12.5" r="7.5"/><path d="M8.3 14.6c1.5 1.5 3.9 1.5 5.4 0M8.6 10.6h.01M13.4 10.6h.01M19 2.5v5M16.5 5h5"/></svg>`}</button>${rxOpen===key?`<span class="rxpop" role="menu">${RXE.map((r,ri)=>`<button data-rx="${r}" data-k="${key}" aria-pressed="${mine===r}" aria-label="${RXN[ri]}" role="menuitem" style="--d:${ri*35}ms">${rxI(r)}</button>`).join("")}</span>`:""}</span><button data-cm="${key}" aria-pressed="${op}">${uI("chat")}${cl.length?` <i>${cl.length}</i>`:""}</button></div>
      ${cl.length&&!op?`<div class="fdc1"><b>${cl[cl.length-1].p.mine?"Ты":esc(cl[cl.length-1].p.name)}:</b> ${emo(esc(cl[cl.length-1].c.x))}${cl.length>1?` <span>· ещё ${cl.length-1}</span>`:""}</div>`:""}
      ${op?`<div class="fdcs">${cl.map(({p:q,c})=>`<div class="fdc"><span class="fdca">${avSVG(q.av,24)}</span><div><b>${q.mine?"Ты":esc(q.name)}</b> <small>${ago(c.t)}</small>${q.mine?` <button class="fdx" data-del="${c.t}" aria-label="Удалить">×</button>`:""}<p${emoOnly(c.x)?' class="emb"':""}>${emo(esc(c.x))}</p></div></div>`).join("")||`<p class="sub" style="margin:0">Комментариев пока нет</p>`}
        <form class="fdf" data-f="${key}"><input maxlength="200" placeholder="Написать комментарий…" enterkeyhint="send" aria-label="Комментарий">${EMB}<button aria-label="Отправить">➤</button></form></div>`:""}</div></div>`}).join("")+(items.length>fdN?`<button class="fdmore" id="fdMore">Показать ещё</button>`:"");
@@ -2825,7 +2828,7 @@ function frAction(u,rel){if(rel==="friend"||rel==="out"){delFr(u)}else addFr(u);
   updBadge()}
 const relBtn={none:"Добавить",out:"Заявка отправлена",in:"Принять",friend:"Друг"};
 const uRow=(d,mode)=>{const rel=relOf(d.uid),m=SOCD&&SOCD.last[d.uid],un=rel==="friend"&&unread(d);
-  return `<div class="urow"><button class="uopen" data-u="${esc(d.uid)}">${avSVG(d.av,44)}<span><b>${esc(d.name)}${un?'<i class="udot"></i>':""}</b><small>${rel==="friend"&&m?emo(esc(m.duel?"⚔ Бой питомцев":(m.from===SOCB.uid?"Ты: ":"")+String(m.text||"").slice(0,40))):"Уровень "+d.lvl+" · мир "+d.world}</small></span></button>
+  return `<div class="urow"><button class="uopen" data-u="${esc(d.uid)}">${avSVG(d.av,44)}<span><b>${esc(d.name)}${un?'<i class="udot"></i>':""}</b><small>${rel==="friend"&&m?emo(esc(m.duel?":i-duel: Бой питомцев":(m.from===SOCB.uid?"Ты: ":"")+String(m.text||"").slice(0,40))):"Уровень "+d.lvl+" · мир "+d.world}</small></span></button>
    ${rel==="friend"?`<button class="ufol chatb" data-c="${esc(d.uid)}" aria-label="Написать ${esc(d.name)}">Чат</button>`:rel==="in"?`<span class="ubtns"><button class="ufol" data-f="${esc(d.uid)}">Принять</button><button class="ufol on" data-h="${esc(d.uid)}" aria-label="Отклонить">×</button></span>`:`<button class="ufol${rel==="out"?" on":""}" data-f="${esc(d.uid)}">${relBtn[rel]}</button>`}</div>`};
 function bindRows(root,l,after){
   const find=u=>l.find(x=>x.uid===u);
@@ -2887,7 +2890,7 @@ function openFriend(d){if(!d)return;
 /* ---- сообщения ---- */
 let chatT=null;
 function openChat(f){if(!f||!SOCB)return;const c=cidOf(f.uid);let lastJ="",myMark=0;
-  sheet(`<div class="chh"><button class="uopen" id="chP">${avSVG(f.av,40)}<span><b>${esc(f.name)}</b><small>Уровень ${f.lvl} · мир ${f.world}</small></span></button><button class="duelb" id="chD">⚔ Бой</button><button class="x" id="chX" aria-label="Закрыть">×</button></div>
+  sheet(`<div class="chh"><button class="uopen" id="chP">${avSVG(f.av,40)}<span><b>${esc(f.name)}</b><small>Уровень ${f.lvl} · мир ${f.world}</small></span></button><button class="duelb" id="chD">${uI("duel")} Бой</button><button class="x" id="chX" aria-label="Закрыть">×</button></div>
    <div class="msgs" id="msgs" aria-live="polite"><p class="hint">Загружаю…</p></div>
    <form class="chf" id="chF"><input id="chI" maxlength="500" placeholder="Сообщение" autocomplete="off" enterkeyhint="send" aria-label="Сообщение">${EMB}<button aria-label="Отправить">➤</button></form>`);
   emoBind($("chF"),$("chI"));
@@ -2911,8 +2914,8 @@ function drawMsgs(l,f,or){const el=$("msgs");el.innerHTML="";or=+or||0;
   l.forEach(m=>{const dt=new Date(+m.t||0),dy=dt.toLocaleDateString("ru-RU",{day:"numeric",month:"long"});
     if(dy!==lastDay){lastDay=dy;const s=document.createElement("div");s.className="mday";s.textContent=dy;el.append(s)}
     const me=m.from===SOCB.uid,d=document.createElement("div");d.className="msg"+(me?" me":"");
-    if(m.duel&&typeof m.duel==="object"){d.className+=" duelm";const b=document.createElement("b");b.textContent="⚔ Бой питомцев";const s=document.createElement("span");
-      const w=m.duel.wu===SOCB.uid;s.textContent=`${m.duel.an||"?"} против ${m.duel.bn||"?"} — победа: ${m.duel.wn||"?"}${w?" 🏆":""}`;d.append(b,s)}
+    if(m.duel&&typeof m.duel==="object"){d.className+=" duelm";const b=document.createElement("b");b.innerHTML=uI("duel")+" Бой питомцев";const s=document.createElement("span");
+      const w=m.duel.wu===SOCB.uid;s.textContent=`${m.duel.an||"?"} против ${m.duel.bn||"?"} — победа: ${m.duel.wn||"?"}`;if(w)s.insertAdjacentHTML("beforeend"," "+uI("trophy"));d.append(b,s)}
     else{const tx=String(m.text||"");d.innerHTML=emo(esc(tx));if(emoOnly(tx))d.className+=" emb"}
     const tm=document.createElement("small");tm.textContent=dt.toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"});
     if(me){const k=document.createElement("span"),rd=or>=(+m.t||0);k.className="tk"+(rd?" rd":"");k.textContent=rd?"✓✓":"✓";k.setAttribute("aria-label",rd?"прочитано":"доставлено");tm.append(" ",k)}
