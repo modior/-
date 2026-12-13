@@ -130,6 +130,24 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .uii{width:1.3em;height:1.3em;vertical-align:-.28em;object-fit:contain;display:inline-block}.atbig2 .uii{width:30px;height:30px;vertical-align:middle}[data-cm] .uii{width:22px;height:22px}
 
 .dmg .uii{width:1.1em;height:1.1em;vertical-align:-.15em;margin-left:2px}.hst .uii{width:18px;height:18px}
+
+.stage .cnt{display:flex!important;height:auto!important;line-height:normal!important;background:none!important;border-radius:0!important;padding:0!important;min-width:0!important;font-size:inherit!important;color:inherit!important;margin:4px 0}
+
+/* гимнастика для глаз */
+.eyes{width:100%;height:100%;color:currentColor;overflow:visible}.eyes .eyp{transform-box:view-box}
+.ey-eud .eyp{animation:eyUD 3s ease-in-out infinite}@keyframes eyUD{0%,100%{transform:translateY(-10px)}50%{transform:translateY(10px)}}
+.ey-elr .eyp{animation:eyLR 3s ease-in-out infinite}@keyframes eyLR{0%,100%{transform:translateX(-15px)}50%{transform:translateX(15px)}}
+.ey-ediag .eyp{animation:eyDG 6s ease-in-out infinite}@keyframes eyDG{0%,50%,100%{transform:translate(0,0)}12%{transform:translate(-13px,-9px)}37%{transform:translate(13px,9px)}62%{transform:translate(13px,-9px)}87%{transform:translate(-13px,9px)}}
+.ey-ecirc .eyp{animation:eyCR 4s linear infinite}@keyframes eyCR{0%,100%{transform:translate(0,-10px)}25%{transform:translate(14px,0)}50%{transform:translate(0,10px)}75%{transform:translate(-14px,0)}}
+.ey-efocus .eyL{animation:eyFL 6s ease-in-out infinite}.ey-efocus .eyR{animation:eyFR 6s ease-in-out infinite}.ey-efocus .fing{animation:eyFG 6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes eyFL{0%,40%{transform:translate(9px,6px)}55%,90%{transform:translate(0,0)}100%{transform:translate(9px,6px)}}@keyframes eyFR{0%,40%{transform:translate(-9px,6px)}55%,90%{transform:translate(0,0)}100%{transform:translate(-9px,6px)}}@keyframes eyFG{0%,40%{opacity:1;transform:scale(1)}55%,90%{opacity:.25;transform:scale(.7)}100%{opacity:1}}
+.eyes .eyw{transform-box:fill-box;transform-origin:50% 50%}
+.ey-eblink .eyw{animation:eyBL .7s ease-in-out infinite}@keyframes eyBL{0%,45%,100%{transform:scaleY(1)}22%{transform:scaleY(.06)}}
+.ey-esqz .eyw{animation:eySQ 6s ease-in-out infinite}@keyframes eySQ{0%,45%{transform:scaleY(.05)}55%,95%{transform:scaleY(1.08)}100%{transform:scaleY(.05)}}
+.ey-epalm .palm{animation:eyPM 5s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 50%}@keyframes eyPM{50%{transform:scale(1.03);opacity:.85}}
+@media (prefers-reduced-motion:reduce){.eyes *{animation:none!important}}
+
+.eyes circle{stroke:none!important}.eyes .eyp circle:nth-child(1){fill:#3aa7a0!important}.eyes .eyp circle:nth-child(2){fill:#141416!important}.eyes .eyp circle:nth-child(3){fill:#fff!important}
 </style>
 </head>
 <body>
@@ -994,7 +1012,7 @@ const F={
  wallsit:["84 40 84 54 84 94 98 76 112 92 118 94 118 128 0"]
 };
 const EN={breath:"easy pose breathing",catcow:"cat cow",child:"child's pose",dog:"downward dog",lunge:"low lunge",runner:"half split",squat:"yogi squat malasana",pigeon:"supine figure four stretch",twist:"supine twist",plank:"plank pose",cobra:"sphinx pose",chair:"chair pose",war2:"warrior 2",tri:"triangle pose",tree:"tree pose",fold:"ragdoll forward fold",bridge:"bridge pose",boat:"boat pose",locust:"locust pose",thread:"thread the needle",sideplank:"side plank",butterfly:"butterfly stretch",sava:"savasana",crow:"crow pose",war3:"warrior 3",halfmoon:"half moon pose"};
-const vurl=id=>"https://www.youtube.com/results?search_query="+encodeURIComponent(EN[id]+" yoga how to beginner");
+const vurl=id=>"https://www.youtube.com/results?search_query="+encodeURIComponent(EYE&&EYE[id]?EYE[id][3]:EN[id]+" yoga how to beginner");
 const num=s=>s.split(" ").map(Number);
 function pts(a){
   if(a.length===15){const sh=(x,y)=>[x-5,y-2];const[e2x,e2y]=sh(a[6],a[7]),[a2x,a2y]=sh(a[8],a[9]),[k2x,k2y]=sh(a[10],a[11]),[f2x,f2y]=sh(a[12],a[13]);
@@ -1021,8 +1039,8 @@ const frames=id=>F[id].map(s=>pts(num(s)));
 const PIMG={breath:[405,456],catcow:[514,405],child:[547,188],dog:[533,362],lunge:[438,594],runner:[522,376],squat:[344,464],pigeon:[529,270],twist:[526,308],plank:[583,325],cobra:[697,295],chair:[307,667],war2:[646,555],tri:[486,661],tree:[269,756],fold:[328,426],bridge:[596,260],boat:[490,380],locust:[660,215],thread:[500,290],sideplank:[590,569],butterfly:[388,400],crow:[419,348],war3:[692,372],halfmoon:[534,551],sava:[541,203],pushup:[534,183],npush:[525,185],pike:[399,297],superman:[621,187],crunch:[617,252],revlunge:[514,568],slbridge:[618,609],calf:[204,717],squatS:[532,697],wallsit:[520,845]};
 function pimg(id){let [w,h]=PIMG[id],k=124/620;if(w*k>192)k=192/w;if(h*k>126)k=126/h;w*=k;h*=k;return `<line class="gr" x1="6" y1="132" x2="194" y2="132"/><image class="pim" href="img/pose/${id}.webp" x="${(100-w/2).toFixed(1)}" y="${(131-h).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}"/>`}
 const art=(id,a)=>PIMG[id]?pimg(id):fig(a);
-const nm=id=>P[id]?P[id][0]:SX[id].n;
-const svgOf=(id,a)=>`<svg viewBox="0 0 200 140" role="img" aria-label="${nm(id)}">${art(id,a||frames(id)[0])}</svg>`;
+const nm=id=>P[id]?P[id][0]:EYE&&EYE[id]?EYE[id][0]:SX[id].n;
+const svgOf=(id,a)=>EYE&&EYE[id]?eyeSVG(id):`<svg viewBox="0 0 200 140" role="img" aria-label="${nm(id)}">${art(id,a||frames(id)[0])}</svg>`;
 const SX={
  pushup:{n:"Отжимания",c:"Ладони чуть шире плеч, тело прямое. Опускайся медленно на 2–3 счёта, грудь почти до пола. Не выходит 8 раз — делай с колен.",r:"8–12",sets:3},
  pike:{n:"Отжимания уголком",c:"Таз вверх, как в собаке. Сгибай руки и опускай макушку к полу между ладонями. Работают плечи.",r:"6–10",sets:3},
@@ -1420,7 +1438,7 @@ function hold(){prep=false;left=day.steps[idx].s;beep(880,.25);draw();say(day.st
   if(day.steps[idx].id==="sava"&&!musOn){musAuto=true;musPlay(mus.tr!=="off"?mus.tr:"tibet")}}
 let shown="",raf;
 function animate(id){
-  cancelAnimationFrame(raf);const fr=frames(id),el=$("pfig");if(!el)return;
+  cancelAnimationFrame(raf);const el=$("pfig");if(!el)return;if(EYE[id]){el.innerHTML=svgOf(id);return}const fr=frames(id);
   el.innerHTML=svgOf(id);if(fr.length<2||PIMG[id])return;
   const per=id==="sava"||id==="breath"?5000:3200;
   const loop=t=>{const k=(1-Math.cos(t/per*2*Math.PI))/2,a=fr[0].map((v,i)=>v+(fr[1][i]-v)*k);
@@ -1444,7 +1462,7 @@ function draw(){
       animate(st.id);
     }
     $("ring").classList.toggle("prep",prep);
-    $("phase").textContent=prep?"Приготовься":"Держи позу";
+    $("phase").textContent=prep?"Приготовься":day.eye?"Выполняй":"Держи позу";
   }
   $("arc").style.strokeDashoffset=C*(1-left/tot);
   $("num").textContent=left;
@@ -1754,6 +1772,24 @@ let qi=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5)%QUOTES.
 const showQ=()=>{const[q,a]=QUOTES[qi];$("qt").innerHTML="";const el=document.createElement("q");el.textContent=q;const sp=document.createElement("span");sp.textContent="— "+a;$("qt").append(el,sp)};
 $("qt").onclick=()=>{qi=(qi+1)%QUOTES.length;showQ()};showQ();
 /* ---- короткие тренировки ---- */
+var EYE={
+ epalm:["Пальминг","Разотри ладони до тепла и мягко накрой ими закрытые глаза, не давя. Полная темнота, дыши спокойно, расслабь лоб и брови.",40,"eye palming exercise"],
+ eblink:["Частое моргание","Быстро и легко моргай, не зажмуриваясь, будто бабочка машет крыльями. Увлажняет глаза и снимает сухость.",20,"eye blinking exercise"],
+ eud:["Вверх-вниз","Голова неподвижна. Медленно переводи взгляд максимально вверх, затем вниз. Без рывков.",30,"eye exercise up down"],
+ elr:["Влево-вправо","Голова неподвижна. Плавно смотри до упора влево, затем вправо.",30,"eye exercise left right"],
+ ediag:["Диагонали","Переводи взгляд из левого верхнего угла в правый нижний, затем из правого верхнего в левый нижний.",30,"eye exercise diagonal"],
+ ecirc:["Круги глазами","Медленно рисуй взглядом большой круг: половину времени по часовой стрелке, половину — против.",30,"eye rolling exercise"],
+ efocus:["Близко — далеко","Поставь палец в 25 см от лица. 3 секунды смотри на кончик пальца, затем 3 секунды — на предмет вдали (лучше за окном).",40,"eye focus near far exercise"],
+ esqz:["Зажмуривание","Крепко зажмурься на 3 секунды, затем широко открой глаза на 3 секунды. Разгоняет кровоток вокруг глаз.",30,"eye squeeze exercise"]};
+let EYN=0;function eyeSVG(id){const L=(cx,cls)=>{const k="ec"+(++EYN);return `<g class="eyw"><clipPath id="${k}"><path d="M${cx-27},70 Q${cx},46 ${cx+27},70 Q${cx},94 ${cx-27},70Z"/></clipPath><path d="M${cx-27},70 Q${cx},46 ${cx+27},70 Q${cx},94 ${cx-27},70Z" fill="#f6f1ea"/><g clip-path="url(#${k})"><g class="eyp ${cls}"><circle cx="${cx}" cy="70" r="12" fill="#3aa7a0"/><circle cx="${cx}" cy="70" r="6.5" fill="#141416"/><circle cx="${cx+4}" cy="66" r="2.6" fill="#fff"/></g></g><path d="M${cx-27},70 Q${cx},46 ${cx+27},70 Q${cx},94 ${cx-27},70Z" fill="none" stroke="currentColor" stroke-width="2.4"/></g>`};
+  const brows=`<path d="M40,42 Q64,30 90,40M110,40 Q136,30 160,42" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".7"/>`;
+  if(id==="epalm")return `<svg viewBox="0 0 200 140" class="eyes ey-epalm" role="img" aria-label="${EYE[id][0]}">${brows}<path d="M42,72 Q70,84 98,72M102,72 Q130,84 158,72" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><g class="palm"><ellipse cx="66" cy="74" rx="40" ry="30" fill="#d9a074" opacity=".92"/><ellipse cx="134" cy="74" rx="40" ry="30" fill="#c98f63" opacity=".92"/><path d="M40,64 Q66,56 92,64M108,64 Q134,56 160,64" stroke="#a8724a" stroke-width="2" fill="none" opacity=".6"/></g></svg>`;
+  const foc=id==="efocus"?`<g class="fing"><rect x="96" y="96" width="8" height="34" rx="4" fill="#d9a074"/><circle cx="100" cy="96" r="4.5" fill="#e8b48a"/></g>`:"";
+  return `<svg viewBox="0 0 200 140" class="eyes ey-${id}" role="img" aria-label="${EYE[id][0]}">${brows}${L(64,"eyL")}${L(136,"eyR")}${foc}</svg>`}
+const QE={key:"eyes",title:"Гимнастика для глаз",quick:true,eye:true,ids:["epalm","eblink","eud","elr","ediag","ecirc","efocus","esqz","epalm"]};
+QE.steps=QE.ids.map(id=>({id,n:EYE[id][0],c:EYE[id][1],s:EYE[id][2]}));QE.min=Math.round(QE.steps.reduce((a,x)=>a+x.s+5,0)/60);
+QW.push(QE);
+
 $("qg").innerHTML=QW.map((q,i)=>`<button class="qc" data-q="${i}"><div class="th">${svgOf(q.ids[Math.min(1,q.ids.length-1)])}</div><b>${q.title}</b><span>≈ ${q.min} мин</span></button>`).join("");
 $("qg").onclick=e=>{const b=e.target.closest(".qc");if(b)start(QW[+b.dataset.q])};
 
