@@ -987,7 +987,7 @@ function fig(a){
    `<g class="sn">${cap(px,py,cx,cy,8.6,9.6,"bn")}${cap(cx,cy,nx,ny,9.6,10.4,"bn")}${leg(k1x,k1y,f1x,f1y,"bn")}${cap(nx,ny,nx+hdx/hl*6,ny+hdy/hl*6,4.4,4.4,"bn")}${arm(e1x,e1y,a1x,a1y,"bn")}<circle class="bn" cx="${hx}" cy="${hy}" r="10.5"/></g>`;
 }
 const frames=id=>F[id].map(s=>pts(num(s)));
-const PIMG={breath:[405,456],catcow:[514,405],child:[547,188],dog:[533,362],lunge:[438,594],runner:[522,376],squat:[344,464],pigeon:[529,270],twist:[526,308],plank:[583,325],cobra:[697,295],chair:[307,667],war2:[646,555],tri:[486,661],tree:[269,756],fold:[328,426],bridge:[596,260],boat:[490,380],locust:[660,215],thread:[500,290]};
+const PIMG={breath:[405,456],catcow:[514,405],child:[547,188],dog:[533,362],lunge:[438,594],runner:[522,376],squat:[344,464],pigeon:[529,270],twist:[526,308],plank:[583,325],cobra:[697,295],chair:[307,667],war2:[646,555],tri:[486,661],tree:[269,756],fold:[328,426],bridge:[596,260],boat:[490,380],locust:[660,215],thread:[500,290],sideplank:[590,569],butterfly:[388,400],crow:[419,348],war3:[692,372],halfmoon:[534,551]};
 function pimg(id){let [w,h]=PIMG[id],k=124/620;if(w*k>192)k=192/w;if(h*k>126)k=126/h;w*=k;h*=k;return `<line class="gr" x1="6" y1="132" x2="194" y2="132"/><image class="pim" href="img/pose/${id}.webp" x="${(100-w/2).toFixed(1)}" y="${(131-h).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}"/>`}
 const art=(id,a)=>PIMG[id]?pimg(id):fig(a);
 const nm=id=>P[id]?P[id][0]:SX[id].n;
