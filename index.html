@@ -294,6 +294,7 @@ body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area
 .fdcs{margin-top:8px;border-top:1px solid var(--line);padding-top:8px;display:flex;flex-direction:column;gap:8px}.fdc{display:flex;gap:8px}.fdca{line-height:0;flex:none}.fdc b{font-size:13px}.fdc small{color:var(--mut);font-size:11px}.fdc p{margin:1px 0 0;font-size:14px;word-break:break-word}
 .fdx{background:none;border:0;color:var(--mut);min-height:0;padding:0 4px;font-size:15px}
 .fdf{display:flex;gap:6px;margin-top:2px}.fdf input{flex:1;min-width:0;min-height:40px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 14px;font:inherit;font-size:16px}.fdf button{width:40px;min-height:40px;border-radius:50%;background:var(--acc);color:#fff;border:0;padding:0}
+.hianim{width:100%;height:auto;display:block}
 .chq{width:100%;min-height:48px;border-radius:14px;background:#3a2a12;border:1px solid #f2c14e66;color:#f2c14e;font-weight:800;margin-bottom:6px}
 .setbox{background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:10px}
 .hlp{background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:0 14px;margin:0 0 10px;font-size:15px}.hlp>summary{min-height:50px;display:flex;align-items:center;font-weight:800;cursor:pointer}.hlp ul{padding-left:18px;margin:0 0 12px}.hlp li{margin-bottom:6px}
@@ -2859,11 +2860,12 @@ applyTheme();try{matchMedia("(prefers-color-scheme: light)").addEventListener("c
 setTimeout(dailyCheck,1600);document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(dailyCheck,800)});
 /* ================= ПРИВЕТСТВИЕ ПИТОМЦА ПРИ ОТКРЫТИИ ================= */
 let hiHiddenAt=0;
+const ANIM=["samruk1"];
 function hiShow(){
   const el=$("hi");if(!el||!PROF||!S.pet||!S.av)return;
   if($("ob").classList.contains("on")||$("pl").classList.contains("on")||(typeof BT!=="undefined"&&BT))return;
   try{sessionStorage.setItem("gs-hi","1");localStorage.setItem("gs-hi-t",Date.now())}catch(e){}
-  const p=S.pet,st=petStage(),psv=petSVG(p,st,"happy","",true),kind=!st?"egg":["dragon","phoenix","griffin","tulpar","manticore","samruk"].includes(p.sp)?"fly":p.sp==="hydra"?"rise":"run",nm=myName(),h=new Date().getHours(),f=PROF.sex==="f",gym=GYM(),sk=streak();
+  const p=S.pet,st=petStage(),ak=p.sp+st,psv=ANIM.includes(ak)?`<img class="hianim" src="img/anim/${ak}.webp" alt="">`:petSVG(p,st,"happy","",true),kind=!st?"egg":["dragon","phoenix","griffin","tulpar","manticore","samruk"].includes(p.sp)?"fly":p.sp==="hydra"?"rise":"run",nm=myName(),h=new Date().getHours(),f=PROF.sex==="f",gym=GYM(),sk=streak();
   const hello=(h<5?"Доброй ночи":h<12?"Доброе утро":h<18?"Добрый день":"Добрый вечер")+(nm?", "+nm.split(" ")[0]:"")+"!";
   const ask=`С какой целью ${f?"пришла":"пришёл"} сегодня?`;
   const td=ymd(new Date()),yd=Object.values(S.done||{}).includes(td),gd=!!(S.gym&&S.gym[td]&&S.gym[td].fin);
