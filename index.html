@@ -87,6 +87,13 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 
 .fdr{flex-wrap:nowrap;gap:4px!important;overflow-x:auto;scrollbar-width:none;margin-right:-4px}.fdr::-webkit-scrollbar{display:none}.fdr button{flex:none;padding:0 4px!important;min-height:32px}.fdr .rxb{min-width:32px;gap:2px;display:inline-flex;align-items:center;justify-content:center}.rxi{width:23px;height:23px;object-fit:contain;transition:transform .2s}
 .rxb[aria-pressed=true] .rxi{transform:scale(1.15);filter:drop-shadow(0 0 6px #ffb34788)}.rxb:active .rxi{transform:scale(.85)}
+
+.rxw{position:relative;display:inline-flex}.fdr{overflow:visible!important;flex-wrap:wrap!important}
+.fdr .rxp{min-width:40px;display:grid;place-items:center}.rxp svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;opacity:.8}
+.rxpop{position:absolute;bottom:calc(100% + 8px);left:-6px;z-index:5;display:flex;gap:2px;padding:6px;border-radius:99px;background:var(--pan);border:1px solid var(--line);box-shadow:0 10px 30px #0006;animation:rxIn .22s cubic-bezier(.2,1.4,.4,1) both}
+.rxpop button{background:none!important;border:0!important;padding:3px!important;min-height:0!important;border-radius:50%}.rxpop .rxi{width:36px;height:36px;animation:rxPop .3s var(--d) cubic-bezier(.2,1.6,.4,1) both}
+.rxpop button[aria-pressed=true]{background:color-mix(in srgb,var(--acc) 25%,transparent)!important}.rxpop button:active .rxi{transform:scale(1.3)}
+@keyframes rxIn{from{opacity:0;transform:translateY(8px) scale(.9)}}@keyframes rxPop{from{transform:scale(0) translateY(10px)}}
 </style>
 </head>
 <body>
@@ -2733,7 +2740,7 @@ function evText(e){switch(e.k){
   case"leg":return "Легендарная находка: "+e.nm+" ✨";
   case"st":return "Питомец вырос: "+(e.nm||SPEC[e.sp]&&SPEC[e.sp].n||"")+" — "+(STG[e.st]||"").toLowerCase()+" 🐣";}return""}
 const ago=t=>{const m=Math.floor((Date.now()-t)/6e4);return m<1?"только что":m<60?m+" мин назад":m<1440?Math.floor(m/60)+" ч назад":Math.floor(m/1440)+" дн назад"};
-let fdOpen="",fdN=40;
+let fdOpen="",fdN=40,rxOpen="";
 function renderFeed(el){
   const me=cleanPub(myPub());me.mine=1;
   const ppl=[me,...(SOCD?SOCD.friends:[])],items=[],cms={};
@@ -2745,11 +2752,13 @@ function renderFeed(el){
   if(!items.length){el.innerHTML=comp+`<p class="sub">Здесь будут тренировки, победы над боссами и находки — твои и друзей. Пройди тренировку или напиши пост, чтобы появилась первая запись.</p>`;bindComp();return}
   el.innerHTML=comp+items.slice(0,fdN).map(({p,e,key})=>{const cnt={};ppl.forEach(q=>{const v=q.mine?(S.rx||{})[key]:q.rx&&q.rx[key];if(v)cnt[v]=(cnt[v]||0)+1});const mine=(S.rx||{})[key],cl=(cms[key]||[]).sort((a,b)=>a.c.t-b.c.t),op=fdOpen===key;
     return `<div class="fdi"><div class="fda">${avSVG(p.av,42)}</div><div class="fdb"><div class="fdh"><b>${p.mine?"Ты":esc(p.name)}</b><span>${ago(e.t)}${p.mine&&e.k==="post"?` <button class="fdx" data-dp="${e.t}" aria-label="Удалить пост">×</button>`:""}</span></div><p class="${e.k==="post"?"fdpost":""}${e.k==="post"&&emoOnly(e.x)?" emb":""}">${emo(esc(evText(e)))}</p>
-     <div class="fdr">${RXE.map((r,ri)=>`<button class="rxb" data-rx="${r}" data-k="${key}" aria-pressed="${mine===r}" aria-label="${RXN[ri]}">${rxI(r)}${cnt[r]?`<i>${cnt[r]}</i>`:""}</button>`).join("")}<button data-cm="${key}" aria-pressed="${op}">💬${cl.length?` <i>${cl.length}</i>`:""}</button></div>
+     <div class="fdr">${RXE.map((r,ri)=>cnt[r]?`<button class="rxb" data-rx="${r}" data-k="${key}" aria-pressed="${mine===r}" aria-label="${RXN[ri]}">${rxI(r)}<i>${cnt[r]}</i></button>`:"").join("")}<span class="rxw"><button class="rxp" data-rxp="${key}" aria-pressed="${rxOpen===key}" aria-label="Реакция">${`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="12.5" r="7.5"/><path d="M8.3 14.6c1.5 1.5 3.9 1.5 5.4 0M8.6 10.6h.01M13.4 10.6h.01M19 2.5v5M16.5 5h5"/></svg>`}</button>${rxOpen===key?`<span class="rxpop" role="menu">${RXE.map((r,ri)=>`<button data-rx="${r}" data-k="${key}" aria-pressed="${mine===r}" aria-label="${RXN[ri]}" role="menuitem" style="--d:${ri*35}ms">${rxI(r)}</button>`).join("")}</span>`:""}</span><button data-cm="${key}" aria-pressed="${op}">💬${cl.length?` <i>${cl.length}</i>`:""}</button></div>
      ${cl.length&&!op?`<div class="fdc1"><b>${cl[cl.length-1].p.mine?"Ты":esc(cl[cl.length-1].p.name)}:</b> ${emo(esc(cl[cl.length-1].c.x))}${cl.length>1?` <span>· ещё ${cl.length-1}</span>`:""}</div>`:""}
      ${op?`<div class="fdcs">${cl.map(({p:q,c})=>`<div class="fdc"><span class="fdca">${avSVG(q.av,24)}</span><div><b>${q.mine?"Ты":esc(q.name)}</b> <small>${ago(c.t)}</small>${q.mine?` <button class="fdx" data-del="${c.t}" aria-label="Удалить">×</button>`:""}<p${emoOnly(c.x)?' class="emb"':""}>${emo(esc(c.x))}</p></div></div>`).join("")||`<p class="sub" style="margin:0">Комментариев пока нет</p>`}
        <form class="fdf" data-f="${key}"><input maxlength="200" placeholder="Написать комментарий…" enterkeyhint="send" aria-label="Комментарий">${EMB}<button aria-label="Отправить">➤</button></form></div>`:""}</div></div>`}).join("")+(items.length>fdN?`<button class="fdmore" id="fdMore">Показать ещё</button>`:"");
-  el.querySelectorAll("[data-rx]").forEach(b=>b.onclick=()=>{S.rx=S.rx||{};const k=b.dataset.k;if(S.rx[k]===b.dataset.rx)delete S.rx[k];else S.rx[k]=b.dataset.rx;save();renderFeed(el)});
+  el.querySelectorAll("[data-rxp]").forEach(b=>b.onclick=e=>{e.stopPropagation();rxOpen=rxOpen===b.dataset.rxp?"":b.dataset.rxp;renderFeed(el)});
+  if(rxOpen){const cl=ev=>{if(!ev.target.closest(".rxw")){document.removeEventListener("pointerdown",cl,true);if(rxOpen){rxOpen="";renderFeed(el)}}};setTimeout(()=>document.addEventListener("pointerdown",cl,true))}
+  el.querySelectorAll("[data-rx]").forEach(b=>b.onclick=()=>{rxOpen="";S.rx=S.rx||{};const k=b.dataset.k;if(S.rx[k]===b.dataset.rx)delete S.rx[k];else S.rx[k]=b.dataset.rx;save();renderFeed(el)});
   el.querySelectorAll("[data-cm],.fdc1").forEach(b=>b.onclick=()=>{const k=b.dataset.cm||b.closest(".fdb").querySelector("[data-cm]").dataset.cm;fdOpen=fdOpen===k?"":k;renderFeed(el);const i=el.querySelector(".fdf input");if(i)i.focus()});
   if($("fdMore"))$("fdMore").onclick=()=>{fdN+=40;renderFeed(el)};
   bindComp();el.querySelectorAll("[data-dp]").forEach(b=>b.onclick=()=>{if(!confirm("Удалить пост?"))return;S.ev=(S.ev||[]).filter(x=>!(x.k==="post"&&x.t===+b.dataset.dp));save();renderFeed(el)});
