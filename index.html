@@ -128,6 +128,8 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .mfig i{position:absolute;inset:0;background:var(--acc);-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;mix-blend-mode:normal}
 
 .uii{width:1.3em;height:1.3em;vertical-align:-.28em;object-fit:contain;display:inline-block}.atbig2 .uii{width:30px;height:30px;vertical-align:middle}[data-cm] .uii{width:22px;height:22px}
+
+.dmg .uii{width:1.1em;height:1.1em;vertical-align:-.15em;margin-left:2px}.hst .uii{width:18px;height:18px}
 </style>
 </head>
 <body>
@@ -2383,7 +2385,7 @@ const SKILL={
  samruk:{n:"Крылья бури",d:"Удар ×1.8, враг оглушён и пропускает ход"}};
 const SKCD=3;
 const roll=(atk,def,mult,crit)=>{if(Math.random()<.08)return{d:0,c:false,dodge:true};const c=Math.random()<crit;return{d:Math.max(1,Math.round(atk*(.7+Math.random()*.6)*mult*(c?1.7:1)-def*.3)),c}};
-function pop(id,txt,cls){const d=$(id);if(!d)return;d.textContent=txt;d.className="dmg";void d.offsetWidth;d.className="dmg show "+(cls||"");setTimeout(()=>d.className="dmg",700);
+function pop(id,txt,cls){const d=$(id);if(!d)return;txt=String(txt);if(/(!|🔥)$/.test(txt))d.innerHTML=esc(txt.replace(/(!|🔥)$/,""))+uI("crit");else d.textContent=txt;d.className="dmg";void d.offsetWidth;d.className="dmg show "+(cls||"");setTimeout(()=>d.className="dmg",700);
   const fid=id==="dP"?"fP":id==="dE"?"fE":null;if(fid){if((cls||"").includes("heal"))burst(fid,["#7fe0a4","#d2ffe2","#ffffff"],14,40,{up:70,sz:6});else if(cls==="miss")dodge(fid);else if(/яд/.test(txt))burst(fid,["#a64dff","#5bd16a"],12,40,{up:40,sz:7})}}
 /* ---- 3D-эффекты боя ---- */
 const RM=!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -2503,7 +2505,7 @@ const SKI={dragon:"flame",phoenix:"flame",griffin:"dive",tulpar:"hoof",kitsune:"
 const bIco=(k,c)=>`<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="${c||"currentColor"}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${BI[k]}</svg>`;
 function hudHTML(side,name,sub,face){return `<div class="hud1 ${side}"><div class="hface">${face}</div><div class="hmain"><div class="hn"><b>${name}</b><span class="hst" id="hs${side}"></span></div><div class="hbar"><i class="hlag" id="hl${side}"></i><i class="hfill" id="hf${side}"></i></div><div class="hnum"><span id="hn${side}"></span><small>${sub}</small></div></div></div>`}
 function hudSet(side,x){const f=$("hf"+side);if(!f)return;const pc=Math.max(0,x.cur/x.hp*100);f.style.width=pc+"%";$("hl"+side).style.width=pc+"%";f.classList.toggle("low",pc<30);
-  $("hn"+side).textContent=Math.max(0,x.cur)+" / "+x.hp;$("hs"+side).innerHTML=(x.poison?'<em title="Яд">'+uI("skull")+'</em>':"")+(x.stun?'<em title="Оглушён">💫</em>':"")+(x.shield?'<em title="Иллюзия">✨</em>':"")}
+  $("hn"+side).textContent=Math.max(0,x.cur)+" / "+x.hp;$("hs"+side).innerHTML=(x.poison?'<em title="Яд">'+uI("skull")+'</em>':"")+(x.stun?'<em title="Оглушён">'+uI("stun")+'</em>':"")+(x.shield?'<em title="Иллюзия">'+uI("illus")+'</em>':"")}
 function arenaHTML(top,P,E){return `<div class="btop">${top}</div><div class="hud">${P}<div class="hvs">VS</div>${E}</div>
     <div class="scene"><div class="fighter" id="fP"><div class="fsvg"><div class="f3">${P.fig}</div></div><div class="dmg" id="dP"></div></div>
      <div class="fighter" id="fE"><div class="fsvg"><div class="f3${E.fl?" fl":""}">${E.fig}</div></div><div class="dmg" id="dE"></div></div></div>
@@ -2762,7 +2764,7 @@ const RXE=["🔥","👏","💪","🪷","❤️","😂"],RXN=["Огонь","Ре�
 const rxI=r=>`<img class="rxi" src="img/emo/r${RXE.indexOf(r)+1}.webp" alt="">`;
 const EMN=30,EMR=/:e([1-9]|[12]\d|30):/g;
 const uI=n=>`<img class="uii" src="img/ui/i_${n}.webp" alt="" draggable="false">`;
-const emo=h=>h.replace(EMR,(m,n)=>`<img class="emj" src="img/emo/e${n}.webp" alt="" draggable="false">`).replace(/:i-(trophy|crown|fire|lock|gift|duel|skull|egg|chat|star):/g,(m,n)=>uI(n));
+const emo=h=>h.replace(EMR,(m,n)=>`<img class="emj" src="img/emo/e${n}.webp" alt="" draggable="false">`).replace(/:i-(trophy|crown|fire|lock|gift|duel|skull|egg|chat|star|stun|illus|crit):/g,(m,n)=>uI(n));
 const emoOnly=t=>{const r=String(t||"").replace(EMR,"").trim();const n=(String(t||"").match(EMR)||[]).length;return !r&&n>0&&n<=3};
 const EMB=`<button type="button" class="emk" aria-label="Смайлики"><img src="img/emo/e14.webp" alt=""></button>`;
 function emoBind(form,inp){const b=form.querySelector(".emk");if(!b)return;b.onclick=()=>{let p=form.nextElementSibling;if(p&&p.classList.contains("emp")){p.remove();b.classList.remove("on");return}
