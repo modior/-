@@ -2860,7 +2860,7 @@ applyTheme();try{matchMedia("(prefers-color-scheme: light)").addEventListener("c
 setTimeout(dailyCheck,1600);document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(dailyCheck,800)});
 /* ================= ПРИВЕТСТВИЕ ПИТОМЦА ПРИ ОТКРЫТИИ ================= */
 let hiHiddenAt=0;
-const ANIM=["samruk1"];
+const ANIM=["samruk1","samruk2"];
 function hiShow(){
   const el=$("hi");if(!el||!PROF||!S.pet||!S.av)return;
   if($("ob").classList.contains("on")||$("pl").classList.contains("on")||(typeof BT!=="undefined"&&BT))return;
