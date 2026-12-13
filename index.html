@@ -116,6 +116,9 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .emp img{width:32px!important;height:32px!important;max-width:none!important;object-fit:contain}
 
 #yProg .gchs{gap:6px}#yProg .gch{min-height:30px;padding:0 10px;font-size:13px}
+
+.fdsc{display:grid!important;grid-template-columns:1fr 1fr;width:100%;box-sizing:border-box}.fdsc button{min-height:36px!important}
+.yst{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important}.yst div{padding:9px 4px!important;border-radius:14px!important;align-items:center;justify-content:center;text-align:center}.yst b{font-size:19px!important;white-space:nowrap}.yst b small{font-size:11px!important}.yst span{font-size:11px!important;line-height:1.2;margin-top:2px}
 </style>
 </head>
 <body>
@@ -182,7 +185,7 @@ html{min-height:100%;height:auto}body{min-height:100vh;min-height:100dvh;box-siz
 <div class="petc" id="petc"></div>
 <div class="stats">
   <div class="st"><b id="sStreak">0</b><span>дней подряд</span></div>
-  <div class="st"><b id="sDone">0</b><span>тренировок</span></div>
+  <div class="st"><b id="sDone">0</b><span>трени­ровок</span></div>
   <div class="st"><b id="sMin">0</b><span>минут всего</span></div>
 </div>
 
@@ -3222,7 +3225,7 @@ function yogaProg(){const el=$("yProg");if(!el)return;
     pc=`<div class="ypc"><div class="th">${svgOf(yPose,P[yPose]?undefined:frames(yPose).slice(-1)[0])}</div><div><b>${esc(nm(yPose))}</b><small>${o.n} раз · всего ${fmt(o.t)}</small><small>Лучшее удержание: <em>${o.best} сек</em></small></div></div>
      <svg class="ych" viewBox="0 0 320 120" aria-label="Время в позе по тренировкам"><line x1="0" y1="104" x2="320" y2="104" class="ygr"/>${pts.length>1?`<polyline points="${pts.map((p,i)=>X(i)+","+Y(p[1])).join(" ")}" class="yln"/>`:""}${pts.map((p,i)=>`<circle cx="${X(i)}" cy="${Y(p[1])}" r="4" class="ydt"/><text x="${X(i)}" y="${Y(p[1])-9}" text-anchor="middle" class="ylb">${p[1]}</text>`).join("")}<text x="2" y="118" class="yax">${pts[0][0].slice(5).split("-").reverse().join(".")}</text><text x="318" y="118" text-anchor="end" class="yax">${pts[pts.length-1][0].slice(5).split("-").reverse().join(".")}</text></svg>
      <p class="sub" style="margin:4px 0 0">Секунды в позе за тренировку. Растёт вместе с программой.</p>`}
-  el.innerHTML=`<div class="yst"><div><b>${days.size}</b><span>тренировок</span></div><div><b>${fmt(tot)}</b><span>йоги всего</span></div><div><b>${streak()}</b><span>серия, дней</span></div><div><b>${poses.size}<small>/${allN}</small></b><span>поз освоено</span></div></div>
+  el.innerHTML=`<div class="yst"><div><b>${days.size}</b><span>тренировок</span></div><div><b>${fmt(tot)}</b><span>йоги</span></div><div><b>${streak()}</b><span>серия</span></div><div><b>${poses.size}<small>/${allN}</small></b><span>поз</span></div></div>
    ${yHeat()}
    <div class="gyc"><h3 class="ysh">Минуты по неделям</h3><svg class="ych" viewBox="0 0 320 132" aria-label="Минуты йоги по неделям">${bars}</svg></div>
    <div class="gyc"><h3 class="ysh">Последние 5 недель</h3><div class="ycal">${"Пн Вт Ср Чт Пт Сб Вс".split(" ").map(d=>`<span>${d}</span>`).join("")}${cal}</div></div>
