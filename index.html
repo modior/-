@@ -147,7 +147,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .ey-epalm .palm{animation:eyPM 5s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 50%}@keyframes eyPM{50%{transform:scale(1.03);opacity:.85}}
 @media (prefers-reduced-motion:reduce){.eyes *{animation:none!important}}
 
-.eyes circle{stroke:none!important}.eyes .eyp circle:nth-child(1){fill:#3aa7a0!important}.eyes .eyp circle:nth-child(2){fill:#141416!important}.eyes .eyp circle:nth-child(3){fill:#fff!important}
+.eyes .eyp circle{stroke:none!important}.eyes .eyp circle:nth-child(1){fill:#3aa7a0!important}.eyes .eyp circle:nth-child(2){fill:#141416!important}.eyes .eyp circle:nth-child(3){fill:#fff!important}
 
 .ey-mas .emd{transform-box:fill-box;transform-origin:50% 50%;animation:emP 1.1s ease-in-out infinite}@keyframes emP{50%{transform:scale(1.35)}}
 .ey-ebrow .emd{animation:emBr 2.4s ease-in-out infinite}.ey-ebrow .emd:nth-of-type(odd){animation-name:emBl}@keyframes emBl{0%,100%{transform:translateX(30px)}50%{transform:translateX(-10px)}}@keyframes emBr{0%,100%{transform:translateX(-30px)}50%{transform:translateX(10px)}}
@@ -157,6 +157,16 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .qc .th .qeye{width:100%;height:100%;object-fit:contain;display:block;padding:6px 2px;box-sizing:border-box}
 
 .tbart.tbdead{display:grid;place-items:center}.tbart.tbdead img{width:100%;height:100%;object-fit:contain;animation:tbKO .6s cubic-bezier(.2,1.4,.4,1) both}@keyframes tbKO{from{transform:scale(.6) rotate(-8deg);opacity:0}}.tbko{color:#3dbb72!important;font-weight:800}
+
+/* кегель */
+.keg .kr{transform-box:view-box;transform-origin:100px 70px}.keg .kt{font:800 13px system-ui,-apple-system,sans-serif;fill:currentColor}.keg circle{stroke-opacity:1}
+.kgS .kr{animation:kgC 10s ease-in-out infinite}.kgS .kt1{animation:kgT1 10s infinite}.kgS .kt2{animation:kgT2 10s infinite}
+@keyframes kgC{0%,100%{transform:scale(1)}8%,50%{transform:scale(.55)}58%{transform:scale(1)}}@keyframes kgT1{0%,50%{opacity:1}51%,100%{opacity:0}}@keyframes kgT2{0%,50%{opacity:0}51%,100%{opacity:1}}
+.kgF .kr{animation:kgC 2s ease-in-out infinite}.kgF .kt1{animation:kgT1 2s infinite}.kgF .kt2{animation:kgT2 2s infinite}
+.kgH .kr{animation:kgC 20s ease-in-out infinite}.kgH .kt1{animation:kgT1 20s infinite}.kgH .kt2{animation:kgT2 20s infinite}
+.kgL .kr{animation:kgLf 12s ease-in-out infinite}.kgL .kt1{animation:kgT1 12s infinite}.kgL .kt2{animation:kgT2 12s infinite}
+@keyframes kgLf{0%,100%{transform:scale(1)}8%,16%{transform:scale(.85)}24%,32%{transform:scale(.7)}40%,50%{transform:scale(.55)}58%,66%{transform:scale(.7)}74%,82%{transform:scale(.85)}90%{transform:scale(1)}}
+.kgR .kr{animation:kgB 8s ease-in-out infinite}.kgR .kt1{animation:kgT1 8s infinite}.kgR .kt2{animation:kgT2 8s infinite}@keyframes kgB{0%,100%{transform:scale(.8)}50%{transform:scale(1)}}
 </style>
 </head>
 <body>
@@ -1797,7 +1807,7 @@ var EYE={
  etai:["Виски и брови","Подушечками больших пальцев массируй виски кругами, а согнутыми указательными пальцами разглаживай брови от центра к вискам.",30,"taiyang temple massage eyes"],
  esqz:["Зажмуривание","Крепко зажмурься на 3 секунды, затем широко открой глаза на 3 секунды. Разгоняет кровоток вокруг глаз.",30,"eye squeeze exercise"]};
 const EYM={ebrow:[[52,38],[148,38]],ezan:[[90,40],[110,40]],ejing:[[92,68],[108,68]],esib:[[64,94],[136,94]],etai:[[26,58],[174,58]]};
-let EYN=0;function eyeSVG(id){const L=(cx,cls)=>{const k="ec"+(++EYN);return `<g class="eyw"><clipPath id="${k}"><path d="M${cx-27},70 Q${cx},46 ${cx+27},70 Q${cx},94 ${cx-27},70Z"/></clipPath><path d="M${cx-27},70 Q${cx},46 ${cx+27},70 Q${cx},94 ${cx-27},70Z" fill="#f6f1ea"/><g clip-path="url(#${k})"><g class="eyp ${cls}"><circle cx="${cx}" cy="70" r="12" fill="#3aa7a0"/><circle cx="${cx}" cy="70" r="6.5" fill="#141416"/><circle cx="${cx+4}" cy="66" r="2.6" fill="#fff"/></g></g><path d="M${cx-27},70 Q${cx},46 ${cx+27},70 Q${cx},94 ${cx-27},70Z" fill="none" stroke="currentColor" stroke-width="2.4"/></g>`};
+let EYN=0;function eyeSVG(id){if(id[0]==="k")return kegSVG(id);const L=(cx,cls)=>{const k="ec"+(++EYN);return `<g class="eyw"><clipPath id="${k}"><path d="M${cx-27},70 Q${cx},46 ${cx+27},70 Q${cx},94 ${cx-27},70Z"/></clipPath><path d="M${cx-27},70 Q${cx},46 ${cx+27},70 Q${cx},94 ${cx-27},70Z" fill="#f6f1ea"/><g clip-path="url(#${k})"><g class="eyp ${cls}"><circle cx="${cx}" cy="70" r="12" fill="#3aa7a0"/><circle cx="${cx}" cy="70" r="6.5" fill="#141416"/><circle cx="${cx+4}" cy="66" r="2.6" fill="#fff"/></g></g><path d="M${cx-27},70 Q${cx},46 ${cx+27},70 Q${cx},94 ${cx-27},70Z" fill="none" stroke="currentColor" stroke-width="2.4"/></g>`};
   const brows=`<path d="M40,42 Q64,30 90,40M110,40 Q136,30 160,42" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".7"/>`;
   if(id==="epalm")return `<svg viewBox="0 0 200 140" class="eyes ey-epalm" role="img" aria-label="${EYE[id][0]}">${brows}<path d="M42,72 Q70,84 98,72M102,72 Q130,84 158,72" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><g class="palm"><ellipse cx="66" cy="74" rx="40" ry="30" fill="#d9a074" opacity=".92"/><ellipse cx="134" cy="74" rx="40" ry="30" fill="#c98f63" opacity=".92"/><path d="M40,64 Q66,56 92,64M108,64 Q134,56 160,64" stroke="#a8724a" stroke-width="2" fill="none" opacity=".6"/></g></svg>`;
   if(EYM[id]){const pts=EYM[id];return `<svg viewBox="0 0 200 140" class="eyes ey-mas ey-${id}" role="img" aria-label="${EYE[id][0]}">${brows}<path d="M40,72 Q64,84 88,72M112,72 Q136,84 160,72" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M100,58 L96,92 Q100,96 104,92" fill="none" stroke="currentColor" stroke-width="2" opacity=".35" stroke-linecap="round"/>${pts.map(([x,y],i)=>`<g class="emd" style="animation-delay:${i%2?.15:0}s"><circle cx="${x}" cy="${y}" r="9" fill="#ef6a3c" opacity=".25"/><circle cx="${x}" cy="${y}" r="4.5" fill="#ef6a3c"/></g>`).join("")}</svg>`}
@@ -1807,7 +1817,22 @@ const QE={key:"eyes",title:"Гимнастика для глаз",quick:true,eye
 QE.steps=QE.ids.map(id=>({id,n:EYE[id][0],c:EYE[id][1],s:EYE[id][2]}));QE.min=Math.round(QE.steps.reduce((a,x)=>a+x.s+5,0)/60);
 QW.push(QE);
 
-$("qg").innerHTML=QW.map((q,i)=>`<button class="qc" data-q="${i}"><div class="th">${q.eye?`<img class="qeye" src="img/ui/eyes_card.webp" alt="">`:svgOf(q.ids[Math.min(1,q.ids.length-1)])}</div><b>${q.title}</b><span>≈ ${q.min} мин</span></button>`).join("");
+Object.assign(EYE,{
+ kfind:["Найди мышцы","Ляг на спину, колени согнуты. Представь, что останавливаешь мочеиспускание и сдерживаешь газы — это и есть мышцы тазового дна. Ягодицы, пресс и бёдра расслаблены, дыхание свободное.",30,"kegel exercises for men how to find"],
+ kslow:["Медленные сжатия","Сжимай мышцы тазового дна и подтягивай их вверх на 5 секунд, затем полностью расслабь на 5 секунд. Не задерживай дыхание.",60,"kegel exercises men slow"],
+ kfast:["Быстрые сжатия","Быстро сжал — сразу отпустил, примерно раз в секунду. Только мышцы тазового дна, ягодицы не напрягай.",30,"kegel exercises men quick flicks"],
+ krest:["Отдых","Полностью расслабься. Спокойный вдох животом — мышцы опускаются и отдыхают.",20,"relaxation breathing"],
+ khold:["Удержание","Сожми и удерживай 10 секунд, дыши спокойно. Затем 10 секунд полного расслабления. Если тяжело — держи 5.",60,"kegel hold exercise men"],
+ klift:["Лифт","Сжимай постепенно в три этапа: «первый этаж» — чуть-чуть, «второй» — сильнее, «третий» — максимум. Затем так же по этажам вниз и полностью отпусти.",60,"kegel elevator exercise"],
+ krelax:["Расслабление","Лёжа, дыши медленно и глубоко. С каждым выдохом отпускай напряжение в тазу, животе и бёдрах.",30,"pelvic floor relaxation breathing"]});
+function kegSVG(id){const P={kslow:"kgS",kfast:"kgF",khold:"kgH",klift:"kgL",krest:"kgR",krelax:"kgR",kfind:"kgR"}[id];
+  const lab=id==="kfind"?["Найди","мышцы"]:id==="krest"||id==="krelax"?["Вдох","Выдох"]:["Сжать","Отпустить"];
+  return `<svg viewBox="0 0 200 140" class="eyes keg ${P}" role="img" aria-label="${EYE[id][0]}"><circle cx="100" cy="70" r="56" fill="none" stroke="currentColor" stroke-width="2" opacity=".15"/><g class="kr"><circle cx="100" cy="70" r="46" fill="#3aa7a0" opacity=".18"/><circle cx="100" cy="70" r="46" fill="none" stroke="#3aa7a0" stroke-width="5"/></g><text x="100" y="76" text-anchor="middle" class="kt kt1">${lab[0]}</text><text x="100" y="76" text-anchor="middle" class="kt kt2">${lab[1]}</text></svg>`}
+const QK={key:"kegel",title:"Упражнения Кегеля",quick:true,eye:true,icon:null,ids:["kfind","kslow","krest","kfast","krest","khold","krest","klift","kfast","krelax"]};
+QK.steps=QK.ids.map(id=>({id,n:EYE[id][0],c:EYE[id][1],s:EYE[id][2]}));QK.min=Math.round(QK.steps.reduce((a,x)=>a+x.s+5,0)/60);
+QW.push(QK);
+
+$("qg").innerHTML=QW.map((q,i)=>`<button class="qc" data-q="${i}"><div class="th">${q.eye?(q.icon===null?svgOf("kslow"):`<img class="qeye" src="${q.icon||"img/ui/eyes_card.webp"}" alt="">`):svgOf(q.ids[Math.min(1,q.ids.length-1)])}</div><b>${q.title}</b><span>≈ ${q.min} мин</span></button>`).join("");
 $("qg").onclick=e=>{const b=e.target.closest(".qc");if(b)start(QW[+b.dataset.q])};
 
 /* ---- карта тела ---- */
