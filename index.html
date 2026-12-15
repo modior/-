@@ -171,6 +171,9 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .remc{background:var(--pan);border:1px solid var(--line);border-radius:18px;padding:14px}.remc input[type=time]{width:100%;margin:4px 0 10px;font-size:20px;font-weight:800}.remd{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:0 0 10px}.remd button{min-height:38px;padding:0;border-radius:12px;background:var(--chip);color:var(--mut);font-weight:800;font-size:13px}.remd button[aria-pressed=true]{background:var(--acc);color:#fff}.remc .tin{width:100%;margin-top:4px;box-sizing:border-box}
 
 .gyico.gyx2{width:auto!important;min-width:48px;padding:3px 6px;background:#f4efe8!important}.gyico.gyx2.sm{min-width:40px;padding:2px 4px}.gxi{display:block;width:auto;max-width:96px;object-fit:contain}.gyrow .gyico.gyx2{height:68px}
+
+.wnl{margin:0 0 6px;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:15px;line-height:1.35}
+.updb{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 78px);z-index:80;display:flex;align-items:center;gap:12px;padding:12px 12px 12px 16px;border-radius:18px;background:var(--ink);color:var(--bg);box-shadow:0 10px 30px #0006;animation:updIn .4s cubic-bezier(.2,1.3,.4,1) both;max-width:480px;margin:0 auto}.updb span{flex:1;display:flex;flex-direction:column}.updb small{opacity:.7;font-size:13px}.updb button{background:var(--acc);color:#fff;border:0;border-radius:12px;padding:0 16px;min-height:42px;font-weight:800;font-size:15px}@keyframes updIn{from{transform:translateY(30px);opacity:0}}
 </style>
 </head>
 <body>
@@ -2670,16 +2673,30 @@ function renderTB(){
   if($("tbHit"))$("tbHit").onclick=()=>{if(!S.pet||petStage()===0){toastMsg("Питомец ещё в яйце");return}eTick();if(G.energy<1){toastMsg("Нет энергии: "+eTxt()+" или потренируйся");return}G.energy--;const d=tbHit(2,"атака");save();toastMsg("−"+d+" боссу!");beep(660,.1);renderArena()};
 }
 
+
+/* ---- что нового и обновления ---- */
+const APPV="gs-v142",APPN=+APPV.slice(4);
+const WN=[{n:142,d:"16 декабря",t:["Зал: 70 упражнений, у каждого своя картинка","Кардио в зале теперь в минутах","Короткие тренировки: гимнастика для глаз с китайским массажем и упражнения Кегеля","Напоминания о тренировках через календарь iPhone (Профиль → Настройки)","Музыка: розовый и коричневый шум","Клуб: общая лента для всех, свои смайлики и реакции, можно удалять свои записи","Прогресс: карта мышц, графики по позам, замеры","Новые картинки всех поз йоги","Поверженный босс недели и фоны для всех 5 миров"]}];
+function wnCheck(){try{if(!PROF||$("hi").classList.contains("on")||$("sh").classList.contains("on")||$("pl").classList.contains("on")||$("ob").classList.contains("on"))return;
+  const has=Object.keys(S.done||{}).length||Object.keys(S.gym||{}).length;if(S.seenV==null&&!has){S.seenV=APPN;save();return}
+  const L=WN.filter(x=>x.n>(S.seenV||0));if(!L.length){if((S.seenV||0)<APPN){S.seenV=APPN;save()}return}
+  sheet(`<h2>Что нового</h2>${L.map(x=>`<p class="sub" style="margin:4px 0 8px">${x.d}</p><ul class="wnl">${x.t.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`).join("")}<button class="go" id="wnOk" style="width:100%;margin-top:6px">Понятно</button>`);
+  S.seenV=APPN;save();$("wnOk").onclick=()=>sheetClose()}catch(e){}}
+let updShown=false;
+async function updCheck(){if(updShown||location.protocol==="file:")return;try{const t=await(await fetch("sw.js?"+Date.now(),{cache:"no-store"})).text(),m=t.match(/gs-v(\d+)/);if(!m||+m[1]<=APPN)return;
+  updShown=true;const b=document.createElement("div");b.className="updb";b.innerHTML=`<span><b>Вышло обновление</b><small>Новые функции уже ждут</small></span><button>Обновить</button>`;document.body.append(b);
+  b.querySelector("button").onclick=async()=>{b.querySelector("button").textContent="…";try{const r=await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(e){}setTimeout(()=>location.reload(),400)}}catch(e){}}
+setTimeout(updCheck,5000);setInterval(updCheck,30*60e3);document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(updCheck,1500)});
 /* ================= ЕЖЕДНЕВНЫЙ БОНУС ================= */
 const DAILY=[[10,0],[15,0],[15,1],[25,0],[30,0],[20,2],[60,1]];
 function dailyCheck(){
   if(!PROF||!S.pet||$("hi").classList.contains("on")||$("sh").classList.contains("on")||$("ob").classList.contains("on")||$("pl").classList.contains("on"))return;
-  const td=ymd(new Date()),y=new Date();y.setDate(y.getDate()-1);const d=S.daily||{d:"",n:0};if(d.d===td)return;
+  const td=ymd(new Date()),y=new Date();y.setDate(y.getDate()-1);const d=S.daily||{d:"",n:0};if(d.d===td){wnCheck();return}
   const n=d.d===ymd(y)?d.n%7+1:1;
   sheet(`<h2>Бонус за вход</h2><p class="hint">Заходи каждый день — награда растёт. Пропустил день — серия начнётся заново.</p>
    <div class="dly">${DAILY.map(([c,p],i)=>`<div class="${i+1<n?"got":i+1===n?"now":""}"><span>День ${i+1}</span><b>${coinIco} ${c}</b>${p?`<small>${ICO.pot}×${p}</small>`:""}</div>`).join("")}</div>
    <button class="go" id="dlyOk" style="width:100%">Забрать: ${DAILY[n-1][0]} монет${DAILY[n-1][1]?" и зелье ×"+DAILY[n-1][1]:""}</button>`);
-  $("dlyOk").onclick=()=>{S.daily={d:td,n};S.coins+=DAILY[n-1][0];G.potions+=DAILY[n-1][1];save();sheetClose();toastMsg("+"+DAILY[n-1][0]+" монет");render()};
+  $("dlyOk").onclick=()=>{S.daily={d:td,n};S.coins+=DAILY[n-1][0];G.potions+=DAILY[n-1][1];save();sheetClose();toastMsg("+"+DAILY[n-1][0]+" монет");render();setTimeout(wnCheck,900)};
 }
 
 function toastMsg(t,h){const e=$("toast");if(h)e.innerHTML=t;else e.textContent=t;e.classList.add("on");setTimeout(()=>e.classList.remove("on"),2600)}
