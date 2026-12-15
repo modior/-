@@ -3100,13 +3100,14 @@ const gF=n=>Math.round(n*10)/10;
 const gPlan=d=>(S.gsch||{})[gWd(d)]||[];
 function gW(d){S.gym=S.gym||{};return S.gym[d]||(S.gym[d]={ex:[]})}
 const gDates=()=>Object.keys(S.gym||{}).filter(d=>S.gym[d].ex&&S.gym[d].ex.length).sort();
-function gSess(name){return gDates().map(d=>{const e=S.gym[d].ex.find(x=>x.n===name);if(!e)return null;let bw=0,be=0,vol=0;
+function gSess(name){return gDates().map(d=>{const e=S.gym[d].ex.find(x=>x.n===name);if(!e)return null;let bw=0,be=0,vol=0;if(e.g==="Кардио"){const m=e.s.reduce((a,s)=>a+gNum(s.r),0);return{d,bw:m,be:m,vol:m,s:e.s,c:1}}
   e.s.forEach(s=>{const w=gNum(s.w),r=gNum(s.r);bw=Math.max(bw,w);be=Math.max(be,gE1(w,r));vol+=w*r});return{d,bw,be,vol,s:e.s}}).filter(Boolean)}
 const gPrev=(n,d)=>{const a=gSess(n).filter(x=>x.d<d);return a.length?a[a.length-1]:null};
 const gBest=(n,d)=>gSess(n).filter(x=>x.d<d).reduce((m,x)=>Math.max(m,x.be),0);
 const gTxt=s=>s.filter(x=>gNum(x.r)).map(x=>gF(gNum(x.w))+"×"+gNum(x.r)).join(" · ");
 const gHasSets=w=>w.ex.some(e=>e.s.some(s=>gNum(s.r)>0));
-function gMeta(e,d){const p=gPrev(e.n,d),b=gBest(e.n,d),now=e.s.reduce((m,s)=>Math.max(m,gE1(gNum(s.w),gNum(s.r))),0);
+function gMeta(e,d){if(e.g==="Кардио"){const p=gPrev(e.n,d);return{t:p?"Прошлый раз, "+gNice(p.d)+": "+p.s.filter(x=>gNum(x.r)).map(x=>gNum(x.r)+" мин").join(" · "):"Первый раз — запиши, сколько минут",pr:false}}
+  const p=gPrev(e.n,d),b=gBest(e.n,d),now=e.s.reduce((m,s)=>Math.max(m,gE1(gNum(s.w),gNum(s.r))),0);
   return{t:p?"Прошлый раз, "+gNice(p.d)+": "+gTxt(p.s):"Первый раз — запиши стартовый вес",pr:b>0&&now>b}}
 const gChip=(g,on,attr)=>`<button class="gch${on?" on":""}" style="--c:${GG[g]||"#a8a29a"}" ${attr}><i></i>${esc(g)}</button>`;
 function gSaveSoon(){clearTimeout(gSaveT);gSaveT=setTimeout(save,500)}
@@ -3158,9 +3159,10 @@ function gymToday(){
    ${w.ex.length?"":(()=>{const src=gLastFor(gCur);return `<div class="gyc gyempty">Ещё нет упражнений за этот день.<br>${src?"Повтори прошлую тренировку или выбери":"Выбери"} упражнения ниже.${src?`<button class="go" data-a="rep" style="width:100%;margin-top:12px;font-size:16px">Повторить тренировку от ${gNice(src)}<small style="display:block;font-size:13px;font-weight:600;opacity:.85">${esc([...new Set(S.gym[src].ex.map(e=>e.g))].join(", "))} · ${S.gym[src].ex.length} упр.</small></button>`:""}</div>`})()}
    ${w.ex.map((e,i)=>{const m=gMeta(e,gCur);return `<div class="gyc gye"><div class="gyrow"><span class="gyico">${gIco(e.g,48)}</span><span class="gch on" style="--c:${GG[e.g]||"#a8a29a"}"><i></i>${esc(e.g)}</span><span class="gysp"></span><button class="gyic" data-a="delex" data-i="${i}" aria-label="Удалить упражнение">×</button></div>
     <h3>${esc(e.n)}<span class="gpr" id="gyPr${i}" ${m.pr?"":"hidden"}>Рекорд</span></h3><div class="gm">${esc(m.t)}</div>
-    <div class="gys"><span></span><span class="hd" style="text-align:center">Вес, кг (±2,5)</span><span></span><span class="hd">Повторы</span><span></span>
-    ${e.s.map((s,j)=>`<span class="n">${j+1}</span><span class="gst"><button data-a="ws" data-v="-2.5" data-i="${i}" data-j="${j}" aria-label="Минус 2,5 кг">−</button><input class="gyin" type="number" inputmode="decimal" step="any" min="0" data-f="w" data-i="${i}" data-j="${j}" value="${esc(s.w)}" aria-label="Вес, подход ${j+1}"><button data-a="ws" data-v="2.5" data-i="${i}" data-j="${j}" aria-label="Плюс 2,5 кг">+</button></span><span class="x2">×</span><input class="gyin" type="number" inputmode="numeric" min="0" data-f="r" data-i="${i}" data-j="${j}" value="${esc(s.r)}" aria-label="Повторы, подход ${j+1}"><button data-a="delset" data-i="${i}" data-j="${j}" aria-label="Удалить подход">−</button>`).join("")}</div>
-    <button class="gyadd" data-a="addset" data-i="${i}">+ Подход</button></div>`}).join("")}
+    ${e.g==="Кардио"?`<div class="gys"><span></span><span class="hd" style="text-align:center">Минуты (±5)</span><span></span><span></span><span></span>
+    ${e.s.map((s,j)=>`<span class="n">${j+1}</span><span class="gst"><button data-a="rs" data-v="-5" data-i="${i}" data-j="${j}" aria-label="Минус 5 минут">−</button><input class="gyin" type="number" inputmode="numeric" min="0" data-f="r" data-i="${i}" data-j="${j}" value="${esc(s.r)}" aria-label="Минуты, подход ${j+1}"><button data-a="rs" data-v="5" data-i="${i}" data-j="${j}" aria-label="Плюс 5 минут">+</button></span><span class="x2">мин</span><span></span><button data-a="delset" data-i="${i}" data-j="${j}" aria-label="Удалить подход">−</button>`).join("")}</div>`:`<div class="gys"><span></span><span class="hd" style="text-align:center">Вес, кг (±2,5)</span><span></span><span class="hd">Повторы</span><span></span>
+    ${e.s.map((s,j)=>`<span class="n">${j+1}</span><span class="gst"><button data-a="ws" data-v="-2.5" data-i="${i}" data-j="${j}" aria-label="Минус 2,5 кг">−</button><input class="gyin" type="number" inputmode="decimal" step="any" min="0" data-f="w" data-i="${i}" data-j="${j}" value="${esc(s.w)}" aria-label="Вес, подход ${j+1}"><button data-a="ws" data-v="2.5" data-i="${i}" data-j="${j}" aria-label="Плюс 2,5 кг">+</button></span><span class="x2">×</span><input class="gyin" type="number" inputmode="numeric" min="0" data-f="r" data-i="${i}" data-j="${j}" value="${esc(s.r)}" aria-label="Повторы, подход ${j+1}"><button data-a="delset" data-i="${i}" data-j="${j}" aria-label="Удалить подход">−</button>`).join("")}</div>`}
+    <button class="gyadd" data-a="addset" data-i="${i}">${e.g==="Кардио"?"+ Ещё отрезок":"+ Подход"}</button></div>`}).join("")}
    ${w.ex.length&&!w.fin?`<button class="go" data-a="fin" style="width:100%;margin-bottom:12px">Завершить тренировку · +10 монет</button>`:""}
    <div class="gyc"><h3 style="font-size:22px">Добавить упражнение</h3><div class="gchs" style="margin:10px 0">${groups.map(x=>gChip(x,x===g,`data-a="g" data-v="${x}"`)).join("")}</div>
     <div class="gyl">${lib.map(({n,c})=>{const on=w.ex.some(e=>e.n===n);return `<div class="gyli"><button class="gya" data-a="add" data-v="${esc(n)}"${on?" disabled":""}><span class="gyico sm">${gIco(g,30)}</span><span>${on?"✓":"+"} ${esc(n)}${c?"<small>своё</small>":""}${on?"<small>в тренировке</small>":""}</span></button>${c?`<button class="gyx" data-a="delc" data-v="${esc(n)}" aria-label="Убрать «${esc(n)}» из списка">×</button>`:""}</div>`}).join("")}</div>
@@ -3182,6 +3184,7 @@ function gymFinish(){const w=gW(gCur);if(w.fin)return;if(!gHasSets(w)){toastMsg(
   else if(a==="delex"){gW(gCur).ex.splice(i,1);save();gymToday()}
   else if(a==="addset"){const s=gW(gCur).ex[i].s,l=s[s.length-1]||{w:"",r:""};s.push({w:l.w,r:l.r});save();gymToday();const ins=r.querySelectorAll(`[data-i="${i}"][data-f="w"]`);if(ins.length)ins[ins.length-1].focus()}
   else if(a==="delset"){const ex=gW(gCur).ex,s=ex[i].s;s.splice(j,1);if(!s.length)ex.splice(i,1);save();gymToday()}
+  else if(a==="rs"){const st=gW(gCur).ex[i].s[j];st.r=String(Math.max(0,gNum(st.r)+ +v));save();gymToday()}
   else if(a==="ws"){const st=gW(gCur).ex[i].s[j];st.w=String(Math.max(0,gF(gNum(st.w)+ +v)));save();gymToday()}
   else if(a==="rep"){gRepeat()}
   else if(a==="delc"){const c=(S.gcust||{})[gAddG]||[],k=c.indexOf(v);if(k>=0){c.splice(k,1);save();gymToday();toastMsg("Убрано из списка, записи тренировок остались")}}
@@ -3219,12 +3222,12 @@ function gymProg(){
   const t=new Date(),fr=new Date(t);fr.setDate(t.getDate()-27);const fs=ymd(fr),gv={};ds.filter(d=>d>=fs).forEach(d=>S.gym[d].ex.forEach(e=>{gv[e.g]=(gv[e.g]||0)+e.s.length}));const mx=Math.max(1,...Object.values(gv));
   el.innerHTML=`<h2 class="ph">Прогресс</h2>${gHeat()}
    <div class="gyc"><label class="sub" for="gySel">Упражнение</label><select id="gySel">${names.map(n=>`<option${n===gEx?" selected":""}>${esc(n)}</option>`).join("")}</select>
-   <h2 style="margin-top:14px">${ss.length>1?(gain>=0?"+":"")+gF(gain)+" кг к расчётному максимуму":"Пока одна тренировка"}</h2>
+   ${l0.c?`<h2 style="margin-top:14px">${ss.length>1?(gain>=0?"+":"")+gain+" мин к первой тренировке":"Пока одна тренировка"}</h2>`:`<h2 style="margin-top:14px">${ss.length>1?(gain>=0?"+":"")+gF(gain)+" кг к расчётному максимуму":"Пока одна тренировка"}</h2>`}
    <p class="sub" style="margin:4px 0 0">${ss.length>1?"С "+gNice(f0.d)+" по "+gNice(l0.d)+" · "+ss.length+" тренировок":"Нужно минимум две, чтобы увидеть рост"}</p>
-   <div class="gleg"><span><i style="--c:#4b8ef0"></i>Расчётный максимум на 1 повтор</span><span><i style="--c:var(--acc)"></i>Лучший вес в подходе</span></div>
+   ${l0.c?`<div class="gleg"><span><i style="--c:var(--acc)"></i>Минут за тренировку</span></div>`:`<div class="gleg"><span><i style="--c:#4b8ef0"></i>Расчётный максимум на 1 повтор</span><span><i style="--c:var(--acc)"></i>Лучший вес в подходе</span></div>`}
    <div class="gfig"><svg id="gyCh" role="img" aria-label="График прогресса"></svg></div>
-   <table class="gtb"><tr><td>Лучший вес</td><td>${gF(bw)} кг</td></tr><tr><td>Расчётный максимум (1 повтор)</td><td>${gF(be)} кг</td></tr><tr><td>Самый большой объём за тренировку</td><td>${Math.round(bv).toLocaleString("ru-RU")} кг</td></tr></table>
-   <p class="sub" style="margin:8px 0 0">Расчётный максимум — по формуле Эпли: вес × (1 + повторы / 30). Если он растёт, растёт сила, даже при том же весе на штанге.</p></div>
+   ${l0.c?`<table class="gtb"><tr><td>Больше всего за тренировку</td><td>${bw} мин</td></tr><tr><td>Всего кардио</td><td>${ss.reduce((a,x)=>a+x.vol,0)} мин</td></tr></table>`:`<table class="gtb"><tr><td>Лучший вес</td><td>${gF(bw)} кг</td></tr><tr><td>Расчётный максимум (1 повтор)</td><td>${gF(be)} кг</td></tr><tr><td>Самый большой объём за тренировку</td><td>${Math.round(bv).toLocaleString("ru-RU")} кг</td></tr></table>
+   <p class="sub" style="margin:8px 0 0">Расчётный максимум — по формуле Эпли: вес × (1 + повторы / 30). Если он растёт, растёт сила, даже при том же весе на штанге.</p>`}</div>
    <div class="gyc"><h2>Подходов по группам за 4 недели</h2>${Object.keys(GG).filter(g=>gv[g]).map(g=>`<div class="gbar"><span>${g}</span><div style="--c:${GG[g]};width:${gv[g]/mx*100}%"></div><span>${gv[g]} подх.</span></div>`).join("")||'<p class="sub">За последние 4 недели записей нет</p>'}</div>`;
   $("gySel").onchange=e=>{gEx=e.target.value;gymProg()};
   const s=$("gyCh"),draw=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W)return;const L=40,R=10,T=10,B=26,vals=ss.flatMap(x=>[x.bw,x.be]).filter(v=>v>0);
