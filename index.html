@@ -167,6 +167,8 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .kgL .kr{animation:kgLf 12s ease-in-out infinite}.kgL .kt1{animation:kgT1 12s infinite}.kgL .kt2{animation:kgT2 12s infinite}
 @keyframes kgLf{0%,100%{transform:scale(1)}8%,16%{transform:scale(.85)}24%,32%{transform:scale(.7)}40%,50%{transform:scale(.55)}58%,66%{transform:scale(.7)}74%,82%{transform:scale(.85)}90%{transform:scale(1)}}
 .kgR .kr{animation:kgB 8s ease-in-out infinite}.kgR .kt1{animation:kgT1 8s infinite}.kgR .kt2{animation:kgT2 8s infinite}@keyframes kgB{0%,100%{transform:scale(.8)}50%{transform:scale(1)}}
+
+.remc{background:var(--pan);border:1px solid var(--line);border-radius:18px;padding:14px}.remc input[type=time]{width:100%;margin:4px 0 10px;font-size:20px;font-weight:800}.remd{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:0 0 10px}.remd button{min-height:38px;padding:0;border-radius:12px;background:var(--chip);color:var(--mut);font-weight:800;font-size:13px}.remd button[aria-pressed=true]{background:var(--acc);color:#fff}.remc .tin{width:100%;margin-top:4px;box-sizing:border-box}
 </style>
 </head>
 <body>
@@ -1828,7 +1830,7 @@ Object.assign(EYE,{
 function kegSVG(id){const P={kslow:"kgS",kfast:"kgF",khold:"kgH",klift:"kgL",krest:"kgR",krelax:"kgR",kfind:"kgR"}[id];
   const lab=id==="kfind"?["Найди","мышцы"]:id==="krest"||id==="krelax"?["Вдох","Выдох"]:["Сжать","Отпустить"];
   return `<svg viewBox="0 0 200 140" class="eyes keg ${P}" role="img" aria-label="${EYE[id][0]}"><circle cx="100" cy="70" r="56" fill="none" stroke="currentColor" stroke-width="2" opacity=".15"/><g class="kr"><circle cx="100" cy="70" r="46" fill="#3aa7a0" opacity=".18"/><circle cx="100" cy="70" r="46" fill="none" stroke="#3aa7a0" stroke-width="5"/></g><text x="100" y="76" text-anchor="middle" class="kt kt1">${lab[0]}</text><text x="100" y="76" text-anchor="middle" class="kt kt2">${lab[1]}</text></svg>`}
-const QK={key:"kegel",title:"Упражнения Кегеля",quick:true,eye:true,icon:null,ids:["kfind","kslow","krest","kfast","krest","khold","krest","klift","kfast","krelax"]};
+const QK={key:"kegel",title:"Упражнения Кегеля",quick:true,eye:true,icon:"img/ui/kegel_card.webp",ids:["kfind","kslow","krest","kfast","krest","khold","krest","klift","kfast","krelax"]};
 QK.steps=QK.ids.map(id=>({id,n:EYE[id][0],c:EYE[id][1],s:EYE[id][2]}));QK.min=Math.round(QK.steps.reduce((a,x)=>a+x.s+5,0)/60);
 QW.push(QK);
 
@@ -3338,14 +3340,38 @@ document.querySelectorAll("#bTabs button").forEach(b=>b.onclick=()=>bSub(b.datas
 /* настройки */
 function renderSettings(){const el=$("setx");if(!el)return;
   el.innerHTML=`<h3 class="lh">Режим приложения</h3><div class="ftabs" role="group" aria-label="Режим" style="grid-template-columns:repeat(2,minmax(0,1fr))"><button data-md="yoga" aria-pressed="${!GYM()}">Йога</button><button data-md="gym" aria-pressed="${GYM()}">Зал</button></div><p class="sub" style="margin-top:6px">Питомец, монеты, Арена и друзья общие для обоих режимов. Переключать можно и на вкладке «Сегодня».</p>
+   <h3 class="lh">Напоминания</h3><div id="remx"></div>
    <h3 class="lh">Оформление</h3><div class="ftabs" role="group" aria-label="Тема">${[["dark","Тёмная"],["light","Светлая"],["auto","Как в системе"]].map(([k,n])=>`<button data-th="${k}" aria-pressed="${(S.theme||"dark")===k}">${n}</button>`).join("")}</div>`;
   el.querySelectorAll("[data-th]").forEach(b=>b.onclick=()=>{S.theme=b.dataset.th;save();applyTheme();renderSettings()});
   el.querySelectorAll("[data-md]").forEach(b=>b.onclick=()=>{if((b.dataset.md==="gym")!==GYM())setMode(b.dataset.md)});
-  if(typeof renderMusic==="function")renderMusic();renderAcct()}
+  renderRem();if(typeof renderMusic==="function")renderMusic();renderAcct()}
 window.addEventListener("hashchange",showTab);
 
 setTimeout(pubSoon,3000);
 
+
+/* ---- напоминания (через календарь iPhone) ---- */
+const RDAY=["MO","TU","WE","TH","FR","SA","SU"];
+function remDef(){const g=GYM(),sch=S.gsch||GSCH0;return{t:g?"18:30":"08:00",d:g?Object.keys(sch).filter(k=>(sch[k]||[]).length).map(Number):[0,1,2,3,4,5,6],m:g?"Сегодня зал — запиши тренировку":"Пора на коврик — 15 минут йоги"}}
+function remICS(r){const [hh,mm]=r.t.split(":").map(Number),now=new Date();let st=new Date(now);st.setHours(hh,mm,0,0);
+  for(let i=0;i<8;i++){const wd=(st.getDay()+6)%7;if(r.d.includes(wd)&&st>now)break;st.setDate(st.getDate()+1);st.setHours(hh,mm,0,0)}
+  const p=n=>String(n).padStart(2,"0"),f=d=>`${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}T${p(d.getHours())}${p(d.getMinutes())}00`,u=new Date(),url=location.origin+location.pathname;
+  const esc2=x=>String(x).replace(/[\\,;]/g,m=>"\\"+m);
+  return ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Gibkaya sila//RU","CALSCALE:GREGORIAN","BEGIN:VEVENT","UID:gs-rem-"+Date.now()+"@gibkaya-sila","DTSTAMP:"+f(u),"DTSTART:"+f(st),"DURATION:PT20M",
+    "RRULE:FREQ=WEEKLY;BYDAY="+r.d.slice().sort().map(i=>RDAY[i]).join(","),"SUMMARY:"+esc2("Гибкая сила: "+r.m),"DESCRIPTION:"+esc2("Открой приложение: "+url),"URL:"+url,
+    "BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+esc2(r.m),"TRIGGER:PT0M","END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n")}
+function renderRem(){const el=$("remx");if(!el)return;const r=S.rem||remDef();
+  el.innerHTML=`<div class="remc"><label class="sub" for="remT">Время</label><input type="time" id="remT" class="gyin" value="${r.t}">
+   <div class="remd" role="group" aria-label="Дни">${WD.map((n,i)=>`<button data-rd="${i}" aria-pressed="${r.d.includes(i)}">${n}</button>`).join("")}</div>
+   <label class="sub" for="remM">Текст</label><input id="remM" class="tin" maxlength="60" value="${esc(r.m)}">
+   <a class="go" id="remGo" href="#" style="display:block;text-align:center;width:100%;margin-top:10px;text-decoration:none">Добавить в календарь iPhone</a>
+   <p class="sub" style="margin-top:6px">Откроется окно календаря — нажми «Добавить». Напоминание придёт как уведомление календаря и будет повторяться в выбранные дни. Чтобы изменить — удали старое событие в Календаре и добавь новое.</p></div>`;
+  const upd=()=>{const d=[...el.querySelectorAll("[data-rd]")].filter(b=>b.getAttribute("aria-pressed")==="true").map(b=>+b.dataset.rd);S.rem={t:$("remT").value||r.t,d,m:$("remM").value.trim()||remDef().m};save();
+    $("remGo").href="data:text/calendar;charset=utf-8,"+encodeURIComponent(remICS(S.rem))};
+  el.querySelectorAll("[data-rd]").forEach(b=>b.onclick=()=>{b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")==="true"?"false":"true");upd()});
+  $("remT").onchange=upd;$("remM").onchange=upd;upd();
+  $("remGo").onclick=e=>{if(!S.rem.d.length){e.preventDefault();toastMsg("Выбери хотя бы один день");return}};
+}
 /* ---- аккаунт ---- */
 function renderBak(){const el=$("bakx");if(!el)return;let L=[];try{L=JSON.parse(localStorage.getItem("gs-bak")||"[]")}catch(e){}
   if(!L.length){el.innerHTML="";return}
