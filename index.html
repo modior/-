@@ -758,7 +758,7 @@ body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area
 
 .gpr[hidden]{display:none}
 .gyico{display:inline-grid;place-items:center;width:52px;height:56px;border-radius:14px;background:var(--chip);color:var(--ink);flex:none}.gyico.sm{width:34px;height:38px;border-radius:10px}.gyl .gya{display:flex;align-items:center;gap:10px}
-</style><div class="msw" id="modeSwG" role="group" aria-label="Режим"></div><button class="wks wkg" id="wkG"><span><b>Расписание зала</b><small>Дни, упражнения и планы</small></span><i>›</i></button><div id="gyPet"></div><div id="gyMus"></div><div id="gyT"></div></div>
+</style><div class="msw" id="modeSwG" role="group" aria-label="Режим"></div><button class="wks wkg" id="wkG"><span><b>Расписание зала</b><small>Дни, упражнения и планы</small></span><i>›</i></button><div id="gyPet"></div><div hidden style="display:none" id="gyMus"></div><div id="gyT"></div></div>
 <div class="tab" id="g-program"><style>
 .gwk{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid var(--line);align-items:start}.gwk:last-child{border:0}.gwk b{padding-top:7px}
 @media(max-width:520px){.gwk{grid-template-columns:1fr}}
@@ -2675,7 +2675,7 @@ function renderTB(){
 
 
 /* ---- что нового и обновления ---- */
-const APPV="gs-v142",APPN=+APPV.slice(4);
+const APPV="gs-v143",APPN=+APPV.slice(4);
 const WN=[{n:142,d:"16 декабря",t:["Зал: 70 упражнений, у каждого своя картинка","Кардио в зале теперь в минутах","Короткие тренировки: гимнастика для глаз с китайским массажем и упражнения Кегеля","Напоминания о тренировках через календарь iPhone (Профиль → Настройки)","Музыка: розовый и коричневый шум","Клуб: общая лента для всех, свои смайлики и реакции, можно удалять свои записи","Прогресс: карта мышц, графики по позам, замеры","Новые картинки всех поз йоги","Поверженный босс недели и фоны для всех 5 миров"]}];
 function wnCheck(){try{if(!PROF||$("hi").classList.contains("on")||$("sh").classList.contains("on")||$("pl").classList.contains("on")||$("ob").classList.contains("on"))return;
   const has=Object.keys(S.done||{}).length||Object.keys(S.gym||{}).length;if(S.seenV==null&&!has){S.seenV=APPN;save();return}
