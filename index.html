@@ -174,6 +174,21 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 
 .wnl{margin:0 0 6px;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:15px;line-height:1.35}
 .updb{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 78px);z-index:80;display:flex;align-items:center;gap:12px;padding:12px 12px 12px 16px;border-radius:18px;background:var(--ink);color:var(--bg);box-shadow:0 10px 30px #0006;animation:updIn .4s cubic-bezier(.2,1.3,.4,1) both;max-width:480px;margin:0 auto}.updb span{flex:1;display:flex;flex-direction:column}.updb small{opacity:.7;font-size:13px}.updb button{background:var(--acc);color:#fff;border:0;border-radius:12px;padding:0 16px;min-height:42px;font-weight:800;font-size:15px}@keyframes updIn{from{transform:translateY(30px);opacity:0}}
+
+/* шея */
+.nk .nkh{transform-box:view-box;transform-origin:100px 96px}.nk .nkf{transform-box:view-box}.nk .nksh{transform-box:view-box;transform-origin:100px 140px}
+.nk-nnod .nkh{animation:nkNod 4s ease-in-out infinite}@keyframes nkNod{0%,100%{transform:none}45%,55%{transform:translateY(9px) scaleY(.9)}}
+.nk-ntl .nkh{animation:nkTL 6s ease-in-out infinite}@keyframes nkTL{0%,100%{transform:rotate(0)}30%,80%{transform:rotate(-24deg)}}
+.nk-ntr .nkh{animation:nkTR 6s ease-in-out infinite}@keyframes nkTR{0%,100%{transform:rotate(0)}30%,80%{transform:rotate(24deg)}}
+.nk-ntl .nkhand{animation:nkHL 6s ease-in-out infinite}@keyframes nkHL{0%,100%{transform:translate(0,0)}30%,80%{transform:translate(4px,6px)}}
+.nk-ntr .nkhand{animation:nkHR 6s ease-in-out infinite}@keyframes nkHR{0%,100%{transform:translate(0,0)}30%,80%{transform:translate(-4px,6px)}}
+.nk-nturn .nkf{animation:nkTu 5s ease-in-out infinite}@keyframes nkTu{0%,100%{transform:translateX(0)}25%{transform:translateX(-14px)}75%{transform:translateX(14px)}}
+.nk-nturn .nkh{animation:nkTu2 5s ease-in-out infinite;transform-origin:100px 50px}@keyframes nkTu2{0%,50%,100%{transform:scaleX(1)}25%,75%{transform:scaleX(.9)}}
+.nk-ntuck .nkh{animation:nkTk 4s ease-in-out infinite}@keyframes nkTk{0%,100%{transform:translateY(0)}40%,70%{transform:translateY(5px) scale(.95)}}
+.nk-nshr .nksh{animation:nkSh 3s ease-in-out infinite}@keyframes nkSh{0%,100%{transform:translateY(0)}35%{transform:translateY(-10px)}65%{transform:translateY(-4px) scaleX(1.03)}}
+.nk-nhalf .nkh{animation:nkHf 6s ease-in-out infinite}@keyframes nkHf{0%,100%{transform:rotate(-26deg) translateY(4px)}50%{transform:rotate(0) translateY(10px)}25%,75%{transform:rotate(0) translateY(10px)}}
+.nk-nhalf .nkh{animation-name:nkHf2}@keyframes nkHf2{0%,100%{transform:rotate(-26deg)}50%{transform:translateY(9px)}}
+.nk-nbr .nkh,.nk-nrel .nkh{animation:nkBr 6s ease-in-out infinite}@keyframes nkBr{50%{transform:translateY(-2px)}}.nk-nbr .nksh,.nk-nrel .nksh{animation:nkBs 6s ease-in-out infinite}@keyframes nkBs{50%{transform:translateY(3px)}}
 </style>
 </head>
 <body>
@@ -1818,7 +1833,7 @@ var EYE={
  etai:["Виски и брови","Подушечками больших пальцев массируй виски кругами, а согнутыми указательными пальцами разглаживай брови от центра к вискам.",30,"taiyang temple massage eyes"],
  esqz:["Зажмуривание","Крепко зажмурься на 3 секунды, затем широко открой глаза на 3 секунды. Разгоняет кровоток вокруг глаз.",30,"eye squeeze exercise"]};
 const EYM={ebrow:[[52,38],[148,38]],ezan:[[90,40],[110,40]],ejing:[[92,68],[108,68]],esib:[[64,94],[136,94]],etai:[[26,58],[174,58]]};
-let EYN=0;function eyeSVG(id){if(id[0]==="k")return kegSVG(id);const L=(cx,cls)=>{const k="ec"+(++EYN);return `<g class="eyw"><clipPath id="${k}"><path d="M${cx-27},70 Q${cx},46 ${cx+27},70 Q${cx},94 ${cx-27},70Z"/></clipPath><path d="M${cx-27},70 Q${cx},46 ${cx+27},70 Q${cx},94 ${cx-27},70Z" fill="#f6f1ea"/><g clip-path="url(#${k})"><g class="eyp ${cls}"><circle cx="${cx}" cy="70" r="12" fill="#3aa7a0"/><circle cx="${cx}" cy="70" r="6.5" fill="#141416"/><circle cx="${cx+4}" cy="66" r="2.6" fill="#fff"/></g></g><path d="M${cx-27},70 Q${cx},46 ${cx+27},70 Q${cx},94 ${cx-27},70Z" fill="none" stroke="currentColor" stroke-width="2.4"/></g>`};
+let EYN=0;function eyeSVG(id){if(id[0]==="k")return kegSVG(id);if(id[0]==="n")return neckSVG(id);const L=(cx,cls)=>{const k="ec"+(++EYN);return `<g class="eyw"><clipPath id="${k}"><path d="M${cx-27},70 Q${cx},46 ${cx+27},70 Q${cx},94 ${cx-27},70Z"/></clipPath><path d="M${cx-27},70 Q${cx},46 ${cx+27},70 Q${cx},94 ${cx-27},70Z" fill="#f6f1ea"/><g clip-path="url(#${k})"><g class="eyp ${cls}"><circle cx="${cx}" cy="70" r="12" fill="#3aa7a0"/><circle cx="${cx}" cy="70" r="6.5" fill="#141416"/><circle cx="${cx+4}" cy="66" r="2.6" fill="#fff"/></g></g><path d="M${cx-27},70 Q${cx},46 ${cx+27},70 Q${cx},94 ${cx-27},70Z" fill="none" stroke="currentColor" stroke-width="2.4"/></g>`};
   const brows=`<path d="M40,42 Q64,30 90,40M110,40 Q136,30 160,42" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".7"/>`;
   if(id==="epalm")return `<svg viewBox="0 0 200 140" class="eyes ey-epalm" role="img" aria-label="${EYE[id][0]}">${brows}<path d="M42,72 Q70,84 98,72M102,72 Q130,84 158,72" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><g class="palm"><ellipse cx="66" cy="74" rx="40" ry="30" fill="#d9a074" opacity=".92"/><ellipse cx="134" cy="74" rx="40" ry="30" fill="#c98f63" opacity=".92"/><path d="M40,64 Q66,56 92,64M108,64 Q134,56 160,64" stroke="#a8724a" stroke-width="2" fill="none" opacity=".6"/></g></svg>`;
   if(EYM[id]){const pts=EYM[id];return `<svg viewBox="0 0 200 140" class="eyes ey-mas ey-${id}" role="img" aria-label="${EYE[id][0]}">${brows}<path d="M40,72 Q64,84 88,72M112,72 Q136,84 160,72" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M100,58 L96,92 Q100,96 104,92" fill="none" stroke="currentColor" stroke-width="2" opacity=".35" stroke-linecap="round"/>${pts.map(([x,y],i)=>`<g class="emd" style="animation-delay:${i%2?.15:0}s"><circle cx="${x}" cy="${y}" r="9" fill="#ef6a3c" opacity=".25"/><circle cx="${x}" cy="${y}" r="4.5" fill="#ef6a3c"/></g>`).join("")}</svg>`}
@@ -1843,7 +1858,29 @@ const QK={key:"kegel",title:"Упражнения Кегеля",quick:true,eye:t
 QK.steps=QK.ids.map(id=>({id,n:EYE[id][0],c:EYE[id][1],s:EYE[id][2]}));QK.min=Math.round(QK.steps.reduce((a,x)=>a+x.s+5,0)/60);
 QW.push(QK);
 
-$("qg").innerHTML=QW.map((q,i)=>`<button class="qc" data-q="${i}"><div class="th">${q.eye?(q.icon===null?svgOf("kslow"):`<img class="qeye" src="${q.icon||"img/ui/eyes_card.webp"}" alt="">`):svgOf(q.ids[Math.min(1,q.ids.length-1)])}</div><b>${q.title}</b><span>≈ ${q.min} мин</span></button>`).join("");
+Object.assign(EYE,{
+ nbr:["Плечи вниз","Сядь ровно. Опусти плечи от ушей, макушка тянется вверх. Медленно дыши животом.",30,"neck relaxation breathing"],
+ nnod:["Кивки","Медленно опусти подбородок к груди, затем верни голову ровно. Назад не запрокидывай.",30,"neck flexion stretch"],
+ ntl:["Наклон влево","Ухо тянется к левому плечу, плечи остаются внизу. Можно мягко помочь левой рукой. Дыши.",30,"neck side tilt stretch"],
+ ntr:["Наклон вправо","Теперь ухо к правому плечу. Без рывков, лёгкое натяжение — не боль.",30,"neck side tilt stretch"],
+ nturn:["Повороты","Плавно поворачивай голову влево и вправо, взгляд за плечо. Подбородок на одном уровне.",30,"neck rotation exercise"],
+ ntuck:["Втягивание подбородка","Отведи голову назад, делая «двойной подбородок». Задержи 3 секунды и отпусти. Убирает «компьютерную шею».",30,"chin tuck exercise"],
+ nshr:["Вращение плечами","Поднимай плечи к ушам и делай большие круги назад. Шея расслаблена.",30,"shoulder rolls exercise"],
+ nhalf:["Полукруги головой","Подбородок у груди — медленно перекатывай голову от одного плеча к другому полукругом. Назад не запрокидывай.",30,"neck half circles"],
+ nrel:["Расслабление","Закрой глаза, опусти плечи. Почувствуй, как шея стала мягче. Несколько глубоких выдохов.",30,"neck relaxation"]});
+function neckSVG(id){const arr={ntl:"",ntr:"",nturn:"",nnod:""};
+  return `<svg viewBox="0 0 200 140" class="eyes nk nk-${id}" role="img" aria-label="${EYE[id][0]}">
+   <g class="nksh"><path d="M22,140 Q30,104 74,98 L126,98 Q170,104 178,140Z" fill="#e3a77c" stroke="#8a5a3c" stroke-width="2"/><path d="M60,140 Q66,118 100,116 Q134,118 140,140" fill="#2b2b2b" opacity=".85"/></g>
+   <rect x="88" y="74" width="24" height="30" rx="8" fill="#d9976c" stroke="#8a5a3c" stroke-width="2"/>
+   <g class="nkh"><ellipse cx="100" cy="50" rx="25" ry="29" fill="#e8b48a" stroke="#8a5a3c" stroke-width="2"/><path d="M75,44 Q76,18 100,20 Q126,18 125,44 Q118,30 100,30 Q82,30 75,44Z" fill="#3b2a22"/>
+    <g class="nkf"><circle cx="91" cy="52" r="2.4" fill="#2b2b2b"/><circle cx="109" cy="52" r="2.4" fill="#2b2b2b"/><path d="M100,55 L98,62 L101,62" fill="none" stroke="#8a5a3c" stroke-width="1.6" stroke-linecap="round"/><path d="M94,69 Q100,72 106,69" fill="none" stroke="#8a5a3c" stroke-width="1.8" stroke-linecap="round"/></g></g>
+   ${id==="ntl"||id==="ntr"?`<circle class="nkhand" cx="${id==="ntl"?62:138}" cy="38" r="9" fill="#e3a77c" stroke="#8a5a3c" stroke-width="2"/>`:""}
+  </svg>`}
+const QN={key:"neck",title:"Шея и плечи",quick:true,eye:true,icon:null,ids:["nbr","nnod","ntl","ntr","nturn","ntuck","nshr","nhalf","nrel"]};
+QN.steps=QN.ids.map(id=>({id,n:EYE[id][0],c:EYE[id][1],s:EYE[id][2]}));QN.min=Math.round(QN.steps.reduce((a,x)=>a+x.s+5,0)/60);
+QW.push(QN);
+
+$("qg").innerHTML=QW.map((q,i)=>`<button class="qc" data-q="${i}"><div class="th">${q.eye?(q.icon===null?svgOf(q.key==="neck"?"ntl":"kslow"):`<img class="qeye" src="${q.icon||"img/ui/eyes_card.webp"}" alt="">`):svgOf(q.ids[Math.min(1,q.ids.length-1)])}</div><b>${q.title}</b><span>≈ ${q.min} мин</span></button>`).join("");
 $("qg").onclick=e=>{const b=e.target.closest(".qc");if(b)start(QW[+b.dataset.q])};
 
 /* ---- карта тела ---- */
@@ -2675,8 +2712,8 @@ function renderTB(){
 
 
 /* ---- что нового и обновления ---- */
-const APPV="gs-v143",APPN=+APPV.slice(4);
-const WN=[{n:142,d:"16 декабря",t:["Зал: 70 упражнений, у каждого своя картинка","Кардио в зале теперь в минутах","Короткие тренировки: гимнастика для глаз с китайским массажем и упражнения Кегеля","Напоминания о тренировках через календарь iPhone (Профиль → Настройки)","Музыка: розовый и коричневый шум","Клуб: общая лента для всех, свои смайлики и реакции, можно удалять свои записи","Прогресс: карта мышц, графики по позам, замеры","Новые картинки всех поз йоги","Поверженный босс недели и фоны для всех 5 миров"]}];
+const APPV="gs-v144",APPN=+APPV.slice(4);
+const WN=[{n:144,d:"16 декабря",t:["Короткие тренировки: «Шея и плечи» — 9 упражнений против «компьютерной шеи»"]},{n:142,d:"16 декабря",t:["Зал: 70 упражнений, у каждого своя картинка","Кардио в зале теперь в минутах","Короткие тренировки: гимнастика для глаз с китайским массажем и упражнения Кегеля","Напоминания о тренировках через календарь iPhone (Профиль → Настройки)","Музыка: розовый и коричневый шум","Клуб: общая лента для всех, свои смайлики и реакции, можно удалять свои записи","Прогресс: карта мышц, графики по позам, замеры","Новые картинки всех поз йоги","Поверженный босс недели и фоны для всех 5 миров"]}];
 function wnCheck(){try{if(!PROF||$("hi").classList.contains("on")||$("sh").classList.contains("on")||$("pl").classList.contains("on")||$("ob").classList.contains("on"))return;
   const has=Object.keys(S.done||{}).length||Object.keys(S.gym||{}).length;if(S.seenV==null&&!has){S.seenV=APPN;save();return}
   const L=WN.filter(x=>x.n>(S.seenV||0));if(!L.length){if((S.seenV||0)<APPN){S.seenV=APPN;save()}return}
