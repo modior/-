@@ -202,6 +202,12 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 
 .phrem{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);display:flex;flex-direction:column}.phrem small{color:var(--mut);font-size:13px}.phrr{display:grid;grid-template-columns:1fr 132px;gap:8px;margin-top:8px}.phrr select,.phrr input{font:inherit;font-size:16px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px}
 .nav a.ndot{position:relative}.nav a.ndot::after{content:"";position:absolute;top:6px;left:calc(50% + 10px);width:9px;height:9px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 2px var(--bg)}
+
+.gyan{min-height:34px;padding:0 12px;border-radius:11px;background:var(--chip);color:var(--ink);border:0;font-weight:800;font-size:13px;margin-right:6px}.gyan.big{width:100%;min-height:44px;margin:8px 0;font-size:15px;background:var(--acc);color:#fff}
+.anst{display:inline-block;padding:4px 12px;border-radius:99px;font-weight:900;font-size:14px;margin:4px 0 8px;background:var(--chip)}.anst.up{background:#3dbb7233;color:#3dbb72}.anst.down{background:#e2564633;color:#e25646}.anst.flat{background:#f0b43c33;color:#d99a1c}
+.gtb b.up{color:#3dbb72}.gtb b.dn{color:#e25646}.annx{margin-top:10px;padding:12px 14px;border-radius:14px;background:var(--chip);display:flex;flex-direction:column}.annx small{color:var(--mut);font-size:12px}.annx b{font-size:17px}
+
+.gye .gyrow{flex-wrap:nowrap!important;gap:8px}.gye .gyrow .gch{flex:none}.gye .gyx2 .gxi{max-width:78px}.gye .gyan{flex:none;margin-right:0}
 </style>
 </head>
 <body>
@@ -2785,8 +2791,8 @@ async function phExport(pr){try{const [a,b]=pr,ia=await phImg(a+"_"+phPose),ib=a
   if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:"Мой прогресс"})}else{const u=URL.createObjectURL(blob),l=document.createElement("a");l.href=u;l.download=f.name;l.click();setTimeout(()=>URL.revokeObjectURL(u),4000)}}catch(e){if(e&&e.name!=="AbortError")toastMsg("Не получилось сохранить картинку")}}
 function phImg(k){return phSrc(k).then(u=>u?new Promise(ok=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>ok(null);i.src=u}):null)}
 /* ---- что нового и обновления ---- */
-const APPV="gs-v147",APPN=+APPV.slice(4);
-const WN=[{n:147,d:"16 декабря",t:["Фото-отчёт переехал во вкладку Прогресс, появилось еженедельное напоминание о фото"]},{n:145,d:"16 декабря",t:["Зал: фото-отчёт раз в неделю (спереди, сбоку, сзади) и сравнение «было — стало» за 1, 3 и 6 месяцев в Прогрессе"]},{n:144,d:"16 декабря",t:["Короткие тренировки: «Шея и плечи» — 9 упражнений против «компьютерной шеи»"]},{n:142,d:"16 декабря",t:["Зал: 70 упражнений, у каждого своя картинка","Кардио в зале теперь в минутах","Короткие тренировки: гимнастика для глаз с китайским массажем и упражнения Кегеля","Напоминания о тренировках через календарь iPhone (Профиль → Настройки)","Музыка: розовый и коричневый шум","Клуб: общая лента для всех, свои смайлики и реакции, можно удалять свои записи","Прогресс: карта мышц, графики по позам, замеры","Новые картинки всех поз йоги","Поверженный босс недели и фоны для всех 5 миров"]}];
+const APPV="gs-v148",APPN=+APPV.slice(4);
+const WN=[{n:148,d:"16 декабря",t:["Зал: кнопка «Анализ» у каждого упражнения — прогресс или регресс, что улучшить и какой вес брать в следующий раз","Новое упражнение сразу подставляет подходы и веса с прошлой тренировки"]},{n:147,d:"16 декабря",t:["Фото-отчёт переехал во вкладку Прогресс, появилось еженедельное напоминание о фото"]},{n:145,d:"16 декабря",t:["Зал: фото-отчёт раз в неделю (спереди, сбоку, сзади) и сравнение «было — стало» за 1, 3 и 6 месяцев в Прогрессе"]},{n:144,d:"16 декабря",t:["Короткие тренировки: «Шея и плечи» — 9 упражнений против «компьютерной шеи»"]},{n:142,d:"16 декабря",t:["Зал: 70 упражнений, у каждого своя картинка","Кардио в зале теперь в минутах","Короткие тренировки: гимнастика для глаз с китайским массажем и упражнения Кегеля","Напоминания о тренировках через календарь iPhone (Профиль → Настройки)","Музыка: розовый и коричневый шум","Клуб: общая лента для всех, свои смайлики и реакции, можно удалять свои записи","Прогресс: карта мышц, графики по позам, замеры","Новые картинки всех поз йоги","Поверженный босс недели и фоны для всех 5 миров"]}];
 function wnCheck(){try{if(!PROF||$("hi").classList.contains("on")||$("sh").classList.contains("on")||$("pl").classList.contains("on")||$("ob").classList.contains("on"))return;
   const has=Object.keys(S.done||{}).length||Object.keys(S.gym||{}).length;if(S.seenV==null&&!has){S.seenV=APPN;save();return}
   const L=WN.filter(x=>x.n>(S.seenV||0));if(!L.length){if((S.seenV||0)<APPN){S.seenV=APPN;save()}return}
@@ -3319,7 +3325,7 @@ function gymToday(){
    <input type="date" class="gyin" id="gyDate" value="${gCur}" style="margin-top:10px" aria-label="Выбрать дату"></div>
    ${w.fin?`<div class="gyok"><b>Тренировка завершена ✓</b><span>Награда получена. Можно дописать подходы — они сохранятся.</span></div>`:""}
    ${w.ex.length?"":(()=>{const src=gLastFor(gCur);return `<div class="gyc gyempty">Ещё нет упражнений за этот день.<br>${src?"Повтори прошлую тренировку или выбери":"Выбери"} упражнения ниже.${src?`<button class="go" data-a="rep" style="width:100%;margin-top:12px;font-size:16px">Повторить тренировку от ${gNice(src)}<small style="display:block;font-size:13px;font-weight:600;opacity:.85">${esc([...new Set(S.gym[src].ex.map(e=>e.g))].join(", "))} · ${S.gym[src].ex.length} упр.</small></button>`:""}</div>`})()}
-   ${w.ex.map((e,i)=>{const m=gMeta(e,gCur);return `<div class="gyc gye"><div class="gyrow"><span class="gyico${GXN.indexOf(e.n)>=0&&GXN.indexOf(e.n)<GXMAX?" gyx2":""}">${gExIco(e.n,e.g,60)}</span><span class="gch on" style="--c:${GG[e.g]||"#a8a29a"}"><i></i>${esc(e.g)}</span><span class="gysp"></span><button class="gyic" data-a="delex" data-i="${i}" aria-label="Удалить упражнение">×</button></div>
+   ${w.ex.map((e,i)=>{const m=gMeta(e,gCur);return `<div class="gyc gye"><div class="gyrow"><span class="gyico${GXN.indexOf(e.n)>=0&&GXN.indexOf(e.n)<GXMAX?" gyx2":""}">${gExIco(e.n,e.g,60)}</span><span class="gch on" style="--c:${GG[e.g]||"#a8a29a"}"><i></i>${esc(e.g)}</span><span class="gysp"></span>${e.g!=="Кардио"?`<button class="gyan" data-a="anl" data-v="${esc(e.n)}">Анализ</button>`:""}<button class="gyic" data-a="delex" data-i="${i}" aria-label="Удалить упражнение">×</button></div>
     <h3>${esc(e.n)}<span class="gpr" id="gyPr${i}" ${m.pr?"":"hidden"}>Рекорд</span></h3><div class="gm">${esc(m.t)}</div>
     ${e.g==="Кардио"?`<div class="gys"><span></span><span class="hd" style="text-align:center">Минуты (±5)</span><span></span><span></span><span></span>
     ${e.s.map((s,j)=>`<span class="n">${j+1}</span><span class="gst"><button data-a="rs" data-v="-5" data-i="${i}" data-j="${j}" aria-label="Минус 5 минут">−</button><input class="gyin" type="number" inputmode="numeric" min="0" data-f="r" data-i="${i}" data-j="${j}" value="${esc(s.r)}" aria-label="Минуты, подход ${j+1}"><button data-a="rs" data-v="5" data-i="${i}" data-j="${j}" aria-label="Плюс 5 минут">+</button></span><span class="x2">мин</span><span></span><button data-a="delset" data-i="${i}" data-j="${j}" aria-label="Удалить подход">−</button>`).join("")}</div>`:`<div class="gys"><span></span><span class="hd" style="text-align:center">Вес, кг (±2,5)</span><span></span><span class="hd">Повторы</span><span></span>
@@ -3335,7 +3341,37 @@ function gymToday(){
 function gLastFor(d){const pl=gPlan(d),ds=gDates().filter(x=>x<d).reverse();if(!ds.length)return null;
   const same=pl.length?ds.find(x=>{const gs=new Set(S.gym[x].ex.map(e=>e.g));return pl.every(g=>gs.has(g))||pl.some(g=>gs.has(g))&&S.gym[x].ex.every(e=>pl.includes(e.g))}):null;return same||ds[0]}
 function gRepeat(){const src=gLastFor(gCur);if(!src)return;const w=gW(gCur);if(w.ex.length)return;w.ex=S.gym[src].ex.map(e=>({n:e.n,g:e.g,s:e.s.map(x=>({w:x.w,r:x.r}))}));save();gymToday();toastMsg("Перенёс тренировку от "+gNice(src))}
-function gAddEx(n){const w=gW(gCur);if(w.ex.some(e=>e.n===n))return;const p=gPrev(n,gCur);w.ex.push({n,g:gAddG,s:p?p.s.map(s=>({w:s.w,r:s.r})):[{w:"",r:""}]});save();gymToday()}
+
+/* ---- анализ упражнения ---- */
+function gStep(n,g){return /гантел|молот|разводк|махи/i.test(n)?1:(g==="Ноги"||/станов|присед|жим ногами|тяга штанги/i.test(n))?5:2.5}
+function gAnalyze(n){const all=gSess(n).filter(x=>!x.c&&x.be>0&&!(x.d===ymd(new Date())&&!(S.gym[x.d]||{}).fin));const g=(Object.keys(GLIB).find(k=>GLIB[k].includes(n)))||((gW(gCur).ex.find(e=>e.n===n)||{}).g)||"";
+  if(all.length<2){sheet(`<h2>Анализ: ${esc(n)}</h2><p>Пока мало данных. Запиши это упражнение хотя бы на 2 тренировках — и я покажу, есть ли прогресс.</p><button class="go" onclick="sheetClose()" style="width:100%">Понятно</button>`);return}
+  const L=all.slice(-6),last=L[L.length-1],prev=L[L.length-2],f=L[0],best=all.reduce((a,b)=>b.be>a.be?b:a),sinceBest=all.length-1-all.lastIndexOf(best);
+  const avgPrev3=all.slice(-4,-1).reduce((a,x)=>a+x.be,0)/Math.max(1,all.slice(-4,-1).length),ch=(last.be-f.be)/f.be*100;
+  let st,stc;if(last.be>=best.be&&last.be>prev.be*1.005){st="Прогресс";stc="up"}else if(last.be<avgPrev3*.97){st="Регресс";stc="down"}else if(sinceBest>=3){st="Плато";stc="flat"}else{st="Стабильно";stc="flat"}
+  const sets=last.s.map(x=>({w:gNum(x.w),r:gNum(x.r)})).filter(x=>x.r>0),top=Math.max(...sets.map(x=>x.w)),reps=sets.map(x=>x.r),minR=Math.min(...reps),maxR=Math.max(...reps),step=gStep(n,g);
+  const tips=[];let nextW=top,nextR="8–12";
+  if(minR>=12){nextW=top+step;tips.push(`Все подходы по 12+ повторов — вес стал лёгким. В следующий раз добавь ${nf(step)} кг.`)}
+  else if(minR>=10&&prev&&gNum((prev.s[0]||{}).w)===top){nextW=top+step;tips.push(`Ты уверенно делаешь 10+ повторов с ${nf(top)} кг уже 2 тренировки — пора добавить ${nf(step)} кг.`)}
+  else if(maxR<6){nextW=Math.max(0,Math.round((top*.9)/step)*step);tips.push(`Меньше 6 повторов — вес тяжеловат для роста мышц. Сбавь до ~${nf(nextW)} кг и работай в 8–12.`)}
+  else{tips.push(`Держи ${nf(top)} кг и добавляй по 1 повтору в каждом подходе, пока не выйдет 12 — потом прибавляй вес.`)}
+  if(maxR>0&&minR/maxR<.6)tips.push("Повторы сильно падают от подхода к подходу — отдыхай дольше (2–3 мин) или чуть снизь вес в последних подходах.");
+  if(sets.length<3)tips.push(`Сейчас ${sets.length} ${sets.length===1?"подход":"подхода"}. Для роста лучше 3–4 рабочих подхода.`);else if(sets.length>5)tips.push("Больше 5 подходов на одно упражнение — лучше перенести часть объёма в другое упражнение на ту же группу.");
+  if(st==="Плато"){const alt=(GLIB[g]||[]).filter(x=>x!==n&&!gSess(x).slice(-3).length).slice(0,2);tips.push(`Нет нового рекорда ${sinceBest} ${sinceBest<5?"тренировки":"тренировок"}. Попробуй: неделю поработать с весом на 10% меньше и в другом диапазоне (6–8 или 12–15), затем вернуться.${alt.length?" Или замени на время: "+alt.join(", ")+".":""}`)}
+  if(st==="Регресс")tips.push("Результат ниже обычного. Частые причины — недосып, мало еды, усталость или слишком частые тренировки этой группы. Если так 2–3 раза подряд — сделай лёгкую неделю.");
+  const days=Math.round((gPd(last.d)-gPd(prev.d))/864e5);if(days>10)tips.push(`Между последними тренировками ${days} дн. Для прогресса делай это упражнение (или группу) каждые 4–7 дней.`);
+  if(g){const t=new Date(gPd(last.d));t.setDate(t.getDate()-6);const fs=ymd(t);let gs=0;gDates().filter(d=>d>=fs&&d<=last.d).forEach(d=>S.gym[d].ex.forEach(e=>{if(e.g===g)gs+=e.s.filter(x=>gNum(x.r)).length}));
+    if(gs&&gs<8)tips.push(`На «${g}» за неделю ${gs} подходов. Для роста нужно ~10–20 в неделю — добавь ещё упражнение или подходы.`);else if(gs>22)tips.push(`На «${g}» за неделю ${gs} подходов — это много, мышцы могут не успевать восстановиться.`)}
+  const spark=(()=>{const W=300,H=70,mn=Math.min(...L.map(x=>x.be)),mx=Math.max(...L.map(x=>x.be)),rg=Math.max(1,mx-mn),X=i=>L.length<2?W/2:10+i*(W-20)/(L.length-1),Y=v=>H-10-(v-mn)/rg*(H-24);
+    return `<svg viewBox="0 0 ${W} ${H}" class="ych"><polyline points="${L.map((x,i)=>X(i)+","+Y(x.be)).join(" ")}" class="yln"/>${L.map((x,i)=>`<circle cx="${X(i)}" cy="${Y(x.be)}" r="4" class="ydt"/>`).join("")}</svg>`})();
+  sheet(`<h2>Анализ: ${esc(n)}</h2><div class="anst ${stc}">${st}</div>
+   ${spark}<p class="sub" style="margin:2px 0 10px">Расчётный максимум за последние ${L.length} тренировок</p>
+   <table class="gtb"><tr><td>Расчётный максимум</td><td>${gF(f.be)} → ${gF(last.be)} кг <b class="${ch>=0?"up":"dn"}">${ch>=0?"+":""}${ch.toFixed(1).replace(".",",")}%</b></td></tr>
+   <tr><td>Последний раз</td><td>${sets.map(x=>nf(x.w)+"×"+x.r).join(", ")}</td></tr><tr><td>Рекорд</td><td>${gF(best.be)} кг · ${gNice(best.d)}</td></tr></table>
+   <h3 style="margin:14px 0 6px">Что улучшить</h3><ul class="wnl">${tips.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>
+   <div class="annx"><small>В следующий раз</small><b>${nf(nextW)} кг × ${nextR} · ${Math.max(3,Math.min(4,sets.length))} подхода</b></div>
+   <button class="go" id="anOk" style="width:100%;margin-top:10px">Понятно</button>`);$("anOk").onclick=()=>sheetClose()}
+function gAddEx(n){const w=gW(gCur);if(w.ex.some(e=>e.n===n))return;const p=gSess(n).filter(x=>x.d<gCur&&x.s.some(s=>gNum(s.r)||gNum(s.w))).pop()||null;w.ex.push({n,g:gAddG,s:p?p.s.map(s=>({w:s.w,r:s.r})):[{w:"",r:""}]});save();gymToday()}
 function gymFinish(){const w=gW(gCur);if(w.fin)return;if(!gHasSets(w)){toastMsg("Запиши хотя бы один подход с повторами");return}
   w.fin=true;coinMsg=null;addCoins(10,"тренировка в зале");gameReward("workout");save();toastMsg((coinMsg||"Тренировка записана")+" · питомец растёт");beep(880,.12);gymToday();if(G.mini>0)setTimeout(()=>{if(!$("sh").classList.contains("on"))openMini()},1200)}
 {const r=$("gyT");
@@ -3343,6 +3379,7 @@ function gymFinish(){const w=gW(gCur);if(w.fin)return;if(!gHasSets(w)){toastMsg(
   if(a==="day"){const d=gPd(gCur);d.setDate(d.getDate()+ +v);gCur=ymd(d);gAddG=null;gymToday()}
   else if(a==="g"){gAddG=v;gymToday()}
   else if(a==="add")gAddEx(v);
+  else if(a==="anl")gAnalyze(v);
   else if(a==="delex"){gW(gCur).ex.splice(i,1);save();gymToday()}
   else if(a==="addset"){const s=gW(gCur).ex[i].s,l=s[s.length-1]||{w:"",r:""};s.push({w:l.w,r:l.r});save();gymToday();const ins=r.querySelectorAll(`[data-i="${i}"][data-f="w"]`);if(ins.length)ins[ins.length-1].focus()}
   else if(a==="delset"){const ex=gW(gCur).ex,s=ex[i].s;s.splice(j,1);if(!s.length)ex.splice(i,1);save();gymToday()}
@@ -3387,12 +3424,13 @@ function gymProg(){
    <div class="gyc"><label class="sub" for="gySel">Упражнение</label><select id="gySel">${names.map(n=>`<option${n===gEx?" selected":""}>${esc(n)}</option>`).join("")}</select>
    ${l0.c?`<h2 style="margin-top:14px">${ss.length>1?(gain>=0?"+":"")+gain+" мин к первой тренировке":"Пока одна тренировка"}</h2>`:`<h2 style="margin-top:14px">${ss.length>1?(gain>=0?"+":"")+gF(gain)+" кг к расчётному максимуму":"Пока одна тренировка"}</h2>`}
    <p class="sub" style="margin:4px 0 0">${ss.length>1?"С "+gNice(f0.d)+" по "+gNice(l0.d)+" · "+ss.length+" тренировок":"Нужно минимум две, чтобы увидеть рост"}</p>
+   ${l0.c?"":`<button class="gyan big" data-anl="${esc(gEx)}">Анализ упражнения</button>`}
    ${l0.c?`<div class="gleg"><span><i style="--c:var(--acc)"></i>Минут за тренировку</span></div>`:`<div class="gleg"><span><i style="--c:#4b8ef0"></i>Расчётный максимум на 1 повтор</span><span><i style="--c:var(--acc)"></i>Лучший вес в подходе</span></div>`}
    <div class="gfig"><svg id="gyCh" role="img" aria-label="График прогресса"></svg></div>
    ${l0.c?`<table class="gtb"><tr><td>Больше всего за тренировку</td><td>${bw} мин</td></tr><tr><td>Всего кардио</td><td>${ss.reduce((a,x)=>a+x.vol,0)} мин</td></tr></table>`:`<table class="gtb"><tr><td>Лучший вес</td><td>${gF(bw)} кг</td></tr><tr><td>Расчётный максимум (1 повтор)</td><td>${gF(be)} кг</td></tr><tr><td>Самый большой объём за тренировку</td><td>${Math.round(bv).toLocaleString("ru-RU")} кг</td></tr></table>
    <p class="sub" style="margin:8px 0 0">Расчётный максимум — по формуле Эпли: вес × (1 + повторы / 30). Если он растёт, растёт сила, даже при том же весе на штанге.</p>`}</div>
    <div class="gyc"><h2>Подходов по группам за 4 недели</h2>${Object.keys(GG).filter(g=>gv[g]).map(g=>`<div class="gbar"><span>${g}</span><div style="--c:${GG[g]};width:${gv[g]/mx*100}%"></div><span>${gv[g]} подх.</span></div>`).join("")||'<p class="sub">За последние 4 недели записей нет</p>'}</div>`;
-  $("gySel").onchange=e=>{gEx=e.target.value;gymProg()};
+  el.querySelectorAll("[data-anl]").forEach(b=>b.onclick=()=>gAnalyze(b.dataset.anl));$("gySel").onchange=e=>{gEx=e.target.value;gymProg()};
   const s=$("gyCh"),draw=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W)return;const L=40,R=10,T=10,B=26,vals=ss.flatMap(x=>[x.bw,x.be]).filter(v=>v>0);
     if(!vals.length){s.innerHTML="";return}let lo=Math.min(...vals),hi=Math.max(...vals);const pad=Math.max(2,(hi-lo)*.15);lo=Math.max(0,lo-pad);hi+=pad;
     const t0=gPd(f0.d).getTime(),t1=gPd(l0.d).getTime(),X=d=>ss.length<2?L+(W-L-R)/2:L+(gPd(d).getTime()-t0)/(t1-t0||1)*(W-L-R),Y=v=>T+(hi-v)/(hi-lo)*(H-T-B);
