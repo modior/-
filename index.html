@@ -189,6 +189,16 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .nk-nhalf .nkh{animation:nkHf 6s ease-in-out infinite}@keyframes nkHf{0%,100%{transform:rotate(-26deg) translateY(4px)}50%{transform:rotate(0) translateY(10px)}25%,75%{transform:rotate(0) translateY(10px)}}
 .nk-nhalf .nkh{animation-name:nkHf2}@keyframes nkHf2{0%,100%{transform:rotate(-26deg)}50%{transform:translateY(9px)}}
 .nk-nbr .nkh,.nk-nrel .nkh{animation:nkBr 6s ease-in-out infinite}@keyframes nkBr{50%{transform:translateY(-2px)}}.nk-nbr .nksh,.nk-nrel .nksh{animation:nkBs 6s ease-in-out infinite}@keyframes nkBs{50%{transform:translateY(3px)}}
+
+/* фото-отчёт */
+.phc .phh{display:flex;flex-direction:column;margin-bottom:10px}.phc .phh small{color:var(--mut);font-size:13px}
+.phs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.phs button{position:relative;background:none;border:0;padding:0;display:flex;flex-direction:column;gap:4px;align-items:center;color:var(--ink);min-height:0}
+.phs .phi,.phtl .phi,.phcmp .phi{display:grid;place-items:center;width:100%;aspect-ratio:3/4;border-radius:14px;background:var(--chip) center/cover no-repeat;border:2px dashed var(--line);font-size:28px;color:var(--mut);font-weight:300}
+.phs button.on .phi{border:2px solid var(--ok)}.phs small,.phtl small{font-size:12px;color:var(--mut)}.phs i{position:absolute;top:4px;right:4px;width:26px;height:26px;border-radius:50%;background:#000a;color:#fff;font-style:normal;display:grid;place-items:center;font-size:16px}
+.phtl{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px;scrollbar-width:none}.phtl::-webkit-scrollbar{display:none}.phtl button{flex:none;width:72px;background:none;border:0;padding:0;display:flex;flex-direction:column;gap:3px;align-items:center;min-height:0}.phtl .phi{border:0}
+.phseg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:6px 0;padding:3px;border-radius:14px;background:var(--chip)}.phseg.sm{grid-template-columns:repeat(3,minmax(0,1fr))}.phseg button{min-height:34px;border-radius:11px;background:none;border:0;font-weight:800;font-size:13px;color:var(--mut);padding:0}.phseg button[aria-pressed=true]{background:var(--pan);color:var(--ink);box-shadow:0 1px 4px #0002}
+.phcmp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.phcmp figure{margin:0}.phcmp .phi{border:0}.phcmp figcaption{text-align:center;font-size:13px;color:var(--mut);margin-top:4px;font-weight:700}
+.phs.big .phi{aspect-ratio:3/4}
 </style>
 </head>
 <body>
@@ -791,7 +801,7 @@ body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area
 .gyc h2{font-size:24px}
 .ghm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}.ghm figure{margin:0;background:var(--bg);border-radius:16px;padding:10px;text-align:center;color:var(--ink)}.ghm svg{width:100%;max-height:300px;display:block;margin:0 auto}.ghm figcaption{font-size:12px;color:var(--mut);font-weight:700;margin-top:4px}
 #gyMeas .prog{margin-top:6px}
-</style><div id="gyG"></div><div id="gyMeas"></div></div>
+</style><div id="gyG"></div><div id="gyPh"></div><div id="gyMeas"></div></div>
 </div>
 <style>
 .ob{position:fixed;inset:0;z-index:20;background:var(--bg);overflow-y:auto;display:none;padding:calc(env(safe-area-inset-top) + 16px) max(5vw,18px) calc(env(safe-area-inset-bottom) + 20px)}
@@ -2711,9 +2721,62 @@ function renderTB(){
 }
 
 
+
+/* ---- фото-отчёт (фото хранятся только на телефоне, в IndexedDB) ---- */
+const PHP=[["f","Спереди"],["s","Сбоку"],["b","Сзади"]];let phDB=null,phURL={},phPer=1,phPose="f";
+function phOpen(){if(phDB)return phDB;phDB=new Promise((ok,no)=>{const r=indexedDB.open("gs-photos",1);r.onupgradeneeded=()=>r.result.createObjectStore("p");r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});return phDB}
+async function phPut(k,b){const db=await phOpen();return new Promise((ok,no)=>{const t=db.transaction("p","readwrite");t.objectStore("p").put(b,k);t.oncomplete=ok;t.onerror=()=>no(t.error)})}
+async function phGet(k){const db=await phOpen();return new Promise(ok=>{const r=db.transaction("p").objectStore("p").get(k);r.onsuccess=()=>ok(r.result||null);r.onerror=()=>ok(null)})}
+async function phDel(k){const db=await phOpen();return new Promise(ok=>{const t=db.transaction("p","readwrite");t.objectStore("p").delete(k);t.oncomplete=ok;t.onerror=ok})}
+const phWeek=(d=new Date())=>{const x=new Date(d);x.setDate(x.getDate()-(x.getDay()+6)%7);return ymd(x)};
+async function phSrc(k){if(phURL[k])return phURL[k];const b=await phGet(k);if(!b)return "";return phURL[k]=URL.createObjectURL(b)}
+function phShrink(file){return new Promise((ok,no)=>{const img=new Image(),u=URL.createObjectURL(file);img.onload=()=>{const m=1280,k=Math.min(1,m/Math.max(img.width,img.height)),c=document.createElement("canvas");c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext("2d").drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?ok(b):no(),"image/jpeg",.82)};img.onerror=()=>{URL.revokeObjectURL(u);no()};img.src=u})}
+function phPick(week,pose,done){const i=document.createElement("input");i.type="file";i.accept="image/*";i.onchange=async()=>{const f=i.files&&i.files[0];if(!f)return;try{const b=await phShrink(f),k=week+"_"+pose;await phPut(k,b);if(phURL[k]){URL.revokeObjectURL(phURL[k]);delete phURL[k]}
+  S.ph=S.ph||{};(S.ph[week]=S.ph[week]||{})[pose]=1;save();toastMsg("Фото сохранено");done&&done()}catch(e){toastMsg("Не получилось сохранить фото")}};i.click()}
+function phCard(){const w=phWeek(),have=(S.ph||{})[w]||{},n=PHP.filter(([k])=>have[k]).length;if(n===3)return "";
+  setTimeout(()=>{const c=$("phC");if(!c)return;c.querySelectorAll("[data-pp]").forEach(b=>b.onclick=()=>phPick(w,b.dataset.pp,()=>{gymToday()}));PHP.forEach(async([k])=>{if(have[k]){const u=await phSrc(w+"_"+k),im=c.querySelector(`[data-pp="${k}"] .phi`);if(im&&u)im.style.backgroundImage=`url(${u})`}})},0);
+  return `<div class="gyc phc" id="phC"><div class="phh"><b>Фото-отчёт недели</b><small>${n}/3 · раз в неделю, при одном свете и в одной позе</small></div>
+   <div class="phs">${PHP.map(([k,t])=>`<button data-pp="${k}" class="${have[k]?"on":""}" aria-label="Фото ${t.toLowerCase()}"><span class="phi">${have[k]?"":"+"}</span><small>${t}</small></button>`).join("")}</div></div>`}
+function phNear(k,d){const a=series(k);if(!a.length)return null;let b=a[0];a.forEach(x=>{if(Math.abs(gPd(x.d)-gPd(d))<Math.abs(gPd(b.d)-gPd(d)))b=x});return Math.abs(gPd(b.d)-gPd(d))<12*864e5?b.v:null}
+function phCmp(){const ws=Object.keys(S.ph||{}).filter(w=>S.ph[w][phPose]).sort();if(ws.length<2)return null;const last=ws[ws.length-1];
+  let first=ws[0];if(phPer){const t=gPd(last);t.setMonth(t.getMonth()-phPer);const lim=ymd(t);const c=ws.filter(w=>w<=lim);first=c.length?c[c.length-1]:ws[0]}if(first===last)first=ws[ws.length-2];return[first,last]}
+function phStats(a,b){const out=[];(typeof MG!=="undefined"?MG:[]).forEach(m=>{const x=phNear(m.k,a),y=phNear(m.k,b);if(x!=null&&y!=null){const d=y-x;out.push(`${m.n}: ${nf(x)} → ${nf(y)} ${m.u} (${d>0?"+":""}${nf(d)})`)}});
+  const be=new Date(gPd(b));be.setDate(be.getDate()+7);const bs=ymd(be),ds=gDates().filter(d=>d>=a&&d<bs);let vol=0;ds.forEach(d=>S.gym[d].ex.forEach(e=>e.s.forEach(s=>vol+=gNum(s.w)*gNum(s.r))));
+  const wk=Math.max(1,Math.round((gPd(b)-gPd(a))/(7*864e5)));out.push(`Тренировок: ${ds.length} за ${wk} нед. (≈${(ds.length/wk).toFixed(1).replace(".",",")} в неделю)`);if(vol)out.push(`Поднято всего: ${Math.round(vol).toLocaleString("ru-RU")} кг`);return out}
+async function phProg(){const el=$("gyPh");if(!el)return;const ws=Object.keys(S.ph||{}).sort();
+  if(!ws.length){el.innerHTML=`<div class="gyc"><h3 class="ysh">Фото-прогресс</h3><p class="sub" style="margin:0">Делай 3 фото раз в неделю — спереди, сбоку и сзади. Через месяц здесь появится сравнение «было — стало». Фото хранятся только на этом телефоне.</p></div>`;return}
+  const pr=phCmp();
+  el.innerHTML=`<div class="gyc"><h3 class="ysh">Фото-прогресс</h3>
+   <div class="phtl">${ws.slice().reverse().map(w=>`<button data-pw="${w}"><span class="phi" data-pk="${w}_${S.ph[w].f?"f":S.ph[w].s?"s":"b"}"></span><small>${gNice(w)}</small></button>`).join("")}</div>
+   ${pr?`<div class="phseg" role="group" aria-label="Период">${[[1,"1 мес"],[3,"3 мес"],[6,"6 мес"],[0,"Всё время"]].map(([v,t])=>`<button data-per="${v}" aria-pressed="${phPer===v}">${t}</button>`).join("")}</div>
+    <div class="phseg sm" role="group" aria-label="Ракурс">${PHP.map(([k,t])=>`<button data-pose="${k}" aria-pressed="${phPose===k}">${t}</button>`).join("")}</div>
+    <div class="phcmp"><figure><span class="phi" data-pk="${pr[0]}_${phPose}"></span><figcaption>${gNice(pr[0])}</figcaption></figure><figure><span class="phi" data-pk="${pr[1]}_${phPose}"></span><figcaption>${gNice(pr[1])}</figcaption></figure></div>
+    <ul class="wnl">${phStats(pr[0],pr[1]).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+    <button class="go" id="phShare" style="width:100%">Сохранить сравнение картинкой</button>
+    <p class="sub" style="margin:6px 0 0">Отправь эту картинку мне (Claude) в чат — опишу, что изменилось в фигуре, и подскажу, что подтянуть.</p>`
+   :`<p class="sub" style="margin:8px 0 0">Сравнение появится, когда будут фото «${PHP.find(x=>x[0]===phPose)[1].toLowerCase()}» хотя бы за 2 недели.</p>`}</div>`;
+  el.querySelectorAll("[data-pk]").forEach(async x=>{const u=await phSrc(x.dataset.pk);if(u)x.style.backgroundImage=`url(${u})`});
+  el.querySelectorAll("[data-per]").forEach(b=>b.onclick=()=>{phPer=+b.dataset.per;phProg()});el.querySelectorAll("[data-pose]").forEach(b=>b.onclick=()=>{phPose=b.dataset.pose;phProg()});
+  el.querySelectorAll("[data-pw]").forEach(b=>b.onclick=()=>phWeekSheet(b.dataset.pw));
+  if($("phShare"))$("phShare").onclick=()=>phExport(pr)}
+async function phWeekSheet(w){const have=(S.ph||{})[w]||{};
+  sheet(`<h2>Неделя с ${gNice(w)}</h2><div class="phs big">${PHP.map(([k,t])=>`<button data-pp="${k}" class="${have[k]?"on":""}"><span class="phi">${have[k]?"":"+"}</span><small>${t}</small>${have[k]?`<i data-pd="${k}" role="button" aria-label="Удалить фото">×</i>`:""}</button>`).join("")}</div><p class="sub">Нажми на ракурс, чтобы заменить фото. Фото хранятся только на этом телефоне.</p><button class="go" id="phOk" style="width:100%">Готово</button>`);
+  const c=$("shc");PHP.forEach(async([k])=>{if(have[k]){const u=await phSrc(w+"_"+k),im=c.querySelector(`[data-pp="${k}"] .phi`);if(im&&u)im.style.backgroundImage=`url(${u})`}});
+  c.querySelectorAll("[data-pp]").forEach(b=>b.onclick=e=>{if(e.target.dataset.pd)return;phPick(w,b.dataset.pp,()=>{phWeekSheet(w);phProg()})});
+  c.querySelectorAll("[data-pd]").forEach(x=>x.onclick=async e=>{e.stopPropagation();if(!confirm("Удалить это фото?"))return;const k=w+"_"+x.dataset.pd;await phDel(k);if(phURL[k]){URL.revokeObjectURL(phURL[k]);delete phURL[k]}delete S.ph[w][x.dataset.pd];if(!Object.keys(S.ph[w]).length)delete S.ph[w];save();phWeekSheet(w);phProg()});
+  $("phOk").onclick=()=>{sheetClose();try{gymToday()}catch(e){}}}
+async function phExport(pr){try{const [a,b]=pr,ia=await phImg(a+"_"+phPose),ib=await phImg(b+"_"+phPose);if(!ia||!ib)return;
+  const W=1080,h=Math.round(W/2*1.4),c=document.createElement("canvas");c.width=W;const st=phStats(a,b);c.height=140+h+60+st.length*44+60;const x=c.getContext("2d");
+  x.fillStyle="#16140f";x.fillRect(0,0,W,c.height);x.fillStyle="#fff";x.font="800 52px system-ui,-apple-system,sans-serif";x.fillText("Мой прогресс",40,90);
+  const draw=(im,ox)=>{const k=Math.max((W/2-30)/im.width,h/im.height),w2=im.width*k,h2=im.height*k;x.save();x.beginPath();x.roundRect?x.roundRect(ox,130,W/2-30,h,24):x.rect(ox,130,W/2-30,h);x.clip();x.drawImage(im,ox+(W/2-30-w2)/2,130+(h-h2)/2,w2,h2);x.restore()};
+  draw(ia,20);draw(ib,W/2+10);x.font="700 36px system-ui,-apple-system,sans-serif";x.fillStyle="#ef6a3c";x.fillText("Было · "+gNice(a),40,130+h+50);x.fillText("Стало · "+gNice(b),W/2+30,130+h+50);
+  x.fillStyle="#e9e3da";x.font="500 32px system-ui,-apple-system,sans-serif";st.forEach((t,i)=>x.fillText(t,40,130+h+110+i*44));x.fillStyle="#8b8478";x.font="500 26px system-ui,-apple-system,sans-serif";x.fillText("Гибкая сила",40,c.height-30);
+  const blob=await new Promise(ok=>c.toBlob(ok,"image/jpeg",.9)),f=new File([blob],"progress-"+b+".jpg",{type:"image/jpeg"});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:"Мой прогресс"})}else{const u=URL.createObjectURL(blob),l=document.createElement("a");l.href=u;l.download=f.name;l.click();setTimeout(()=>URL.revokeObjectURL(u),4000)}}catch(e){if(e&&e.name!=="AbortError")toastMsg("Не получилось сохранить картинку")}}
+function phImg(k){return phSrc(k).then(u=>u?new Promise(ok=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>ok(null);i.src=u}):null)}
 /* ---- что нового и обновления ---- */
-const APPV="gs-v144",APPN=+APPV.slice(4);
-const WN=[{n:144,d:"16 декабря",t:["Короткие тренировки: «Шея и плечи» — 9 упражнений против «компьютерной шеи»"]},{n:142,d:"16 декабря",t:["Зал: 70 упражнений, у каждого своя картинка","Кардио в зале теперь в минутах","Короткие тренировки: гимнастика для глаз с китайским массажем и упражнения Кегеля","Напоминания о тренировках через календарь iPhone (Профиль → Настройки)","Музыка: розовый и коричневый шум","Клуб: общая лента для всех, свои смайлики и реакции, можно удалять свои записи","Прогресс: карта мышц, графики по позам, замеры","Новые картинки всех поз йоги","Поверженный босс недели и фоны для всех 5 миров"]}];
+const APPV="gs-v145",APPN=+APPV.slice(4);
+const WN=[{n:145,d:"16 декабря",t:["Зал: фото-отчёт раз в неделю (спереди, сбоку, сзади) и сравнение «было — стало» за 1, 3 и 6 месяцев в Прогрессе"]},{n:144,d:"16 декабря",t:["Короткие тренировки: «Шея и плечи» — 9 упражнений против «компьютерной шеи»"]},{n:142,d:"16 декабря",t:["Зал: 70 упражнений, у каждого своя картинка","Кардио в зале теперь в минутах","Короткие тренировки: гимнастика для глаз с китайским массажем и упражнения Кегеля","Напоминания о тренировках через календарь iPhone (Профиль → Настройки)","Музыка: розовый и коричневый шум","Клуб: общая лента для всех, свои смайлики и реакции, можно удалять свои записи","Прогресс: карта мышц, графики по позам, замеры","Новые картинки всех поз йоги","Поверженный босс недели и фоны для всех 5 миров"]}];
 function wnCheck(){try{if(!PROF||$("hi").classList.contains("on")||$("sh").classList.contains("on")||$("pl").classList.contains("on")||$("ob").classList.contains("on"))return;
   const has=Object.keys(S.done||{}).length||Object.keys(S.gym||{}).length;if(S.seenV==null&&!has){S.seenV=APPN;save();return}
   const L=WN.filter(x=>x.n>(S.seenV||0));if(!L.length){if((S.seenV||0)<APPN){S.seenV=APPN;save()}return}
@@ -3241,7 +3304,7 @@ function gymToday(){
   gDates().filter(d=>d>=ws).forEach(d=>S.gym[d].ex.forEach(e=>e.s.forEach(s=>vol+=gNum(s.w)*gNum(s.r))));
   const lib=(GLIB[g]||[]).map(n=>({n,c:0})).concat(((S.gcust||{})[g]||[]).filter(n=>!(GLIB[g]||[]).includes(n)).map(n=>({n,c:1})));
   const groups=[...pl,...Object.keys(GG).filter(x=>!pl.includes(x))];
-  el.innerHTML=`   <div class="stats"><div class="st"><b>${streak()}</b><span>дней подряд</span></div><div class="st"><b>${gymFin().length}</b><span>тренировок</span></div><div class="st"><b>${Math.round(vol).toLocaleString("ru-RU")}</b><span>кг за неделю</span></div></div>
+  el.innerHTML=phCard()+`   <div class="stats"><div class="st"><b>${streak()}</b><span>дней подряд</span></div><div class="st"><b>${gymFin().length}</b><span>тренировок</span></div><div class="st"><b>${Math.round(vol).toLocaleString("ru-RU")}</b><span>кг за неделю</span></div></div>
    <div class="gyc gyd"><div class="gyrow"><button class="gyic" data-a="day" data-v="-1" aria-label="Предыдущий день">‹</button><div class="gysp"><h2>${gCur===td?"Сегодня, ":""}${gNice(gCur)}</h2><p>${GWDF[gWd(gCur)]} · ${pl.length?"по плану: "+pl.join(", "):"по плану отдых"}</p></div><button class="gyic" data-a="day" data-v="1" aria-label="Следующий день">›</button></div>
    <input type="date" class="gyin" id="gyDate" value="${gCur}" style="margin-top:10px" aria-label="Выбрать дату"></div>
    ${w.fin?`<div class="gyok"><b>Тренировка завершена ✓</b><span>Награда получена. Можно дописать подходы — они сохранятся.</span></div>`:""}
@@ -3301,6 +3364,7 @@ $("gyP").addEventListener("click",ev=>{const b=ev.target.closest("[data-a]");if(
   else if(a==="open"){gCur=v;gAddG=null;location.hash="today"}});
 
 function gymProg(){
+  try{phProg()}catch(e){}
   const el=$("gyG");if(!el)return;const ds=gDates();if(gRO){gRO.disconnect();gRO=null}
   const ps=$("progressSec");if(ps&&$("gyMeas")&&ps.parentNode!==$("gyMeas")){$("gyMeas").append(ps);const h=ps.querySelector(".ph");if(h)h.textContent="Замеры тела";const pp=ps.querySelector(":scope>p");if(pp)pp.textContent="Меряй раз в неделю, утром, в одно и то же время. Так рост мышц и изменения веса видны честно.";}
   setTimeout(()=>{try{renderProg()}catch(e){}},0);
