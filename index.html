@@ -199,6 +199,9 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .phseg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:6px 0;padding:3px;border-radius:14px;background:var(--chip)}.phseg.sm{grid-template-columns:repeat(3,minmax(0,1fr))}.phseg button{min-height:34px;border-radius:11px;background:none;border:0;font-weight:800;font-size:13px;color:var(--mut);padding:0}.phseg button[aria-pressed=true]{background:var(--pan);color:var(--ink);box-shadow:0 1px 4px #0002}
 .phcmp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.phcmp figure{margin:0}.phcmp .phi{border:0}.phcmp figcaption{text-align:center;font-size:13px;color:var(--mut);margin-top:4px;font-weight:700}
 .phs.big .phi{aspect-ratio:3/4}
+
+.phrem{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);display:flex;flex-direction:column}.phrem small{color:var(--mut);font-size:13px}.phrr{display:grid;grid-template-columns:1fr 132px;gap:8px;margin-top:8px}.phrr select,.phrr input{font:inherit;font-size:16px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px}
+.nav a.ndot{position:relative}.nav a.ndot::after{content:"";position:absolute;top:6px;left:calc(50% + 10px);width:9px;height:9px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 2px var(--bg)}
 </style>
 </head>
 <body>
@@ -2734,19 +2737,26 @@ function phShrink(file){return new Promise((ok,no)=>{const img=new Image(),u=URL
 function phPick(week,pose,done){const i=document.createElement("input");i.type="file";i.accept="image/*";i.onchange=async()=>{const f=i.files&&i.files[0];if(!f)return;try{const b=await phShrink(f),k=week+"_"+pose;await phPut(k,b);if(phURL[k]){URL.revokeObjectURL(phURL[k]);delete phURL[k]}
   S.ph=S.ph||{};(S.ph[week]=S.ph[week]||{})[pose]=1;save();toastMsg("Фото сохранено");done&&done()}catch(e){toastMsg("Не получилось сохранить фото")}};i.click()}
 function phCard(){const w=phWeek(),have=(S.ph||{})[w]||{},n=PHP.filter(([k])=>have[k]).length;if(n===3)return "";
-  setTimeout(()=>{const c=$("phC");if(!c)return;c.querySelectorAll("[data-pp]").forEach(b=>b.onclick=()=>phPick(w,b.dataset.pp,()=>{gymToday()}));PHP.forEach(async([k])=>{if(have[k]){const u=await phSrc(w+"_"+k),im=c.querySelector(`[data-pp="${k}"] .phi`);if(im&&u)im.style.backgroundImage=`url(${u})`}})},0);
+  setTimeout(()=>{const c=$("phC");if(!c)return;c.querySelectorAll("[data-pp]").forEach(b=>b.onclick=()=>phPick(w,b.dataset.pp,()=>{phProg();phDot()}));PHP.forEach(async([k])=>{if(have[k]){const u=await phSrc(w+"_"+k),im=c.querySelector(`[data-pp="${k}"] .phi`);if(im&&u)im.style.backgroundImage=`url(${u})`}})},0);
   return `<div class="gyc phc" id="phC"><div class="phh"><b>Фото-отчёт недели</b><small>${n}/3 · раз в неделю, при одном свете и в одной позе</small></div>
    <div class="phs">${PHP.map(([k,t])=>`<button data-pp="${k}" class="${have[k]?"on":""}" aria-label="Фото ${t.toLowerCase()}"><span class="phi">${have[k]?"":"+"}</span><small>${t}</small></button>`).join("")}</div></div>`}
+
+function phRemHTML(){const r=S.phRem||{day:6,t:"10:00"};return `<div class="phrem"><b>Напоминание о фото</b><small>Каждую неделю придёт уведомление календаря iPhone</small>
+  <div class="phrr"><select id="phRd" aria-label="День">${WD.map((n,i)=>`<option value="${i}"${i===r.day?" selected":""}>${["Понедельник","Вторник","Среда","Четверг","Пятница","Суббота","Воскресенье"][i]}</option>`).join("")}</select><input type="time" id="phRt" value="${r.t}" aria-label="Время"></div>
+  <a class="go" id="phRgo" href="#" style="display:block;text-align:center;width:100%;text-decoration:none;margin-top:8px">Добавить напоминание в календарь</a></div>`}
+function phRemBind(){const d=$("phRd"),t=$("phRt"),a=$("phRgo");if(!a)return;const upd=()=>{S.phRem={day:+d.value,t:t.value||"10:00"};save();a.href="data:text/calendar;charset=utf-8,"+encodeURIComponent(remICS({t:S.phRem.t,d:[S.phRem.day],m:"Фото-отчёт недели: спереди, сбоку, сзади"}))};d.onchange=upd;t.onchange=upd;upd()}
+function phDot(){try{const a=document.querySelector('.nav a[data-t="poses"]');if(!a)return;const w=phWeek(),h=(S.ph||{})[w]||{},need=GYM()&&PHP.some(([k])=>!h[k])&&(new Date().getDay()+6)%7>=((S.phRem||{day:6}).day);a.classList.toggle("ndot",!!need)}catch(e){}}
+setTimeout(phDot,2500);document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(phDot,1000)});
 function phNear(k,d){const a=series(k);if(!a.length)return null;let b=a[0];a.forEach(x=>{if(Math.abs(gPd(x.d)-gPd(d))<Math.abs(gPd(b.d)-gPd(d)))b=x});return Math.abs(gPd(b.d)-gPd(d))<12*864e5?b.v:null}
 function phCmp(){const ws=Object.keys(S.ph||{}).filter(w=>S.ph[w][phPose]).sort();if(ws.length<2)return null;const last=ws[ws.length-1];
   let first=ws[0];if(phPer){const t=gPd(last);t.setMonth(t.getMonth()-phPer);const lim=ymd(t);const c=ws.filter(w=>w<=lim);first=c.length?c[c.length-1]:ws[0]}if(first===last)first=ws[ws.length-2];return[first,last]}
 function phStats(a,b){const out=[];(typeof MG!=="undefined"?MG:[]).forEach(m=>{const x=phNear(m.k,a),y=phNear(m.k,b);if(x!=null&&y!=null){const d=y-x;out.push(`${m.n}: ${nf(x)} → ${nf(y)} ${m.u} (${d>0?"+":""}${nf(d)})`)}});
   const be=new Date(gPd(b));be.setDate(be.getDate()+7);const bs=ymd(be),ds=gDates().filter(d=>d>=a&&d<bs);let vol=0;ds.forEach(d=>S.gym[d].ex.forEach(e=>e.s.forEach(s=>vol+=gNum(s.w)*gNum(s.r))));
   const wk=Math.max(1,Math.round((gPd(b)-gPd(a))/(7*864e5)));out.push(`Тренировок: ${ds.length} за ${wk} нед. (≈${(ds.length/wk).toFixed(1).replace(".",",")} в неделю)`);if(vol)out.push(`Поднято всего: ${Math.round(vol).toLocaleString("ru-RU")} кг`);return out}
-async function phProg(){const el=$("gyPh");if(!el)return;const ws=Object.keys(S.ph||{}).sort();
-  if(!ws.length){el.innerHTML=`<div class="gyc"><h3 class="ysh">Фото-прогресс</h3><p class="sub" style="margin:0">Делай 3 фото раз в неделю — спереди, сбоку и сзади. Через месяц здесь появится сравнение «было — стало». Фото хранятся только на этом телефоне.</p></div>`;return}
+async function phProg(){const el=$("gyPh");if(!el)return;const ws=Object.keys(S.ph||{}).sort();phDot();
+  if(!ws.length){el.innerHTML=phCard()+`<div class="gyc"><h3 class="ysh">Фото-прогресс</h3><p class="sub" style="margin:0">Делай 3 фото раз в неделю — спереди, сбоку и сзади. Через месяц здесь появится сравнение «было — стало». Фото хранятся только на этом телефоне.</p>${phRemHTML()}</div>`;phRemBind();return}
   const pr=phCmp();
-  el.innerHTML=`<div class="gyc"><h3 class="ysh">Фото-прогресс</h3>
+  el.innerHTML=phCard()+`<div class="gyc"><h3 class="ysh">Фото-прогресс</h3>
    <div class="phtl">${ws.slice().reverse().map(w=>`<button data-pw="${w}"><span class="phi" data-pk="${w}_${S.ph[w].f?"f":S.ph[w].s?"s":"b"}"></span><small>${gNice(w)}</small></button>`).join("")}</div>
    ${pr?`<div class="phseg" role="group" aria-label="Период">${[[1,"1 мес"],[3,"3 мес"],[6,"6 мес"],[0,"Всё время"]].map(([v,t])=>`<button data-per="${v}" aria-pressed="${phPer===v}">${t}</button>`).join("")}</div>
     <div class="phseg sm" role="group" aria-label="Ракурс">${PHP.map(([k,t])=>`<button data-pose="${k}" aria-pressed="${phPose===k}">${t}</button>`).join("")}</div>
@@ -2754,7 +2764,7 @@ async function phProg(){const el=$("gyPh");if(!el)return;const ws=Object.keys(S.
     <ul class="wnl">${phStats(pr[0],pr[1]).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
     <button class="go" id="phShare" style="width:100%">Сохранить сравнение картинкой</button>
     <p class="sub" style="margin:6px 0 0">Отправь эту картинку мне (Claude) в чат — опишу, что изменилось в фигуре, и подскажу, что подтянуть.</p>`
-   :`<p class="sub" style="margin:8px 0 0">Сравнение появится, когда будут фото «${PHP.find(x=>x[0]===phPose)[1].toLowerCase()}» хотя бы за 2 недели.</p>`}</div>`;
+   :`<p class="sub" style="margin:8px 0 0">Сравнение появится, когда будут фото «${PHP.find(x=>x[0]===phPose)[1].toLowerCase()}» хотя бы за 2 недели.</p>`}${phRemHTML()}</div>`;phRemBind();
   el.querySelectorAll("[data-pk]").forEach(async x=>{const u=await phSrc(x.dataset.pk);if(u)x.style.backgroundImage=`url(${u})`});
   el.querySelectorAll("[data-per]").forEach(b=>b.onclick=()=>{phPer=+b.dataset.per;phProg()});el.querySelectorAll("[data-pose]").forEach(b=>b.onclick=()=>{phPose=b.dataset.pose;phProg()});
   el.querySelectorAll("[data-pw]").forEach(b=>b.onclick=()=>phWeekSheet(b.dataset.pw));
@@ -2764,7 +2774,7 @@ async function phWeekSheet(w){const have=(S.ph||{})[w]||{};
   const c=$("shc");PHP.forEach(async([k])=>{if(have[k]){const u=await phSrc(w+"_"+k),im=c.querySelector(`[data-pp="${k}"] .phi`);if(im&&u)im.style.backgroundImage=`url(${u})`}});
   c.querySelectorAll("[data-pp]").forEach(b=>b.onclick=e=>{if(e.target.dataset.pd)return;phPick(w,b.dataset.pp,()=>{phWeekSheet(w);phProg()})});
   c.querySelectorAll("[data-pd]").forEach(x=>x.onclick=async e=>{e.stopPropagation();if(!confirm("Удалить это фото?"))return;const k=w+"_"+x.dataset.pd;await phDel(k);if(phURL[k]){URL.revokeObjectURL(phURL[k]);delete phURL[k]}delete S.ph[w][x.dataset.pd];if(!Object.keys(S.ph[w]).length)delete S.ph[w];save();phWeekSheet(w);phProg()});
-  $("phOk").onclick=()=>{sheetClose();try{gymToday()}catch(e){}}}
+  $("phOk").onclick=()=>{sheetClose();phDot()}}
 async function phExport(pr){try{const [a,b]=pr,ia=await phImg(a+"_"+phPose),ib=await phImg(b+"_"+phPose);if(!ia||!ib)return;
   const W=1080,h=Math.round(W/2*1.4),c=document.createElement("canvas");c.width=W;const st=phStats(a,b);c.height=140+h+60+st.length*44+60;const x=c.getContext("2d");
   x.fillStyle="#16140f";x.fillRect(0,0,W,c.height);x.fillStyle="#fff";x.font="800 52px system-ui,-apple-system,sans-serif";x.fillText("Мой прогресс",40,90);
@@ -2775,8 +2785,8 @@ async function phExport(pr){try{const [a,b]=pr,ia=await phImg(a+"_"+phPose),ib=a
   if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:"Мой прогресс"})}else{const u=URL.createObjectURL(blob),l=document.createElement("a");l.href=u;l.download=f.name;l.click();setTimeout(()=>URL.revokeObjectURL(u),4000)}}catch(e){if(e&&e.name!=="AbortError")toastMsg("Не получилось сохранить картинку")}}
 function phImg(k){return phSrc(k).then(u=>u?new Promise(ok=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>ok(null);i.src=u}):null)}
 /* ---- что нового и обновления ---- */
-const APPV="gs-v146",APPN=+APPV.slice(4);
-const WN=[{n:145,d:"16 декабря",t:["Зал: фото-отчёт раз в неделю (спереди, сбоку, сзади) и сравнение «было — стало» за 1, 3 и 6 месяцев в Прогрессе"]},{n:144,d:"16 декабря",t:["Короткие тренировки: «Шея и плечи» — 9 упражнений против «компьютерной шеи»"]},{n:142,d:"16 декабря",t:["Зал: 70 упражнений, у каждого своя картинка","Кардио в зале теперь в минутах","Короткие тренировки: гимнастика для глаз с китайским массажем и упражнения Кегеля","Напоминания о тренировках через календарь iPhone (Профиль → Настройки)","Музыка: розовый и коричневый шум","Клуб: общая лента для всех, свои смайлики и реакции, можно удалять свои записи","Прогресс: карта мышц, графики по позам, замеры","Новые картинки всех поз йоги","Поверженный босс недели и фоны для всех 5 миров"]}];
+const APPV="gs-v147",APPN=+APPV.slice(4);
+const WN=[{n:147,d:"16 декабря",t:["Фото-отчёт переехал во вкладку Прогресс, появилось еженедельное напоминание о фото"]},{n:145,d:"16 декабря",t:["Зал: фото-отчёт раз в неделю (спереди, сбоку, сзади) и сравнение «было — стало» за 1, 3 и 6 месяцев в Прогрессе"]},{n:144,d:"16 декабря",t:["Короткие тренировки: «Шея и плечи» — 9 упражнений против «компьютерной шеи»"]},{n:142,d:"16 декабря",t:["Зал: 70 упражнений, у каждого своя картинка","Кардио в зале теперь в минутах","Короткие тренировки: гимнастика для глаз с китайским массажем и упражнения Кегеля","Напоминания о тренировках через календарь iPhone (Профиль → Настройки)","Музыка: розовый и коричневый шум","Клуб: общая лента для всех, свои смайлики и реакции, можно удалять свои записи","Прогресс: карта мышц, графики по позам, замеры","Новые картинки всех поз йоги","Поверженный босс недели и фоны для всех 5 миров"]}];
 function wnCheck(){try{if(!PROF||$("hi").classList.contains("on")||$("sh").classList.contains("on")||$("pl").classList.contains("on")||$("ob").classList.contains("on"))return;
   const has=Object.keys(S.done||{}).length||Object.keys(S.gym||{}).length;if(S.seenV==null&&!has){S.seenV=APPN;save();return}
   const L=WN.filter(x=>x.n>(S.seenV||0));if(!L.length){if((S.seenV||0)<APPN){S.seenV=APPN;save()}return}
@@ -3304,7 +3314,7 @@ function gymToday(){
   gDates().filter(d=>d>=ws).forEach(d=>S.gym[d].ex.forEach(e=>e.s.forEach(s=>vol+=gNum(s.w)*gNum(s.r))));
   const lib=(GLIB[g]||[]).map(n=>({n,c:0})).concat(((S.gcust||{})[g]||[]).filter(n=>!(GLIB[g]||[]).includes(n)).map(n=>({n,c:1})));
   const groups=[...pl,...Object.keys(GG).filter(x=>!pl.includes(x))];
-  el.innerHTML=phCard()+`   <div class="stats"><div class="st"><b>${streak()}</b><span>дней подряд</span></div><div class="st"><b>${gymFin().length}</b><span>тренировок</span></div><div class="st"><b>${Math.round(vol).toLocaleString("ru-RU")}</b><span>кг за неделю</span></div></div>
+  el.innerHTML=`   <div class="stats"><div class="st"><b>${streak()}</b><span>дней подряд</span></div><div class="st"><b>${gymFin().length}</b><span>тренировок</span></div><div class="st"><b>${Math.round(vol).toLocaleString("ru-RU")}</b><span>кг за неделю</span></div></div>
    <div class="gyc gyd"><div class="gyrow"><button class="gyic" data-a="day" data-v="-1" aria-label="Предыдущий день">‹</button><div class="gysp"><h2>${gCur===td?"Сегодня, ":""}${gNice(gCur)}</h2><p>${GWDF[gWd(gCur)]} · ${pl.length?"по плану: "+pl.join(", "):"по плану отдых"}</p></div><button class="gyic" data-a="day" data-v="1" aria-label="Следующий день">›</button></div>
    <input type="date" class="gyin" id="gyDate" value="${gCur}" style="margin-top:10px" aria-label="Выбрать дату"></div>
    ${w.fin?`<div class="gyok"><b>Тренировка завершена ✓</b><span>Награда получена. Можно дописать подходы — они сохранятся.</span></div>`:""}
