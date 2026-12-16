@@ -1886,7 +1886,7 @@ function neckSVG(id){const arr={ntl:"",ntr:"",nturn:"",nnod:""};
     <g class="nkf"><circle cx="91" cy="52" r="2.4" fill="#2b2b2b"/><circle cx="109" cy="52" r="2.4" fill="#2b2b2b"/><path d="M100,55 L98,62 L101,62" fill="none" stroke="#8a5a3c" stroke-width="1.6" stroke-linecap="round"/><path d="M94,69 Q100,72 106,69" fill="none" stroke="#8a5a3c" stroke-width="1.8" stroke-linecap="round"/></g></g>
    ${id==="ntl"||id==="ntr"?`<circle class="nkhand" cx="${id==="ntl"?62:138}" cy="38" r="9" fill="#e3a77c" stroke="#8a5a3c" stroke-width="2"/>`:""}
   </svg>`}
-const QN={key:"neck",title:"Шея и плечи",quick:true,eye:true,icon:null,ids:["nbr","nnod","ntl","ntr","nturn","ntuck","nshr","nhalf","nrel"]};
+const QN={key:"neck",title:"Шея и плечи",quick:true,eye:true,icon:"img/ui/neck_card.webp",ids:["nbr","nnod","ntl","ntr","nturn","ntuck","nshr","nhalf","nrel"]};
 QN.steps=QN.ids.map(id=>({id,n:EYE[id][0],c:EYE[id][1],s:EYE[id][2]}));QN.min=Math.round(QN.steps.reduce((a,x)=>a+x.s+5,0)/60);
 QW.push(QN);
 
@@ -2775,7 +2775,7 @@ async function phExport(pr){try{const [a,b]=pr,ia=await phImg(a+"_"+phPose),ib=a
   if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:"Мой прогресс"})}else{const u=URL.createObjectURL(blob),l=document.createElement("a");l.href=u;l.download=f.name;l.click();setTimeout(()=>URL.revokeObjectURL(u),4000)}}catch(e){if(e&&e.name!=="AbortError")toastMsg("Не получилось сохранить картинку")}}
 function phImg(k){return phSrc(k).then(u=>u?new Promise(ok=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>ok(null);i.src=u}):null)}
 /* ---- что нового и обновления ---- */
-const APPV="gs-v145",APPN=+APPV.slice(4);
+const APPV="gs-v146",APPN=+APPV.slice(4);
 const WN=[{n:145,d:"16 декабря",t:["Зал: фото-отчёт раз в неделю (спереди, сбоку, сзади) и сравнение «было — стало» за 1, 3 и 6 месяцев в Прогрессе"]},{n:144,d:"16 декабря",t:["Короткие тренировки: «Шея и плечи» — 9 упражнений против «компьютерной шеи»"]},{n:142,d:"16 декабря",t:["Зал: 70 упражнений, у каждого своя картинка","Кардио в зале теперь в минутах","Короткие тренировки: гимнастика для глаз с китайским массажем и упражнения Кегеля","Напоминания о тренировках через календарь iPhone (Профиль → Настройки)","Музыка: розовый и коричневый шум","Клуб: общая лента для всех, свои смайлики и реакции, можно удалять свои записи","Прогресс: карта мышц, графики по позам, замеры","Новые картинки всех поз йоги","Поверженный босс недели и фоны для всех 5 миров"]}];
 function wnCheck(){try{if(!PROF||$("hi").classList.contains("on")||$("sh").classList.contains("on")||$("pl").classList.contains("on")||$("ob").classList.contains("on"))return;
   const has=Object.keys(S.done||{}).length||Object.keys(S.gym||{}).length;if(S.seenV==null&&!has){S.seenV=APPN;save();return}
