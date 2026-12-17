@@ -258,6 +258,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .rcm{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}.rcm span{background:var(--chip);border-radius:99px;padding:4px 10px;font-size:13px;font-weight:700}
 .rck{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.rck span{background:var(--chip);border-radius:12px;padding:8px 4px;text-align:center}.rck b{display:block;font-size:18px;font-weight:900}.rck small{font-size:11px;color:var(--mut)}
 .rci,.rcs{margin:0;padding-left:20px;font-size:15px;line-height:1.45}.rci li,.rcs li{margin:4px 0}
+.rcim{display:block;width:100%;height:240px;object-fit:contain;background:#fff;border-radius:16px;margin:6px 0 10px}
 </style>
 </head>
 <body>
@@ -2842,7 +2843,7 @@ async function phExport(pr){try{const [a,b]=pr,ia=await phImg(a+"_"+phPose),ib=a
   if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:"Мой прогресс"})}else{const u=URL.createObjectURL(blob),l=document.createElement("a");l.href=u;l.download=f.name;l.click();setTimeout(()=>URL.revokeObjectURL(u),4000)}}catch(e){if(e&&e.name!=="AbortError")toastMsg("Не получилось сохранить картинку")}}
 function phImg(k){return phSrc(k).then(u=>u?new Promise(ok=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>ok(null);i.src=u}):null)}
 /* ---- что нового и обновления ---- */
-const APPV="gs-v158",APPN=+APPV.slice(4);
+const APPV="gs-v159",APPN=+APPV.slice(4);
 const WN=[{n:158,d:"18 дек",t:["Рецепты: 30 простых блюд для набора массы с КБЖУ","ИИ‑повар: напиши или сфоткай продукты — придумает рецепт","«Добавить порцию» — рецепт сразу в дневник"]},{n:156,d:"18 дек",t:["Питание: «Как вчера» и «Мои блюда» — добавить еду одним нажатием","Вода: стаканы за день кнопкой «+»","Итоги недели: как идёт вес и новая норма в один клик","Подсказки, чем добрать калории, из того, что ты часто ешь"]},{n:152,d:"17 дек",t:["Новый режим «Питание»: дневник еды с калориями и БЖУ","Сфоткай еду — ИИ сам определит блюда, граммы и КБЖУ","Можно описать словами: «2 яйца и чай» — ИИ посчитает","Норма калорий под цель: набор массы, поддержание или сушка","Прогресс питания: вес, калории за 2 недели, советы"]},{n:151,d:"17 дек",t:["Ролик для пресса записывается в повторах, без кг, и у него свой анализ","Беговая дорожка: можно записать скорость в км/ч"]},{n:150,d:"16 дек",t:["Новые иллюстрации для упражнений Кегеля и для шеи и плеч"]},{n:148,d:"16 декабря",t:["Зал: кнопка «Анализ» у каждого упражнения — прогресс или регресс, что улучшить и какой вес брать в следующий раз","Новое упражнение сразу подставляет подходы и веса с прошлой тренировки"]},{n:147,d:"16 декабря",t:["Фото-отчёт переехал во вкладку Прогресс, появилось еженедельное напоминание о фото"]},{n:145,d:"16 декабря",t:["Зал: фото-отчёт раз в неделю (спереди, сбоку, сзади) и сравнение «было — стало» за 1, 3 и 6 месяцев в Прогрессе"]},{n:144,d:"16 декабря",t:["Короткие тренировки: «Шея и плечи» — 9 упражнений против «компьютерной шеи»"]},{n:142,d:"16 декабря",t:["Зал: 70 упражнений, у каждого своя картинка","Кардио в зале теперь в минутах","Короткие тренировки: гимнастика для глаз с китайским массажем и упражнения Кегеля","Напоминания о тренировках через календарь iPhone (Профиль → Настройки)","Музыка: розовый и коричневый шум","Клуб: общая лента для всех, свои смайлики и реакции, можно удалять свои записи","Прогресс: карта мышц, графики по позам, замеры","Новые картинки всех поз йоги","Поверженный босс недели и фоны для всех 5 миров"]}];
 function wnCheck(){try{if(!PROF||$("hi").classList.contains("on")||$("sh").classList.contains("on")||$("pl").classList.contains("on")||$("ob").classList.contains("on"))return;
   const has=Object.keys(S.done||{}).length||Object.keys(S.gym||{}).length;if(S.seenV==null&&!has){S.seenV=APPN;save();return}
@@ -3647,7 +3648,7 @@ function fWeekHTML(compact){const r=fWeek();if(!r)return "";
    ${r.add?`<button class="go" data-fa="wk" style="width:100%">Сделать норму ${r.nk} ккал</button>`:""}${compact?`<button class="fman" data-fa="wkx" style="margin:8px 0 0">Не сейчас</button>`:""}</div>`}
 function fApplyWeek(){const r=fWeek();if(!r||!r.add)return;const g=S.fgoal;g.k=r.nk;g.c=Math.max(0,Math.round((g.k-g.p*4-g.f*9)/4));S.fwk=phWeek();save();toastMsg("Новая норма: "+g.k+" ккал")}
 /* ---- рецепты ---- */
-const RCIMG=0;/* сколько картинок img/rc/rN.webp загружено */
+const RCIMG=30;/* сколько картинок img/rc/rN.webp загружено */
 const RC=[
  {id:1,n:"Овсянка с бананом и арахисовой пастой",t:10,m:0,k:731,p:26,f:25,c:101,i:["Овсяные хлопья — 80 г","Молоко 3,2% — 300 мл","Банан — 1 шт","Арахисовая паста — 20 г","Мёд — 1 ч. л."],s:["Залей хлопья молоком и вари 4–5 минут, помешивая.","Нарежь банан кружочками.","Выложи кашу в тарелку, сверху банан, арахисовую пасту и мёд."]},
  {id:2,n:"Омлет из 4 яиц с сыром и хлебом",t:10,m:0,k:640,p:40,f:38,c:31,i:["Яйца — 4 шт","Сыр — 30 г","Сливочное масло — 5 г","Хлеб — 2 ломтика","Соль, перец"],s:["Взбей яйца вилкой с солью и перцем.","Растопи масло на сковороде, вылей яйца, накрой крышкой на 3–4 минуты.","Посыпь тёртым сыром, подожди минуту, пока расплавится.","Подавай с хлебом."]},
@@ -3693,7 +3694,7 @@ function fRecipes(){const draw=()=>{const L=rcAll().filter(r=>rcF==="all"||(rcF=
     if(b.id==="rcGo"){const t=$("rcTxt").value.trim();if(!t){$("rcTxt").focus();return}fRcAI({text:t})}
     if(b.id==="rcPh"){const i=document.createElement("input");i.type="file";i.accept="image/*";i.onchange=async()=>{const f=i.files&&i.files[0];if(!f)return;try{const bl=await phShrink(f);fRcAI({blob:bl,text:$("rcTxt")?$("rcTxt").value.trim():""})}catch(e){toastMsg("Не получилось открыть фото")}};i.click()}}};draw()}
 function fRecipe(r,fromAI){let meal=r.m===3?3:fMealNow();const im=rcImg(r),saved=r.my&&(S.frec||[]).some(x=>x.id===r.id);
-  sheet(`<button class="rcbk" id="rcBk">‹ Все рецепты</button>${im?`<img class="fpv" src="${im}" alt="">`:""}<h2>${esc(r.n)}</h2>
+  sheet(`<button class="rcbk" id="rcBk">‹ Все рецепты</button>${im?`<img class="rcim" src="${im}" alt="">`:""}<h2>${esc(r.n)}</h2>
    <div class="rcm"><span>⏱ ${r.t} мин</span><span>1 порция</span>${r.k>=550?`<span>для массы</span>`:""}</div>
    <div class="rck"><span><b>${r.k}</b><small>ккал</small></span><span><b>${r.p}</b><small>белки</small></span><span><b>${r.f}</b><small>жиры</small></span><span><b>${r.c}</b><small>углев.</small></span></div>
    <h3 class="lh">Ингредиенты</h3><ul class="rci">${r.i.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
