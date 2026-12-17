@@ -240,6 +240,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .fdel{width:100%;margin-top:8px;background:none;color:#e5484d;font-weight:700}
 .fwr{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px}.fwr>div{flex:1}.fwr b{display:block;font-size:28px;font-weight:900}.fwr small{color:var(--mut);font-size:13px}.fwi{display:flex;gap:6px}.fwi .gyin{width:84px}.fwi .go{width:auto;margin:0;min-height:46px;padding:0 14px;font-size:15px}
 .fch{width:100%;height:auto;margin-top:8px;display:block}.fch rect.fbk{fill:#3dbb72}.fch rect.fbl{fill:var(--mut);opacity:.45}.fch rect.fbo{fill:#ef6a3c}.fch text{font-size:10px;fill:var(--mut)}.fgl{stroke:var(--mut);stroke-dasharray:4 4;stroke-width:1}
+.ferd{font-size:12px;color:var(--mut);margin:-4px 0 8px}.ferd code{display:block;word-break:break-all;margin-top:4px;font-size:11px}
 </style>
 </head>
 <body>
@@ -2824,7 +2825,7 @@ async function phExport(pr){try{const [a,b]=pr,ia=await phImg(a+"_"+phPose),ib=a
   if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:"Мой прогресс"})}else{const u=URL.createObjectURL(blob),l=document.createElement("a");l.href=u;l.download=f.name;l.click();setTimeout(()=>URL.revokeObjectURL(u),4000)}}catch(e){if(e&&e.name!=="AbortError")toastMsg("Не получилось сохранить картинку")}}
 function phImg(k){return phSrc(k).then(u=>u?new Promise(ok=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>ok(null);i.src=u}):null)}
 /* ---- что нового и обновления ---- */
-const APPV="gs-v152",APPN=+APPV.slice(4);
+const APPV="gs-v153",APPN=+APPV.slice(4);
 const WN=[{n:152,d:"17 дек",t:["Новый режим «Питание»: дневник еды с калориями и БЖУ","Сфоткай еду — ИИ сам определит блюда, граммы и КБЖУ","Можно описать словами: «2 яйца и чай» — ИИ посчитает","Норма калорий под цель: набор массы, поддержание или сушка","Прогресс питания: вес, калории за 2 недели, советы"]},{n:151,d:"17 дек",t:["Ролик для пресса записывается в повторах, без кг, и у него свой анализ","Беговая дорожка: можно записать скорость в км/ч"]},{n:150,d:"16 дек",t:["Новые иллюстрации для упражнений Кегеля и для шеи и плеч"]},{n:148,d:"16 декабря",t:["Зал: кнопка «Анализ» у каждого упражнения — прогресс или регресс, что улучшить и какой вес брать в следующий раз","Новое упражнение сразу подставляет подходы и веса с прошлой тренировки"]},{n:147,d:"16 декабря",t:["Фото-отчёт переехал во вкладку Прогресс, появилось еженедельное напоминание о фото"]},{n:145,d:"16 декабря",t:["Зал: фото-отчёт раз в неделю (спереди, сбоку, сзади) и сравнение «было — стало» за 1, 3 и 6 месяцев в Прогрессе"]},{n:144,d:"16 декабря",t:["Короткие тренировки: «Шея и плечи» — 9 упражнений против «компьютерной шеи»"]},{n:142,d:"16 декабря",t:["Зал: 70 упражнений, у каждого своя картинка","Кардио в зале теперь в минутах","Короткие тренировки: гимнастика для глаз с китайским массажем и упражнения Кегеля","Напоминания о тренировках через календарь iPhone (Профиль → Настройки)","Музыка: розовый и коричневый шум","Клуб: общая лента для всех, свои смайлики и реакции, можно удалять свои записи","Прогресс: карта мышц, графики по позам, замеры","Новые картинки всех поз йоги","Поверженный босс недели и фоны для всех 5 миров"]}];
 function wnCheck(){try{if(!PROF||$("hi").classList.contains("on")||$("sh").classList.contains("on")||$("pl").classList.contains("on")||$("ob").classList.contains("on"))return;
   const has=Object.keys(S.done||{}).length||Object.keys(S.gym||{}).length;if(S.seenV==null&&!has){S.seenV=APPN;save();return}
@@ -3532,7 +3533,7 @@ async function fAsk(b64,hint){if(window.FOODAI_MOCK)return fParse(await window.F
     const r=await md.generateContent(parts),out=fParse(r.response.text());if(S.faim!==m){S.faim=m;save()}return out}
    catch(e){err=e;if(!/not.?found|404|not supported|unknown model|is not available|deprecated/i.test(String(e&&e.message||e)))break}}
   throw err}
-function fErr(e){const m=String(e&&e.message||e||"");console.warn("food ai",m);
+let fErrRaw="";function fErr(e){const m=String(e&&e.message||e||"");fErrRaw=m.slice(0,240);console.warn("food ai",m);
   if(/failed to fetch|networkerror|load failed|importing a module|dynamically imported/i.test(m)&&!navigator.onLine)return "Нет интернета — ИИ не может посмотреть фото. Можно ввести вручную.";
   if(/quota|429|resource.?exhausted|rate/i.test(m))return "ИИ сейчас перегружен или кончился бесплатный лимит. Попробуй через минуту или введи вручную.";
   if(/api.{0,30}(not|has not).{0,30}(enabled|used)|permission|403|ai logic|firebasevertexai|firebaseml|generativelanguage|api.?key/i.test(m))return "ИИ ещё не подключён в Firebase (нужно включить AI Logic в консоли). Пока можно ввести вручную.";
@@ -3584,7 +3585,7 @@ function fManual(){sheet(`<h2>Что съел?</h2><p class="hint">Опиши с
 async function fReview(src){let res=null,hint=src.text||"",meal=fMealNow(),err="";
   const draw=()=>{const tot=(res?res.items:[]).reduce((a,x)=>({k:a.k+x.k,p:a.p+x.p,f:a.f+x.f,c:a.c+x.c}),{k:0,p:0,f:0,c:0});
     sheet(`<h2>${res?"Что на тарелке":"Распознаю…"}</h2>${src.url?`<img class="fpv" src="${src.url}" alt="Фото еды">`:`<p class="hint">«${esc(src.text)}»</p>`}
-     ${!res&&!err?`<div class="fload"><i></i><span>ИИ считает калории и БЖУ…</span></div>`:""}${err?`<p class="fer">${esc(err)}</p>`:""}
+     ${!res&&!err?`<div class="fload"><i></i><span>ИИ считает калории и БЖУ…</span></div>`:""}${err?`<p class="fer">${esc(err)}</p>${fErrRaw?`<details class="ferd"><summary>Подробности ошибки</summary><code>${esc(fErrRaw)}</code></details>`:""}`:""}
      ${res?(res.items.length?`<div class="frv">${res.items.map((x,j)=>`<div class="frr"><span><b>${esc(x.n)}</b><small>${fR(x.k)} ккал · Б ${fR(x.p)} · Ж ${fR(x.f)} · У ${fR(x.c)}</small></span><label><input class="gyin" type="number" inputmode="numeric" data-rg="${j}" value="${fR(x.g)}" aria-label="Граммы: ${esc(x.n)}">г</label><button data-rx="${j}" aria-label="Убрать">×</button></div>`).join("")}</div>
        <div class="ftot">Итого: <b>${fR(tot.k)} ккал</b> · Б ${fR(tot.p)} · Ж ${fR(tot.f)} · У ${fR(tot.c)}</div>${res.cm?`<p class="hint" style="margin:6px 0 0">${esc(res.cm)}</p>`:""}
        <h3 class="lh">Приём пищи</h3><div class="ftabs f4" role="group">${FML.map((n,m)=>`<button data-rm="${m}" aria-pressed="${m===meal}">${n}</button>`).join("")}</div>
