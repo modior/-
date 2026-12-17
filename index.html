@@ -2825,7 +2825,7 @@ async function phExport(pr){try{const [a,b]=pr,ia=await phImg(a+"_"+phPose),ib=a
   if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:"Мой прогресс"})}else{const u=URL.createObjectURL(blob),l=document.createElement("a");l.href=u;l.download=f.name;l.click();setTimeout(()=>URL.revokeObjectURL(u),4000)}}catch(e){if(e&&e.name!=="AbortError")toastMsg("Не получилось сохранить картинку")}}
 function phImg(k){return phSrc(k).then(u=>u?new Promise(ok=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>ok(null);i.src=u}):null)}
 /* ---- что нового и обновления ---- */
-const APPV="gs-v153",APPN=+APPV.slice(4);
+const APPV="gs-v154",APPN=+APPV.slice(4);
 const WN=[{n:152,d:"17 дек",t:["Новый режим «Питание»: дневник еды с калориями и БЖУ","Сфоткай еду — ИИ сам определит блюда, граммы и КБЖУ","Можно описать словами: «2 яйца и чай» — ИИ посчитает","Норма калорий под цель: набор массы, поддержание или сушка","Прогресс питания: вес, калории за 2 недели, советы"]},{n:151,d:"17 дек",t:["Ролик для пресса записывается в повторах, без кг, и у него свой анализ","Беговая дорожка: можно записать скорость в км/ч"]},{n:150,d:"16 дек",t:["Новые иллюстрации для упражнений Кегеля и для шеи и плеч"]},{n:148,d:"16 декабря",t:["Зал: кнопка «Анализ» у каждого упражнения — прогресс или регресс, что улучшить и какой вес брать в следующий раз","Новое упражнение сразу подставляет подходы и веса с прошлой тренировки"]},{n:147,d:"16 декабря",t:["Фото-отчёт переехал во вкладку Прогресс, появилось еженедельное напоминание о фото"]},{n:145,d:"16 декабря",t:["Зал: фото-отчёт раз в неделю (спереди, сбоку, сзади) и сравнение «было — стало» за 1, 3 и 6 месяцев в Прогрессе"]},{n:144,d:"16 декабря",t:["Короткие тренировки: «Шея и плечи» — 9 упражнений против «компьютерной шеи»"]},{n:142,d:"16 декабря",t:["Зал: 70 упражнений, у каждого своя картинка","Кардио в зале теперь в минутах","Короткие тренировки: гимнастика для глаз с китайским массажем и упражнения Кегеля","Напоминания о тренировках через календарь iPhone (Профиль → Настройки)","Музыка: розовый и коричневый шум","Клуб: общая лента для всех, свои смайлики и реакции, можно удалять свои записи","Прогресс: карта мышц, графики по позам, замеры","Новые картинки всех поз йоги","Поверженный босс недели и фоны для всех 5 миров"]}];
 function wnCheck(){try{if(!PROF||$("hi").classList.contains("on")||$("sh").classList.contains("on")||$("pl").classList.contains("on")||$("ob").classList.contains("on"))return;
   const has=Object.keys(S.done||{}).length||Object.keys(S.gym||{}).length;if(S.seenV==null&&!has){S.seenV=APPN;save();return}
@@ -3496,7 +3496,7 @@ gymNav();
 const FV=()=>!!S.fv;
 const FML=["Завтрак","Обед","Ужин","Перекус"],FACT=[["Низкая","мало хожу, 1–2 тренировки"],["Средняя","3–4 тренировки в неделю"],["Высокая","5+ тренировок или физ. работа"]],FGOAL=[["Набор массы","+15% к норме"],["Поддержание","держать вес"],["Сушка","−15% от нормы"]];
 let fCur=ymd(new Date()),fAIx=null,fBusy=false;
-const FACK="",FAIV="13.5.1",FAIM=["gemini-3.5-flash","gemini-3-flash-preview","gemini-2.5-flash","gemini-3.5-flash-lite"];
+const FACK="6LcSN0ouAAAAAPEVAlSaHhGPWCw0KlYCx9OueI-V",FAIV="13.5.1",FAIM=["gemini-3.5-flash","gemini-3-flash-preview","gemini-2.5-flash","gemini-3.5-flash-lite"];
 const fNum=v=>{const n=parseFloat(String(v==null?"":v).replace(",","."));return isFinite(n)?n:0};
 const fR=v=>Math.round(v),fR1=v=>Math.round(v*10)/10;
 const fDay=d=>((S.food||{})[d]||[]);
