@@ -241,6 +241,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .fwr{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px}.fwr>div{flex:1}.fwr b{display:block;font-size:28px;font-weight:900}.fwr small{color:var(--mut);font-size:13px}.fwi{display:flex;gap:6px}.fwi .gyin{width:84px}.fwi .go{width:auto;margin:0;min-height:46px;padding:0 14px;font-size:15px}
 .fch{width:100%;height:auto;margin-top:8px;display:block}.fch rect.fbk{fill:#3dbb72}.fch rect.fbl{fill:var(--mut);opacity:.45}.fch rect.fbo{fill:#ef6a3c}.fch text{font-size:10px;fill:var(--mut)}.fgl{stroke:var(--mut);stroke-dasharray:4 4;stroke-width:1}
 .ferd{font-size:12px;color:var(--mut);margin:-4px 0 8px}.ferd code{display:block;word-break:break-all;margin-top:4px;font-size:11px}
+.hzw{grid-column:1/-1}
 </style>
 </head>
 <body>
@@ -2825,7 +2826,7 @@ async function phExport(pr){try{const [a,b]=pr,ia=await phImg(a+"_"+phPose),ib=a
   if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:"Мой прогресс"})}else{const u=URL.createObjectURL(blob),l=document.createElement("a");l.href=u;l.download=f.name;l.click();setTimeout(()=>URL.revokeObjectURL(u),4000)}}catch(e){if(e&&e.name!=="AbortError")toastMsg("Не получилось сохранить картинку")}}
 function phImg(k){return phSrc(k).then(u=>u?new Promise(ok=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>ok(null);i.src=u}):null)}
 /* ---- что нового и обновления ---- */
-const APPV="gs-v154",APPN=+APPV.slice(4);
+const APPV="gs-v155",APPN=+APPV.slice(4);
 const WN=[{n:152,d:"17 дек",t:["Новый режим «Питание»: дневник еды с калориями и БЖУ","Сфоткай еду — ИИ сам определит блюда, граммы и КБЖУ","Можно описать словами: «2 яйца и чай» — ИИ посчитает","Норма калорий под цель: набор массы, поддержание или сушка","Прогресс питания: вес, калории за 2 недели, советы"]},{n:151,d:"17 дек",t:["Ролик для пресса записывается в повторах, без кг, и у него свой анализ","Беговая дорожка: можно записать скорость в км/ч"]},{n:150,d:"16 дек",t:["Новые иллюстрации для упражнений Кегеля и для шеи и плеч"]},{n:148,d:"16 декабря",t:["Зал: кнопка «Анализ» у каждого упражнения — прогресс или регресс, что улучшить и какой вес брать в следующий раз","Новое упражнение сразу подставляет подходы и веса с прошлой тренировки"]},{n:147,d:"16 декабря",t:["Фото-отчёт переехал во вкладку Прогресс, появилось еженедельное напоминание о фото"]},{n:145,d:"16 декабря",t:["Зал: фото-отчёт раз в неделю (спереди, сбоку, сзади) и сравнение «было — стало» за 1, 3 и 6 месяцев в Прогрессе"]},{n:144,d:"16 декабря",t:["Короткие тренировки: «Шея и плечи» — 9 упражнений против «компьютерной шеи»"]},{n:142,d:"16 декабря",t:["Зал: 70 упражнений, у каждого своя картинка","Кардио в зале теперь в минутах","Короткие тренировки: гимнастика для глаз с китайским массажем и упражнения Кегеля","Напоминания о тренировках через календарь iPhone (Профиль → Настройки)","Музыка: розовый и коричневый шум","Клуб: общая лента для всех, свои смайлики и реакции, можно удалять свои записи","Прогресс: карта мышц, графики по позам, замеры","Новые картинки всех поз йоги","Поверженный босс недели и фоны для всех 5 миров"]}];
 function wnCheck(){try{if(!PROF||$("hi").classList.contains("on")||$("sh").classList.contains("on")||$("pl").classList.contains("on")||$("ob").classList.contains("on"))return;
   const has=Object.keys(S.done||{}).length||Object.keys(S.gym||{}).length;if(S.seenV==null&&!has){S.seenV=APPN;save();return}
@@ -3233,19 +3234,22 @@ function hiShow(){
   const ask=`С какой целью ${f?"пришла":"пришёл"} сегодня?`;
   const td=ymd(new Date()),yd=Object.values(S.done||{}).includes(td),gd=!!(S.gym&&S.gym[td]&&S.gym[td].fin);
   const yHint=yd?"Сделано ✓":(()=>{try{const d=DAYS.find(x=>!S.done[x.n]);if(!DAYS.length)return "Растяжка";return d?"День "+d.n:"Пройдено"}catch(e){return "Растяжка"}})();
+  const fv=FV(),fHint=(()=>{try{const k=fSum(td).k;return !S.fgoal?"Дневник еды":k?Math.round(k)+" из "+S.fgoal.k+" ккал":"Сфоткай еду"}catch(e){return "Дневник еды"}})();
   const gHint=gd?"Записано ✓":(()=>{try{const pl=gPlan(td);return pl&&pl.length?pl.join(", "):"Дневник"}catch(e){return "Дневник"}})();
   el.innerHTML=`<div class="hz">
     <div class="hzl"><div class="hzr"></div><div class="hzd"></div><img class="hzf" src="img/ui/logo_fig.webp" alt=""></div>
     <div class="hzt"><b>${esc(hello)}</b><span>${esc(ask)}</span></div>
-    <div class="hzc"><button class="hzb${gym?"":" prev"}" data-hm="yoga"><span class="hzi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5c1.9 2 2.9 4.4 2.9 7s-1 5-2.9 6.5c-1.9-1.5-2.9-3.9-2.9-6.5s1-5 2.9-7z"/><path d="M8.6 9.3C6.5 9.1 4.6 9.7 3 11c.7 3.8 4 6.7 9 7"/><path d="M15.4 9.3c2.1-.2 4 .4 5.6 1.7-.7 3.8-4 6.7-9 7"/><path d="M6 21h12"/></svg></span><span class="hzx"><b>Йога</b><small>${esc(yHint)}</small></span></button>
-     <button class="hzb${gym?" prev":""}" data-hm="gym"><span class="hzi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg></span><span class="hzx"><b>Зал</b><small>${esc(gHint)}</small></span></button></div>
+    <div class="hzc"><button class="hzb${gym||fv?"":" prev"}" data-hm="yoga"><span class="hzi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5c1.9 2 2.9 4.4 2.9 7s-1 5-2.9 6.5c-1.9-1.5-2.9-3.9-2.9-6.5s1-5 2.9-7z"/><path d="M8.6 9.3C6.5 9.1 4.6 9.7 3 11c.7 3.8 4 6.7 9 7"/><path d="M15.4 9.3c2.1-.2 4 .4 5.6 1.7-.7 3.8-4 6.7-9 7"/><path d="M6 21h12"/></svg></span><span class="hzx"><b>Йога</b><small>${esc(yHint)}</small></span></button>
+     <button class="hzb${gym&&!fv?" prev":""}" data-hm="gym"><span class="hzi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg></span><span class="hzx"><b>Зал</b><small>${esc(gHint)}</small></span></button>
+     <button class="hzb hzw${fv?" prev":""}" data-hm="food"><span class="hzi"><svg viewBox="0 0 24 24" aria-hidden="true">${FNAVI}</svg></span><span class="hzx"><b>Питание</b><small>${esc(fHint)}</small></span></button></div>
    </div>`;
   el.classList.add("on");document.body.style.overflow="hidden";
   const type=(id,txt,d)=>new Promise(r=>{const e=$(id);let i=0;const t=setInterval(()=>{if(!e){clearInterval(t);return r()}e.textContent=txt.slice(0,++i);if(i>=txt.length){clearInterval(t);r()}},d)});
   setTimeout(()=>el.classList.add("ready"),1400);
   el.querySelectorAll("[data-hm]").forEach(b=>b.onclick=()=>{const m=b.dataset.hm;b.classList.add("pick");el.classList.add("out");
     setTimeout(()=>{el.classList.remove("on","out","ready");el.innerHTML="";document.body.style.overflow="";
-      if((m==="gym")!==GYM())setMode(m);else{location.hash="today";setTimeout(dailyCheck,500)}},520)});
+      if(m==="food"){if(!FV()){S.fv=1;save();fNav()}location.hash="today";showTab();return}if(FV()){S.fv=0;save();fNav()}
+      if((m==="gym")!==GYM())setMode(m);else{location.hash="today";showTab();setTimeout(dailyCheck,500)}},520)});
 }
 document.addEventListener("visibilitychange",()=>{if(document.hidden){hiHiddenAt=Date.now();return}
   if(hiHiddenAt&&Date.now()-hiHiddenAt>10*60e3&&!$("sh").classList.contains("on"))setTimeout(hiShow,300)});
