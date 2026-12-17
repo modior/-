@@ -3496,7 +3496,7 @@ gymNav();
 const FV=()=>!!S.fv;
 const FML=["Завтрак","Обед","Ужин","Перекус"],FACT=[["Низкая","мало хожу, 1–2 тренировки"],["Средняя","3–4 тренировки в неделю"],["Высокая","5+ тренировок или физ. работа"]],FGOAL=[["Набор массы","+15% к норме"],["Поддержание","держать вес"],["Сушка","−15% от нормы"]];
 let fCur=ymd(new Date()),fAIx=null,fBusy=false;
-const FAIV="13.5.1",FAIM=["gemini-3.5-flash","gemini-3-flash-preview","gemini-2.5-flash","gemini-3.5-flash-lite"];
+const FACK="",FAIV="13.5.1",FAIM=["gemini-3.5-flash","gemini-3-flash-preview","gemini-2.5-flash","gemini-3.5-flash-lite"];
 const fNum=v=>{const n=parseFloat(String(v==null?"":v).replace(",","."));return isFinite(n)?n:0};
 const fR=v=>Math.round(v),fR1=v=>Math.round(v*10)/10;
 const fDay=d=>((S.food||{})[d]||[]);
@@ -3519,7 +3519,7 @@ function fSwitch(md){const cur=GYM()?"gym":"yoga";
 /* ---- ИИ: Firebase AI Logic (Gemini) ---- */
 async function fAILoad(){if(fAIx)return fAIx;
   const A=await import(`https://www.gstatic.com/firebasejs/${FAIV}/firebase-app.js`),X=await import(`https://www.gstatic.com/firebasejs/${FAIV}/firebase-ai.js`);
-  const app=A.getApps().find(a=>a.name==="gs-ai")||A.initializeApp(FBCFG,"gs-ai");return fAIx={X,ai:X.getAI(app,{backend:new X.GoogleAIBackend()})}}
+  let app=A.getApps().find(a=>a.name==="gs-ai");if(!app){app=A.initializeApp(FBCFG,"gs-ai");if(FACK){try{const C=await import(`https://www.gstatic.com/firebasejs/${FAIV}/firebase-app-check.js`);C.initializeAppCheck(app,{provider:new C.ReCaptchaEnterpriseProvider(FACK),isTokenAutoRefreshEnabled:true})}catch(e){console.warn("app check",e)}}}return fAIx={X,ai:X.getAI(app,{backend:new X.GoogleAIBackend()})}}
 function fPrompt(hint,img){return `Ты опытный нутрициолог. ${img?"На фото — еда. Определи каждое отдельное блюдо, напиток или продукт на фото. Оцени вес каждой порции в граммах по размеру тарелки, приборов и рук":"Пользователь описал словами, что съел. Разбери описание на отдельные продукты и блюда. Если вес не указан — возьми обычную порцию"} и посчитай калории и БЖУ именно для этой порции.
 Учитывай кухню Казахстана и Средней Азии (бешбармак, плов, манты, баурсаки, лагман, казы, самса, курт, шұбат, қымыз) и русскую кухню. Не забывай масло, соусы, сахар в напитках, если они видны или вероятны.
 Названия пиши по-русски, коротко (2–4 слова). Если еды нет — верни пустой список.
