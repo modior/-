@@ -259,6 +259,10 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .rck{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.rck span{background:var(--chip);border-radius:12px;padding:8px 4px;text-align:center}.rck b{display:block;font-size:18px;font-weight:900}.rck small{font-size:11px;color:var(--mut)}
 .rci,.rcs{margin:0;padding-left:20px;font-size:15px;line-height:1.45}.rci li,.rcs li{margin:4px 0}
 .rcim{display:block;width:100%;height:240px;object-fit:contain;background:#fff;border-radius:16px;margin:6px 0 10px}
+.fico{width:34px;height:34px;object-fit:contain;flex:none;margin:-6px 0}.fic{width:22px;height:22px;object-fit:contain;vertical-align:-5px;margin-right:6px}.fmi{display:flex;align-items:center;justify-content:center}
+.rcbi{width:44px;height:44px;object-fit:contain;flex:none}.fsti{width:20px;height:20px;object-fit:contain;display:block}
+.fbi{width:16px;height:16px;object-fit:contain;vertical-align:-3px;margin-right:3px}.fbar{grid-template-columns:80px minmax(0,1fr) auto!important}
+.fh2i{width:30px;height:30px;object-fit:contain;vertical-align:-5px;margin-right:6px}
 </style>
 </head>
 <body>
@@ -2843,7 +2847,7 @@ async function phExport(pr){try{const [a,b]=pr,ia=await phImg(a+"_"+phPose),ib=a
   if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:"Мой прогресс"})}else{const u=URL.createObjectURL(blob),l=document.createElement("a");l.href=u;l.download=f.name;l.click();setTimeout(()=>URL.revokeObjectURL(u),4000)}}catch(e){if(e&&e.name!=="AbortError")toastMsg("Не получилось сохранить картинку")}}
 function phImg(k){return phSrc(k).then(u=>u?new Promise(ok=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>ok(null);i.src=u}):null)}
 /* ---- что нового и обновления ---- */
-const APPV="gs-v159",APPN=+APPV.slice(4);
+const APPV="gs-v160",APPN=+APPV.slice(4);
 const WN=[{n:158,d:"18 дек",t:["Рецепты: 30 простых блюд для набора массы с КБЖУ","ИИ‑повар: напиши или сфоткай продукты — придумает рецепт","«Добавить порцию» — рецепт сразу в дневник"]},{n:156,d:"18 дек",t:["Питание: «Как вчера» и «Мои блюда» — добавить еду одним нажатием","Вода: стаканы за день кнопкой «+»","Итоги недели: как идёт вес и новая норма в один клик","Подсказки, чем добрать калории, из того, что ты часто ешь"]},{n:152,d:"17 дек",t:["Новый режим «Питание»: дневник еды с калориями и БЖУ","Сфоткай еду — ИИ сам определит блюда, граммы и КБЖУ","Можно описать словами: «2 яйца и чай» — ИИ посчитает","Норма калорий под цель: набор массы, поддержание или сушка","Прогресс питания: вес, калории за 2 недели, советы"]},{n:151,d:"17 дек",t:["Ролик для пресса записывается в повторах, без кг, и у него свой анализ","Беговая дорожка: можно записать скорость в км/ч"]},{n:150,d:"16 дек",t:["Новые иллюстрации для упражнений Кегеля и для шеи и плеч"]},{n:148,d:"16 декабря",t:["Зал: кнопка «Анализ» у каждого упражнения — прогресс или регресс, что улучшить и какой вес брать в следующий раз","Новое упражнение сразу подставляет подходы и веса с прошлой тренировки"]},{n:147,d:"16 декабря",t:["Фото-отчёт переехал во вкладку Прогресс, появилось еженедельное напоминание о фото"]},{n:145,d:"16 декабря",t:["Зал: фото-отчёт раз в неделю (спереди, сбоку, сзади) и сравнение «было — стало» за 1, 3 и 6 месяцев в Прогрессе"]},{n:144,d:"16 декабря",t:["Короткие тренировки: «Шея и плечи» — 9 упражнений против «компьютерной шеи»"]},{n:142,d:"16 декабря",t:["Зал: 70 упражнений, у каждого своя картинка","Кардио в зале теперь в минутах","Короткие тренировки: гимнастика для глаз с китайским массажем и упражнения Кегеля","Напоминания о тренировках через календарь iPhone (Профиль → Настройки)","Музыка: розовый и коричневый шум","Клуб: общая лента для всех, свои смайлики и реакции, можно удалять свои записи","Прогресс: карта мышц, графики по позам, замеры","Новые картинки всех поз йоги","Поверженный босс недели и фоны для всех 5 миров"]}];
 function wnCheck(){try{if(!PROF||$("hi").classList.contains("on")||$("sh").classList.contains("on")||$("pl").classList.contains("on")||$("ob").classList.contains("on"))return;
   const has=Object.keys(S.done||{}).length||Object.keys(S.gym||{}).length;if(S.seenV==null&&!has){S.seenV=APPN;save();return}
@@ -3566,18 +3570,18 @@ const fB64=b=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(Str
 /* ---- главный экран ---- */
 function fRing(v,goal){const R=52,L=2*Math.PI*R,q=goal?Math.min(1,v/goal):0,over=goal&&v>goal;
   return `<svg viewBox="0 0 128 128" class="fring" aria-hidden="true"><circle cx="64" cy="64" r="${R}" class="fr0"/><circle cx="64" cy="64" r="${R}" class="fr1${over?" ov":""}" stroke-dasharray="${(L*q).toFixed(1)} ${L.toFixed(1)}" transform="rotate(-90 64 64)"/></svg>`}
-function fBar(lbl,v,g,col){const q=g?Math.min(100,v/g*100):0;return `<div class="fbar"><span>${lbl}</span><div><i style="width:${q}%;background:${col}"></i></div><b>${fR(v)}<small>/${g||"—"} г</small></b></div>`}
+function fBar(lbl,v,g,col){const q=g?Math.min(100,v/g*100):0,ic={"Белки":"fi_p","Жиры":"fi_f","Углеводы":"fi_c"}[lbl];return `<div class="fbar"><span>${ic?`<img class="fbi" src="img/ui/${ic}.webp" alt="">`:""}${lbl}</span><div><i style="width:${q}%;background:${col}"></i></div><b>${fR(v)}<small>/${g||"—"} г</small></b></div>`}
 function foodToday(){const el=$("fT");if(!el)return;renderTop();
   if(!S.fgoal){el.innerHTML=`<div class="gyc fset"><h2>Дневник питания</h2><p class="sub">Фоткаешь еду — ИИ сам считает калории и БЖУ. Сначала посчитаем твою норму.</p><div id="fSetW"></div></div>`;fSetup($("fSetW"));return}
   const g=S.fgoal,sm=fSum(fCur),it=fDay(fCur),tdy=fCur===ymd(new Date()),left=g.k-sm.k;
   const meals=FML.map((nm,m)=>{const L=it.filter(x=>x.m===m);if(!L.length)return "";const k=L.reduce((a,x)=>a+x.k,0);
-    return `<div class="fml"><div class="fmh"><b>${nm}</b><span>${fR(k)} ккал<button class="fst" data-fa="fav" data-m="${m}" aria-label="Сохранить ${nm.toLowerCase()} в мои блюда">☆</button></span></div>${L.map(x=>`<button class="fit" data-fe="${x.id}">${x.ph?`<img data-fph="${x.ph}" alt="">`:""}<span><b>${esc(x.n)}</b><small>${fR(x.g)} г · Б ${fR(x.p)} · Ж ${fR(x.f)} · У ${fR(x.c)}</small></span><em>${fR(x.k)}</em></button>`).join("")}</div>`}).join("");
+    return `<div class="fml"><div class="fmh"><b><img class="fic" src="img/ui/fi_m${m}.webp" alt="">${nm}</b><span>${fR(k)} ккал<button class="fst" data-fa="fav" data-m="${m}" aria-label="Сохранить ${nm.toLowerCase()} в мои блюда"><img class="fsti" src="img/ui/fi_fav.webp" alt=""></button></span></div>${L.map(x=>`<button class="fit" data-fe="${x.id}">${x.ph?`<img data-fph="${x.ph}" alt="">`:""}<span><b>${esc(x.n)}</b><small>${fR(x.g)} г · Б ${fR(x.p)} · Ж ${fR(x.f)} · У ${fR(x.c)}</small></span><em>${fR(x.k)}</em></button>`).join("")}</div>`}).join("");
   el.innerHTML=`<div class="gyc fhd"><button class="gyic" data-fa="prev" aria-label="Предыдущий день">‹</button><div><h2>${tdy?"Сегодня":gNice(fCur)}</h2><p>${tdy?gNice(fCur):WF0[(gPd(fCur).getDay()+6)%7]}</p></div><button class="gyic" data-fa="next" aria-label="Следующий день" ${tdy?"disabled":""}>›</button></div>
    <div class="gyc fsum"><div class="fsr">${fRing(sm.k,g.k)}<div class="fsrt"><b>${fR(sm.k)}</b><small>из ${g.k} ккал</small></div></div>
     <div class="fsb"><p class="${left<0?"fov":""}">${left>=0?`Осталось <b>${fR(left)}</b> ккал`:`Сверх нормы <b>${fR(-left)}</b> ккал`}</p>${fBar("Белки",sm.p,g.p,"#4b8ef0")}${fBar("Жиры",sm.f,g.f,"#f2b13e")}${fBar("Углеводы",sm.c,g.c,"#3dbb72")}</div></div>
-   ${tdy?fWeekHTML(1):""}<button class="go fcam" data-fa="cam"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg>Сфотографировать еду</button>
-   <button class="fman" data-fa="txt">Описать словами или ввести вручную</button>
-   <button class="rcbtn" data-fa="rec"><i>📖</i><span><b>Рецепты</b><small>${RC.length} блюд для массы · ИИ‑повар из твоих продуктов</small></span><em>›</em></button>
+   ${tdy?fWeekHTML(1):""}<button class="go fcam" data-fa="cam"><img class="fico" src="img/ui/fi_cam.webp" alt="">Сфотографировать еду</button>
+   <button class="fman fmi" data-fa="txt"><img class="fic" src="img/ui/fi_txt.webp" alt="">Описать словами или ввести вручную</button>
+   <button class="rcbtn" data-fa="rec"><img class="rcbi" src="img/ui/fi_book.webp" alt=""><span><b>Рецепты</b><small>${RC.length} блюд для массы · ИИ‑повар</small></span><em>›</em></button>
    ${fQuickHTML()}${fFillHTML()}
    ${meals||`<p class="sub fem">${tdy?"Пока пусто. Сфоткай завтрак, обед или перекус — ИИ посчитает калории.":"В этот день ничего не записано."}</p>`}
    ${fWaterHTML()}<div class="gyc fnorm"><div><small>Твоя норма · ${FGOAL[g.goal][0].toLowerCase()}</small><b>${g.k} ккал · Б ${g.p} · Ж ${g.f} · У ${g.c}</b></div><button data-fa="goal">Изменить</button></div>`;
@@ -3597,10 +3601,10 @@ const fCopy=x=>({n:x.n,g:x.g,k:x.k,p:x.p,f:x.f,c:x.c});
 const fKs=L=>L.reduce((a,x)=>a+x.k,0);
 function fWaterGoal(){const w=(S.fgoal&&S.fgoal.w)||fWeight()||70;return Math.max(6,Math.min(12,Math.round(w*.03/.25)))}
 function fWaterHTML(){const n=((S.fwat||{})[fCur])||0,G=fWaterGoal();
-  return `<div class="gyc fwat"><div class="fwh"><b>Вода</b><span>${nf(n*.25)} из ${nf(G*.25)} л${n>=G?" ✓":""}</span></div><div class="fwg">${Array.from({length:Math.max(G,n)},(_,i)=>`<i class="${i<n?"on":""}"></i>`).join("")}</div>
+  return `<div class="gyc fwat"><div class="fwh"><b><img class="fic" src="img/ui/fi_water.webp" alt="">Вода</b><span>${nf(n*.25)} из ${nf(G*.25)} л${n>=G?" ✓":""}</span></div><div class="fwg">${Array.from({length:Math.max(G,n)},(_,i)=>`<i class="${i<n?"on":""}"></i>`).join("")}</div>
    <div class="fwb"><button data-fa="w-" aria-label="Убрать стакан" ${n?"":"disabled"}>−</button><button data-fa="w+" class="fwp">+ стакан 250 мл</button></div></div>`}
 function fQuickHTML(){const y=fDay(fYd(fCur)),fv=S.ffav||[];if(!y.length&&!fv.length)return "";
-  return `<div class="fqk"><button data-fa="quick" class="fqb"><span>↺ ${y.length?"Как вчера":"Мои блюда"}</span><small>${y.length?"и мои блюда":"все"}</small></button>${fv.slice(0,8).map(x=>`<button data-fq="${x.id}"><span>${esc(x.n)}</span><small>${fR(fKs(x.items))} ккал</small></button>`).join("")}</div>`}
+  return `<div class="fqk"><button data-fa="quick" class="fqb"><span><img class="fic" src="img/ui/fi_rep.webp" alt="">${y.length?"Как вчера":"Мои блюда"}</span><small>${y.length?"и мои блюда":"все"}</small></button>${fv.slice(0,8).map(x=>`<button data-fq="${x.id}"><span>${esc(x.n)}</span><small>${fR(fKs(x.items))} ккал</small></button>`).join("")}</div>`}
 function fQuick(){let meal=fMealNow();const Y=fDay(fYd(fCur));
   const draw=()=>{const fv=S.ffav||[];
     sheet(`<h2>Быстро добавить</h2>${Y.length?`<h3 class="lh">Как вчера</h3>${FML.map((nm,m)=>{const L=Y.filter(x=>x.m===m);return L.length?`<div class="fqr"><span><b>${nm}</b><small>${esc(L.map(x=>x.n).join(", "))}</small></span><em>${fR(fKs(L))}</em><button data-qy="${m}" aria-label="Добавить ${nm.toLowerCase()} как вчера">+</button></div>`:""}).join("")}
@@ -3625,7 +3629,7 @@ function fFillHTML(){fFillP=[];const g=S.fgoal;if(!g||fCur!==ymd(new Date()))ret
   const needP=pl>25,pool=mine.concat(FGEN.filter(x=>!mine.some(y=>y.n.toLowerCase()===x.n.toLowerCase())));
   const sc=x=>(x.mine?3+Math.min(x.mine,10)/5:0)+(needP?x.p*4/Math.max(1,x.k)*6:0)+Math.min(x.k,400)/400;
   fFillP=pool.sort((a,b)=>sc(b)-sc(a)).slice(0,3).map(x=>{const cap=Math.max(150,left*.6);if(x.k>cap){const q=cap/x.k;return{n:x.n,g:fR(x.g*q),k:x.k*q,p:x.p*q,f:x.f*q,c:x.c*q,mine:x.mine}}return x});
-  return `<div class="gyc ffill"><b>Добрать ${fR(left)} ккал${needP?` и ${fR(pl)} г белка`:""}</b><small>${fFillP.some(x=>x.mine)?"Из того, что ты часто ешь:":"Например:"}</small>
+  return `<div class="gyc ffill"><b><img class="fic" src="img/ui/fi_fire.webp" alt="">Добрать ${fR(left)} ккал${needP?` и ${fR(pl)} г белка`:""}</b><small>${fFillP.some(x=>x.mine)?"Из того, что ты часто ешь:":"Например:"}</small>
    <div class="ffl">${fFillP.map((x,i)=>`<button data-ff="${i}"><span><b>${esc(x.n)}</b><small>${fR(x.g)} г · ${fR(x.k)} ккал${x.p>=8?` · белок ${fR(x.p)} г`:""}</small></span><i aria-label="Добавить">+</i></button>`).join("")}</div></div>`}
 /* итоги недели */
 function fWeek(){const g=S.fgoal;if(!g)return null;const D=[];for(let i=1;i<=7;i++){const d=new Date();d.setDate(d.getDate()-i);D.push(ymd(d))}
@@ -3643,7 +3647,7 @@ function fWeek(){const g=S.fgoal;if(!g)return null;const D=[];for(let i=1;i<=7;i
 function fWeekHTML(compact){const r=fWeek();if(!r)return "";
   if(!r.ok)return compact?"":`<div class="gyc"><h2>Итоги недели</h2><p class="sub" style="margin:4px 0 0">${esc(r.why)}</p></div>`;
   if(compact&&(S.fwk===phWeek()||!r.add))return "";
-  return `<div class="gyc fwk"><h2>Итоги недели</h2><div class="fwks"><span><b>${r.dw>=0?"+":"−"}${nf(Math.abs(r.dw))} кг</b><small>вес за неделю</small></span><span><b>${fR(r.avg)}</b><small>ккал в среднем</small></span><span><b>${r.days}/7</b><small>дней с записями</small></span></div>
+  return `<div class="gyc fwk"><h2><img class="fh2i" src="img/ui/fi_scale.webp" alt="">Итоги недели</h2><div class="fwks"><span><b>${r.dw>=0?"+":"−"}${nf(Math.abs(r.dw))} кг</b><small>вес за неделю</small></span><span><b>${fR(r.avg)}</b><small>ккал в среднем</small></span><span><b>${r.days}/7</b><small>дней с записями</small></span></div>
    <p>${esc(r.msg)}.${r.note?" "+esc(r.note):r.add?` Советую ${r.add>0?"есть больше":"есть меньше"} на ${Math.abs(r.add)} ккал в день.`:" Менять ничего не нужно."}</p>
    ${r.add?`<button class="go" data-fa="wk" style="width:100%">Сделать норму ${r.nk} ккал</button>`:""}${compact?`<button class="fman" data-fa="wkx" style="margin:8px 0 0">Не сейчас</button>`:""}</div>`}
 function fApplyWeek(){const r=fWeek();if(!r||!r.add)return;const g=S.fgoal;g.k=r.nk;g.c=Math.max(0,Math.round((g.k-g.p*4-g.f*9)/4));S.fwk=phWeek();save();toastMsg("Новая норма: "+g.k+" ккал")}
@@ -3686,9 +3690,9 @@ let rcF="all";
 const rcAll=()=>(S.frec||[]).concat(RC);
 const rcImg=r=>typeof r.id==="number"&&r.id<=RCIMG?`img/rc/r${r.id}.webp`:"";
 function fRecipes(){const draw=()=>{const L=rcAll().filter(r=>rcF==="all"||(rcF==="q"&&r.t<=15)||(rcF==="my"&&r.my)||String(r.m)===rcF);
-  sheet(`<h2>Рецепты</h2><div class="rcai"><b>Что приготовить из того, что есть?</b><textarea class="gyin fta" id="rcTxt" rows="2" placeholder="Например: курица, рис, яйца, помидоры"></textarea><div class="rcab"><button class="go" id="rcGo">Придумать рецепт</button><button id="rcPh" aria-label="Сфотографировать продукты">📷</button></div></div>
+  sheet(`<h2>Рецепты</h2><div class="rcai"><b><img class="fic" src="img/ui/fi_chef.webp" alt="">Что приготовить из того, что есть?</b><textarea class="gyin fta" id="rcTxt" rows="2" placeholder="Например: курица, рис, яйца, помидоры"></textarea><div class="rcab"><button class="go" id="rcGo">Придумать рецепт</button><button id="rcPh" aria-label="Сфотографировать продукты">📷</button></div></div>
    <div class="rcf" role="group">${RCF.map(([k,n])=>`<button data-rf="${k}" aria-pressed="${k===rcF}">${n}</button>`).join("")}</div>
-   ${L.length?L.map(r=>{const im=rcImg(r);return `<button class="rcr" data-rc="${r.id}">${im?`<img src="${im}" alt="">`:`<i>${r.my?"✨":"🍽"}</i>`}<span><b>${esc(r.n)}</b><small>⏱ ${r.t} мин · Б ${r.p} г</small></span><em>${r.k}<small>ккал</small></em></button>`}).join(""):`<p class="hint">Здесь будут рецепты, которые придумал ИИ — сохрани понравившийся.</p>`}`);
+   ${L.length?L.map(r=>{const im=rcImg(r);return `<button class="rcr" data-rc="${r.id}">${im?`<img src="${im}" alt="">`:(r.my?`<img src="img/ui/fi_chef.webp" alt="" style="object-fit:contain;padding:6px;box-sizing:border-box">`:`<i>🍽</i>`)}<span><b>${esc(r.n)}</b><small>⏱ ${r.t} мин · Б ${r.p} г</small></span><em>${r.k}<small>ккал</small></em></button>`}).join(""):`<p class="hint">Здесь будут рецепты, которые придумал ИИ — сохрани понравившийся.</p>`}`);
   $("shc").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.rf){rcF=b.dataset.rf;draw();return}
     if(b.dataset.rc){const r=rcAll().find(x=>String(x.id)===b.dataset.rc);if(r)fRecipe(r);return}
     if(b.id==="rcGo"){const t=$("rcTxt").value.trim();if(!t){$("rcTxt").focus();return}fRcAI({text:t})}
