@@ -242,6 +242,14 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .fch{width:100%;height:auto;margin-top:8px;display:block}.fch rect.fbk{fill:#3dbb72}.fch rect.fbl{fill:var(--mut);opacity:.45}.fch rect.fbo{fill:#ef6a3c}.fch text{font-size:10px;fill:var(--mut)}.fgl{stroke:var(--mut);stroke-dasharray:4 4;stroke-width:1}
 .ferd{font-size:12px;color:var(--mut);margin:-4px 0 8px}.ferd code{display:block;word-break:break-all;margin-top:4px;font-size:11px}
 .hzw{grid-column:1/-1}
+.fqk{display:flex;gap:6px;overflow-x:auto;margin:0 0 12px;scrollbar-width:none}.fqk::-webkit-scrollbar{display:none}.fqk button{flex:none;display:flex;flex-direction:column;align-items:flex-start;background:var(--pan);border:1px solid var(--line);color:var(--ink);border-radius:14px;padding:8px 12px;min-height:0;font:inherit;font-weight:700;font-size:14px;max-width:170px;text-align:left}.fqk button span{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fqk button small{color:var(--mut);font-weight:600;font-size:12px}.fqk .fqb{background:var(--chip);border-color:var(--chip)}
+.fqr{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}.fqr span{flex:1;min-width:0}.fqr b{display:block}.fqr small{color:var(--mut);font-size:12px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fqr em{font-style:normal;font-weight:800;font-size:14px}.fqr button{min-width:40px;min-height:40px;border-radius:12px;background:var(--acc);color:#fff;font-size:20px;font-weight:800;padding:0}.fqr .fqx{background:none;color:var(--mut);min-width:30px}
+.fmh span{display:flex;align-items:center;gap:4px}.fst{background:none;min-height:0;min-width:0;padding:0 0 0 4px;font-size:19px;line-height:1;color:var(--mut)}
+.fwh{display:flex;justify-content:space-between;align-items:baseline}.fwh b{font-size:17px}.fwh span{color:var(--mut);font-size:14px;font-weight:700}
+.fwg{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.fwg i{width:20px;height:28px;border-radius:3px 3px 8px 8px;border:2px solid #4b8ef0;opacity:.35;box-sizing:border-box}.fwg i.on{background:#4b8ef0;opacity:1}
+.fwb{display:flex;gap:8px}.fwb button{min-height:44px;border-radius:12px;background:var(--chip);font-weight:800;min-width:48px;font-size:15px}.fwb .fwp{flex:1;background:#4b8ef0;color:#fff}.fwb button:disabled{opacity:.4}
+.ffill>b{display:block;font-size:16px}.ffill>small{color:var(--mut);font-size:13px}.ffl{display:flex;flex-direction:column;gap:6px;margin-top:8px}.ffl button{display:flex;align-items:center;gap:8px;background:var(--chip);border-radius:12px;padding:8px 10px;min-height:0;color:var(--ink);text-align:left;font:inherit}.ffl span{flex:1;min-width:0}.ffl span b{display:block;font-size:15px}.ffl small{color:var(--mut);font-size:12px}.ffl i{font-style:normal;font-weight:900;color:var(--acc);font-size:22px}
+.fwks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0}.fwks span{background:var(--chip);border-radius:12px;padding:8px 4px;text-align:center}.fwks b{display:block;font-size:18px;font-weight:900}.fwks small{font-size:11px;color:var(--mut)}.fwk p{margin:0 0 8px;font-size:15px}
 </style>
 </head>
 <body>
@@ -2826,8 +2834,8 @@ async function phExport(pr){try{const [a,b]=pr,ia=await phImg(a+"_"+phPose),ib=a
   if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:"Мой прогресс"})}else{const u=URL.createObjectURL(blob),l=document.createElement("a");l.href=u;l.download=f.name;l.click();setTimeout(()=>URL.revokeObjectURL(u),4000)}}catch(e){if(e&&e.name!=="AbortError")toastMsg("Не получилось сохранить картинку")}}
 function phImg(k){return phSrc(k).then(u=>u?new Promise(ok=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>ok(null);i.src=u}):null)}
 /* ---- что нового и обновления ---- */
-const APPV="gs-v155",APPN=+APPV.slice(4);
-const WN=[{n:152,d:"17 дек",t:["Новый режим «Питание»: дневник еды с калориями и БЖУ","Сфоткай еду — ИИ сам определит блюда, граммы и КБЖУ","Можно описать словами: «2 яйца и чай» — ИИ посчитает","Норма калорий под цель: набор массы, поддержание или сушка","Прогресс питания: вес, калории за 2 недели, советы"]},{n:151,d:"17 дек",t:["Ролик для пресса записывается в повторах, без кг, и у него свой анализ","Беговая дорожка: можно записать скорость в км/ч"]},{n:150,d:"16 дек",t:["Новые иллюстрации для упражнений Кегеля и для шеи и плеч"]},{n:148,d:"16 декабря",t:["Зал: кнопка «Анализ» у каждого упражнения — прогресс или регресс, что улучшить и какой вес брать в следующий раз","Новое упражнение сразу подставляет подходы и веса с прошлой тренировки"]},{n:147,d:"16 декабря",t:["Фото-отчёт переехал во вкладку Прогресс, появилось еженедельное напоминание о фото"]},{n:145,d:"16 декабря",t:["Зал: фото-отчёт раз в неделю (спереди, сбоку, сзади) и сравнение «было — стало» за 1, 3 и 6 месяцев в Прогрессе"]},{n:144,d:"16 декабря",t:["Короткие тренировки: «Шея и плечи» — 9 упражнений против «компьютерной шеи»"]},{n:142,d:"16 декабря",t:["Зал: 70 упражнений, у каждого своя картинка","Кардио в зале теперь в минутах","Короткие тренировки: гимнастика для глаз с китайским массажем и упражнения Кегеля","Напоминания о тренировках через календарь iPhone (Профиль → Настройки)","Музыка: розовый и коричневый шум","Клуб: общая лента для всех, свои смайлики и реакции, можно удалять свои записи","Прогресс: карта мышц, графики по позам, замеры","Новые картинки всех поз йоги","Поверженный босс недели и фоны для всех 5 миров"]}];
+const APPV="gs-v156",APPN=+APPV.slice(4);
+const WN=[{n:156,d:"18 дек",t:["Питание: «Как вчера» и «Мои блюда» — добавить еду одним нажатием","Вода: стаканы за день кнопкой «+»","Итоги недели: как идёт вес и новая норма в один клик","Подсказки, чем добрать калории, из того, что ты часто ешь"]},{n:152,d:"17 дек",t:["Новый режим «Питание»: дневник еды с калориями и БЖУ","Сфоткай еду — ИИ сам определит блюда, граммы и КБЖУ","Можно описать словами: «2 яйца и чай» — ИИ посчитает","Норма калорий под цель: набор массы, поддержание или сушка","Прогресс питания: вес, калории за 2 недели, советы"]},{n:151,d:"17 дек",t:["Ролик для пресса записывается в повторах, без кг, и у него свой анализ","Беговая дорожка: можно записать скорость в км/ч"]},{n:150,d:"16 дек",t:["Новые иллюстрации для упражнений Кегеля и для шеи и плеч"]},{n:148,d:"16 декабря",t:["Зал: кнопка «Анализ» у каждого упражнения — прогресс или регресс, что улучшить и какой вес брать в следующий раз","Новое упражнение сразу подставляет подходы и веса с прошлой тренировки"]},{n:147,d:"16 декабря",t:["Фото-отчёт переехал во вкладку Прогресс, появилось еженедельное напоминание о фото"]},{n:145,d:"16 декабря",t:["Зал: фото-отчёт раз в неделю (спереди, сбоку, сзади) и сравнение «было — стало» за 1, 3 и 6 месяцев в Прогрессе"]},{n:144,d:"16 декабря",t:["Короткие тренировки: «Шея и плечи» — 9 упражнений против «компьютерной шеи»"]},{n:142,d:"16 декабря",t:["Зал: 70 упражнений, у каждого своя картинка","Кардио в зале теперь в минутах","Короткие тренировки: гимнастика для глаз с китайским массажем и упражнения Кегеля","Напоминания о тренировках через календарь iPhone (Профиль → Настройки)","Музыка: розовый и коричневый шум","Клуб: общая лента для всех, свои смайлики и реакции, можно удалять свои записи","Прогресс: карта мышц, графики по позам, замеры","Новые картинки всех поз йоги","Поверженный босс недели и фоны для всех 5 миров"]}];
 function wnCheck(){try{if(!PROF||$("hi").classList.contains("on")||$("sh").classList.contains("on")||$("pl").classList.contains("on")||$("ob").classList.contains("on"))return;
   const has=Object.keys(S.done||{}).length||Object.keys(S.gym||{}).length;if(S.seenV==null&&!has){S.seenV=APPN;save();return}
   const L=WN.filter(x=>x.n>(S.seenV||0));if(!L.length){if((S.seenV||0)<APPN){S.seenV=APPN;save()}return}
@@ -3553,18 +3561,81 @@ function foodToday(){const el=$("fT");if(!el)return;renderTop();
   if(!S.fgoal){el.innerHTML=`<div class="gyc fset"><h2>Дневник питания</h2><p class="sub">Фоткаешь еду — ИИ сам считает калории и БЖУ. Сначала посчитаем твою норму.</p><div id="fSetW"></div></div>`;fSetup($("fSetW"));return}
   const g=S.fgoal,sm=fSum(fCur),it=fDay(fCur),tdy=fCur===ymd(new Date()),left=g.k-sm.k;
   const meals=FML.map((nm,m)=>{const L=it.filter(x=>x.m===m);if(!L.length)return "";const k=L.reduce((a,x)=>a+x.k,0);
-    return `<div class="fml"><div class="fmh"><b>${nm}</b><span>${fR(k)} ккал</span></div>${L.map(x=>`<button class="fit" data-fe="${x.id}">${x.ph?`<img data-fph="${x.ph}" alt="">`:`<i class="fno"></i>`}<span><b>${esc(x.n)}</b><small>${fR(x.g)} г · Б ${fR(x.p)} · Ж ${fR(x.f)} · У ${fR(x.c)}</small></span><em>${fR(x.k)}</em></button>`).join("")}</div>`}).join("");
+    return `<div class="fml"><div class="fmh"><b>${nm}</b><span>${fR(k)} ккал<button class="fst" data-fa="fav" data-m="${m}" aria-label="Сохранить ${nm.toLowerCase()} в мои блюда">☆</button></span></div>${L.map(x=>`<button class="fit" data-fe="${x.id}">${x.ph?`<img data-fph="${x.ph}" alt="">`:""}<span><b>${esc(x.n)}</b><small>${fR(x.g)} г · Б ${fR(x.p)} · Ж ${fR(x.f)} · У ${fR(x.c)}</small></span><em>${fR(x.k)}</em></button>`).join("")}</div>`}).join("");
   el.innerHTML=`<div class="gyc fhd"><button class="gyic" data-fa="prev" aria-label="Предыдущий день">‹</button><div><h2>${tdy?"Сегодня":gNice(fCur)}</h2><p>${tdy?gNice(fCur):WF0[(gPd(fCur).getDay()+6)%7]}</p></div><button class="gyic" data-fa="next" aria-label="Следующий день" ${tdy?"disabled":""}>›</button></div>
    <div class="gyc fsum"><div class="fsr">${fRing(sm.k,g.k)}<div class="fsrt"><b>${fR(sm.k)}</b><small>из ${g.k} ккал</small></div></div>
     <div class="fsb"><p class="${left<0?"fov":""}">${left>=0?`Осталось <b>${fR(left)}</b> ккал`:`Сверх нормы <b>${fR(-left)}</b> ккал`}</p>${fBar("Белки",sm.p,g.p,"#4b8ef0")}${fBar("Жиры",sm.f,g.f,"#f2b13e")}${fBar("Углеводы",sm.c,g.c,"#3dbb72")}</div></div>
-   <button class="go fcam" data-fa="cam"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg>Сфотографировать еду</button>
+   ${tdy?fWeekHTML(1):""}<button class="go fcam" data-fa="cam"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg>Сфотографировать еду</button>
    <button class="fman" data-fa="txt">Описать словами или ввести вручную</button>
+   ${fQuickHTML()}${fFillHTML()}
    ${meals||`<p class="sub fem">${tdy?"Пока пусто. Сфоткай завтрак, обед или перекус — ИИ посчитает калории.":"В этот день ничего не записано."}</p>`}
-   <div class="gyc fnorm"><div><small>Твоя норма · ${FGOAL[g.goal][0].toLowerCase()}</small><b>${g.k} ккал · Б ${g.p} · Ж ${g.f} · У ${g.c}</b></div><button data-fa="goal">Изменить</button></div>`;
+   ${fWaterHTML()}<div class="gyc fnorm"><div><small>Твоя норма · ${FGOAL[g.goal][0].toLowerCase()}</small><b>${g.k} ккал · Б ${g.p} · Ж ${g.f} · У ${g.c}</b></div><button data-fa="goal">Изменить</button></div>`;
   el.querySelectorAll("[data-fph]").forEach(async im=>{const u=await phSrc("f_"+im.dataset.fph);if(u)im.src=u;else im.replaceWith(Object.assign(document.createElement("i"),{className:"fno"}))});
-  el.onclick=e=>{const b=e.target.closest("[data-fa],[data-fe]");if(!b)return;if(b.dataset.fe){fEdit(b.dataset.fe);return}const a=b.dataset.fa;
+  el.onclick=e=>{const b=e.target.closest("[data-fa],[data-fe],[data-fq],[data-ff]");if(!b)return;if(b.dataset.fe){fEdit(b.dataset.fe);return}
+    if(b.dataset.fq){const x=(S.ffav||[]).find(y=>y.id===b.dataset.fq);if(x)fSave(x.items,fMealNow(),null);return}
+    if(b.dataset.ff!=null){const x=fFillP[+b.dataset.ff];if(x)fSave([fCopy(x)],fMealNow(),null);return}
+    const a=b.dataset.fa;
+    if(a==="w+"||a==="w-"){S.fwat=S.fwat||{};S.fwat[fCur]=Math.max(0,(S.fwat[fCur]||0)+(a==="w+"?1:-1));save();foodToday();return}
+    if(a==="quick"){fQuick();return}if(a==="fav"){const m=+b.dataset.m,L=it.filter(x=>x.m===m);fFavSave(L,L.length===1?L[0].n:"Мой "+FML[m].toLowerCase());return}
+    if(a==="wk"){fApplyWeek();foodToday();return}if(a==="wkx"){S.fwk=phWeek();save();foodToday();return}
     if(a==="prev"||a==="next"){const d=gPd(fCur);d.setDate(d.getDate()+(a==="prev"?-1:1));const n=ymd(d);if(n<=ymd(new Date())){fCur=n;foodToday()}}
     else if(a==="cam")fPick();else if(a==="txt")fManual();else if(a==="goal")sheet(`<h2>Норма питания</h2><div id="fSetW"></div>`),fSetup($("fSetW"),1)}}
+/* ---- питание: быстрое добавление, вода, итоги недели, подсказки ---- */
+const fYd=d=>{const x=gPd(d);x.setDate(x.getDate()-1);return ymd(x)};
+const fCopy=x=>({n:x.n,g:x.g,k:x.k,p:x.p,f:x.f,c:x.c});
+const fKs=L=>L.reduce((a,x)=>a+x.k,0);
+function fWaterGoal(){const w=(S.fgoal&&S.fgoal.w)||fWeight()||70;return Math.max(6,Math.min(12,Math.round(w*.03/.25)))}
+function fWaterHTML(){const n=((S.fwat||{})[fCur])||0,G=fWaterGoal();
+  return `<div class="gyc fwat"><div class="fwh"><b>Вода</b><span>${nf(n*.25)} из ${nf(G*.25)} л${n>=G?" ✓":""}</span></div><div class="fwg">${Array.from({length:Math.max(G,n)},(_,i)=>`<i class="${i<n?"on":""}"></i>`).join("")}</div>
+   <div class="fwb"><button data-fa="w-" aria-label="Убрать стакан" ${n?"":"disabled"}>−</button><button data-fa="w+" class="fwp">+ стакан 250 мл</button></div></div>`}
+function fQuickHTML(){const y=fDay(fYd(fCur)),fv=S.ffav||[];if(!y.length&&!fv.length)return "";
+  return `<div class="fqk"><button data-fa="quick" class="fqb"><span>↺ ${y.length?"Как вчера":"Мои блюда"}</span><small>${y.length?"и мои блюда":"все"}</small></button>${fv.slice(0,8).map(x=>`<button data-fq="${x.id}"><span>${esc(x.n)}</span><small>${fR(fKs(x.items))} ккал</small></button>`).join("")}</div>`}
+function fQuick(){let meal=fMealNow();const Y=fDay(fYd(fCur));
+  const draw=()=>{const fv=S.ffav||[];
+    sheet(`<h2>Быстро добавить</h2>${Y.length?`<h3 class="lh">Как вчера</h3>${FML.map((nm,m)=>{const L=Y.filter(x=>x.m===m);return L.length?`<div class="fqr"><span><b>${nm}</b><small>${esc(L.map(x=>x.n).join(", "))}</small></span><em>${fR(fKs(L))}</em><button data-qy="${m}" aria-label="Добавить ${nm.toLowerCase()} как вчера">+</button></div>`:""}).join("")}
+      <button class="fman" data-qy="all" style="margin-top:10px">Повторить весь вчерашний день · ${fR(fKs(Y))} ккал</button>`:""}
+     <h3 class="lh">Мои блюда</h3>${fv.length?`<div class="ftabs f4" role="group" style="margin-bottom:6px">${FML.map((n,m)=>`<button data-qm="${m}" aria-pressed="${m===meal}">${n}</button>`).join("")}</div>${fv.map(x=>`<div class="fqr"><span><b>${esc(x.n)}</b><small>${esc(x.items.map(y=>y.n+" "+fR(y.g)+" г").join(", "))}</small></span><em>${fR(fKs(x.items))}</em><button data-qf="${x.id}" aria-label="Добавить ${esc(x.n)}">+</button><button class="fqx" data-qd="${x.id}" aria-label="Удалить из моих блюд">×</button></div>`).join("")}`
+       :`<p class="hint">Пока пусто. Нажми ☆ рядом с приёмом пищи или открой блюдо и нажми «В мои блюда» — и оно будет добавляться одним нажатием.</p>`}`);
+    $("shc").onclick=e=>{const b=e.target.closest("button");if(!b)return;const fv=S.ffav||[];
+      if(b.dataset.qm!=null){meal=+b.dataset.qm;$("shc").querySelectorAll("[data-qm]").forEach(x=>x.setAttribute("aria-pressed",x===b));return}
+      if(b.dataset.qy!=null){const L=b.dataset.qy==="all"?Y:Y.filter(x=>x.m===+b.dataset.qy);sheetClose();fSave(L.map(x=>Object.assign(fCopy(x),{m:x.m})),0,null);return}
+      if(b.dataset.qf){const x=fv.find(y=>y.id===b.dataset.qf);if(x){sheetClose();fSave(x.items,meal,null)}return}
+      if(b.dataset.qd){const x=fv.find(y=>y.id===b.dataset.qd);if(x&&confirm("Убрать «"+x.n+"» из моих блюд?")){S.ffav=fv.filter(y=>y!==x);save();draw();foodToday()}}}};draw()}
+function fFavSave(items,nm){sheet(`<h2>В мои блюда</h2><p class="hint">${esc(items.map(x=>x.n+" "+fR(x.g)+" г").join(", "))} · ${fR(fKs(items))} ккал</p>
+   <label class="sub" for="fFn">Название</label><input class="gyin" id="fFn" value="${esc(nm)}" maxlength="40" style="width:100%;box-sizing:border-box;margin-top:4px"><button class="go" id="fFok" style="width:100%;margin-top:10px">Сохранить</button>`);
+  $("fFok").onclick=()=>{const n=($("fFn").value.trim()||nm).slice(0,40);S.ffav=[{id:Date.now().toString(36),n,items:items.map(fCopy)}].concat((S.ffav||[]).filter(x=>x.n!==n)).slice(0,30);save();sheetClose();foodToday();toastMsg("Сохранено в «Мои блюда»")}}
+/* чем добрать калории */
+const FGEN=[{n:"Творог 5%",g:200,k:242,p:34,f:10,c:6},{n:"Орехи грецкие",g:30,k:196,p:4.6,f:19.6,c:2.1},{n:"Банан",g:120,k:107,p:1.3,f:.4,c:27},{n:"Арахисовая паста",g:30,k:176,p:7.5,f:15,c:6},{n:"Кефир 2,5%",g:250,k:132,p:7.5,f:6.3,c:10},{n:"Яйца варёные, 2 шт",g:110,k:171,p:14,f:12,c:1},{n:"Овсянка на молоке",g:250,k:255,p:9,f:8,c:36},{n:"Сухофрукты",g:50,k:130,p:1.5,f:.3,c:32},{n:"Сыр",g:40,k:146,p:10,f:11.6,c:0},{n:"Куриная грудка",g:150,k:165,p:35,f:2.7,c:0}];
+let fFillP=[];
+function fFillHTML(){fFillP=[];const g=S.fgoal;if(!g||fCur!==ymd(new Date()))return "";const sm=fSum(fCur),left=g.k-sm.k,pl=g.p-sm.p,h=new Date().getHours();
+  if(left<300||h<12||(g.goal===2&&left<600))return "";
+  const cnt={};for(let i=1;i<=30;i++){const d=new Date();d.setDate(d.getDate()-i);fDay(ymd(d)).forEach(x=>{const k=x.n.toLowerCase().trim();if(!cnt[k])cnt[k]={c:0,s:x};cnt[k].c++;cnt[k].s=x})}
+  const mine=Object.values(cnt).filter(x=>x.c>=2&&x.s.k>=60&&x.s.g>0).map(x=>Object.assign(fCopy(x.s),{mine:x.c}));
+  const needP=pl>25,pool=mine.concat(FGEN.filter(x=>!mine.some(y=>y.n.toLowerCase()===x.n.toLowerCase())));
+  const sc=x=>(x.mine?3+Math.min(x.mine,10)/5:0)+(needP?x.p*4/Math.max(1,x.k)*6:0)+Math.min(x.k,400)/400;
+  fFillP=pool.sort((a,b)=>sc(b)-sc(a)).slice(0,3).map(x=>{const cap=Math.max(150,left*.6);if(x.k>cap){const q=cap/x.k;return{n:x.n,g:fR(x.g*q),k:x.k*q,p:x.p*q,f:x.f*q,c:x.c*q,mine:x.mine}}return x});
+  return `<div class="gyc ffill"><b>Добрать ${fR(left)} ккал${needP?` и ${fR(pl)} г белка`:""}</b><small>${fFillP.some(x=>x.mine)?"Из того, что ты часто ешь:":"Например:"}</small>
+   <div class="ffl">${fFillP.map((x,i)=>`<button data-ff="${i}"><span><b>${esc(x.n)}</b><small>${fR(x.g)} г · ${fR(x.k)} ккал${x.p>=8?` · белок ${fR(x.p)} г`:""}</small></span><i aria-label="Добавить">+</i></button>`).join("")}</div></div>`}
+/* итоги недели */
+function fWeek(){const g=S.fgoal;if(!g)return null;const D=[];for(let i=1;i<=7;i++){const d=new Date();d.setDate(d.getDate()-i);D.push(ymd(d))}
+  const L=D.filter(d=>fDay(d).length),avg=L.length?L.reduce((a,d)=>a+fSum(d).k,0)/L.length:0;
+  if(L.length<4)return{ok:0,why:`Записывай еду хотя бы 4 дня в неделю — за последние 7 дней записей ${L.length}.`};
+  const t=new Date();t.setDate(t.getDate()-10);const W=series("w").filter(x=>x.d>=ymd(t)&&x.d<=today());
+  if(W.length<2||(gPd(W[W.length-1].d)-gPd(W[0].d))/864e5<5)return{ok:0,why:"Взвешивайся 2 раза в неделю (утром, натощак) — тогда посчитаю, как идёт вес, и подскажу норму."};
+  const dw=(W[W.length-1].v-W[0].v)/((gPd(W[W.length-1].d)-gPd(W[0].d))/864e5)*7;let add=0,msg;
+  if(g.goal===0){if(dw<.15){add=dw<-.1?300:200;msg="Вес почти не растёт"}else if(dw>.7){add=-150;msg="Вес растёт слишком быстро — часть уйдёт в жир"}else msg="Вес растёт в хорошем темпе"}
+  else if(g.goal===2){if(dw>-.15){add=-200;msg="Вес почти не уходит"}else if(dw<-1){add=200;msg="Вес уходит слишком быстро — можно потерять мышцы"}else msg="Сушка идёт в хорошем темпе"}
+  else{if(dw>.3){add=-150;msg="Вес растёт"}else if(dw<-.3){add=150;msg="Вес снижается"}else msg="Вес стабильный"}
+  let note="";if(add>0&&avg<g.k-250){add=0;note=`Сначала добирай норму: в среднем ты ешь ${fR(avg)} из ${g.k} ккал.`}else if(add<0&&avg>g.k+250){add=0;note=`Сначала держись нормы: в среднем ты ешь ${fR(avg)} при норме ${g.k} ккал.`}
+  const nk=Math.max(g.sex==="f"?1200:1500,Math.round((g.k+add)/10)*10);if(nk===g.k)add=0;
+  return{ok:1,dw,avg,days:L.length,add,nk,msg,note}}
+function fWeekHTML(compact){const r=fWeek();if(!r)return "";
+  if(!r.ok)return compact?"":`<div class="gyc"><h2>Итоги недели</h2><p class="sub" style="margin:4px 0 0">${esc(r.why)}</p></div>`;
+  if(compact&&(S.fwk===phWeek()||!r.add))return "";
+  return `<div class="gyc fwk"><h2>Итоги недели</h2><div class="fwks"><span><b>${r.dw>=0?"+":"−"}${nf(Math.abs(r.dw))} кг</b><small>вес за неделю</small></span><span><b>${fR(r.avg)}</b><small>ккал в среднем</small></span><span><b>${r.days}/7</b><small>дней с записями</small></span></div>
+   <p>${esc(r.msg)}.${r.note?" "+esc(r.note):r.add?` Советую ${r.add>0?"есть больше":"есть меньше"} на ${Math.abs(r.add)} ккал в день.`:" Менять ничего не нужно."}</p>
+   ${r.add?`<button class="go" data-fa="wk" style="width:100%">Сделать норму ${r.nk} ккал</button>`:""}${compact?`<button class="fman" data-fa="wkx" style="margin:8px 0 0">Не сейчас</button>`:""}</div>`}
+function fApplyWeek(){const r=fWeek();if(!r||!r.add)return;const g=S.fgoal;g.k=r.nk;g.c=Math.max(0,Math.round((g.k-g.p*4-g.f*9)/4));S.fwk=phWeek();save();toastMsg("Новая норма: "+g.k+" ккал")}
 const WF0=["Понедельник","Вторник","Среда","Четверг","Пятница","Суббота","Воскресенье"];
 
 /* ---- норма ---- */
@@ -3606,7 +3677,7 @@ async function fReview(src){let res=null,hint=src.text||"",meal=fMealNow(),err="
   const run=async()=>{res=null;err="";fBusy=true;draw();try{const b64=src.blob?await fB64(src.blob):null;res=await fAsk(b64,hint)}catch(e){err=fErr(e)}fBusy=false;if($("sh").classList.contains("on"))draw()};run()}
 async function fSave(items,meal,blob){const d=fCur,t=Date.now();let ph=0;
   if(blob){ph=String(t);try{await phPut("f_"+ph,blob)}catch(e){ph=0}}
-  S.food=S.food||{};const L=S.food[d]=S.food[d]||[];items.forEach((x,j)=>L.push({id:t.toString(36)+j,t,m:meal,n:x.n,g:fR(x.g),k:fR(x.k),p:fR1(x.p),f:fR1(x.f),c:fR1(x.c),ph:ph||0}));
+  S.food=S.food||{};const L=S.food[d]=S.food[d]||[];items.forEach((x,j)=>L.push({id:t.toString(36)+j,t,m:x.m!=null?x.m:meal,n:x.n,g:fR(x.g),k:fR(x.k),p:fR1(x.p),f:fR1(x.f),c:fR1(x.c),ph:ph||0}));
   let msg="Добавлено: "+fR(items.reduce((a,x)=>a+x.k,0))+" ккал";if(S.fdc!==today()&&d===today()){S.fdc=today();addCoins(3,"дневник питания");msg+=" · +3 монеты"}
   save();foodToday();toastMsg(msg)}
 /* ---- ручной ввод / правка ---- */
@@ -3615,11 +3686,12 @@ function fEdit(id,meal){const L=fDay(fCur),x=id?L.find(y=>y.id===id):null;if(id&
   sheet(`<h2>${x?"Изменить":"Ввести вручную"}</h2>${x&&x.ph?`<img class="fpv" data-fph2="${x.ph}" alt="">`:""}<div class="fed">${inp("n","Название")}${inp("g","Граммы","numeric")}${inp("k","Ккал","numeric")}${inp("p","Белки, г")}${inp("f","Жиры, г")}${inp("c","Углеводы, г")}</div>
    ${x?`<p class="hint" style="margin:4px 0 0">Поменяешь граммы — калории и БЖУ пересчитаются.</p>`:""}
    <h3 class="lh">Приём пищи</h3><div class="ftabs f4" role="group">${FML.map((n,i)=>`<button data-em="${i}" aria-pressed="${i===m}">${n}</button>`).join("")}</div>
-   <button class="go" id="feOk" style="width:100%;margin-top:12px">${x?"Сохранить":"Добавить"}</button>${x?`<button class="fdel" id="feDel">Удалить из дневника</button>`:""}`);
+   <button class="go" id="feOk" style="width:100%;margin-top:12px">${x?"Сохранить":"Добавить"}</button>${x?`<button class="fman" id="feFav" style="margin:8px 0 0">☆ В мои блюда</button><button class="fdel" id="feDel">Удалить из дневника</button>`:""}`);
   const im=document.querySelector("[data-fph2]");if(im)phSrc("f_"+im.dataset.fph2).then(u=>{if(u)im.src=u;else im.remove()});
   const sc=$("shc"),g0=fNum(v.g)||100;
   sc.oninput=e=>{const t=e.target;if(t.dataset.fi==="g"&&x){const q=fNum(t.value)/g0;if(q>0)["k","p","f","c"].forEach(k=>{sc.querySelector(`[data-fi="${k}"]`).value=fR1(x[k]*q)})}};
   sc.onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.em!=null){m=+b.dataset.em;sc.querySelectorAll("[data-em]").forEach(y=>y.setAttribute("aria-pressed",y===b));return}
+    if(b.id==="feFav"){fFavSave([x],x.n);return}
     if(b.id==="feDel"){if(!confirm("Удалить «"+x.n+"»?"))return;S.food[fCur]=L.filter(y=>y!==x);if(x.ph&&!fDay(fCur).some(y=>y.ph===x.ph)&&!Object.values(S.food).some(a=>a.some(y=>y.ph===x.ph)))phDel("f_"+x.ph);save();sheetClose();foodToday();return}
     if(b.id==="feOk"){const r=k=>sc.querySelector(`[data-fi="${k}"]`).value,o={n:r("n").trim().slice(0,60)||"Еда",g:fNum(r("g")),k:fNum(r("k")),p:fNum(r("p")),f:fNum(r("f")),c:fNum(r("c"))};
       if(!o.k&&(o.p||o.f||o.c))o.k=fR(o.p*4+o.f*9+o.c*4);if(!o.k){toastMsg("Укажи калории");return}
@@ -3637,13 +3709,14 @@ function foodProg(){const el=$("fP");if(!el)return;const g=S.fgoal;
   const avk=av("k"),diff=avk-g.k,dl=L7.length;
   const tip=!dl?"Записывай еду каждый день — через неделю здесь появится разбор.":g.goal===0?(diff<-150?`В среднем не добираешь ${fR(-diff)} ккал — для набора массы добавь перекус: орехи, творог, банан, кашу.`:"Калорий хватает для набора — держи так и следи, чтобы вес рос на 0,25–0,5 кг в неделю."):g.goal===2?(diff>150?`В среднем сверх нормы на ${fR(diff)} ккал — для сушки сократи сладкое, соусы и масло.`:"Дефицит держится — главное, чтобы белка было достаточно."):(Math.abs(diff)>200?`В среднем ${diff>0?"больше":"меньше"} нормы на ${fR(Math.abs(diff))} ккал.`:"Питание близко к норме — отлично.");
   const pt=av("p")<g.p*.8&&dl?` Белка в среднем ${fR(av("p"))} г из ${g.p} — добавь мясо, рыбу, яйца, творог.`:"";
-  el.innerHTML=`<div class="gyc"><h2>Вес</h2><div class="fwr"><div><b>${w0!=null?nf(w0)+" кг":"—"}</b><small>${m30!=null?`за 30 дней ${m30>=0?"+":""}${nf(m30)} кг`:"запиши вес, чтобы видеть динамику"}</small></div>
+  el.innerHTML=`${fWeekHTML(0)}<div class="gyc"><h2>Вес</h2><div class="fwr"><div><b>${w0!=null?nf(w0)+" кг":"—"}</b><small>${m30!=null?`за 30 дней ${m30>=0?"+":""}${nf(m30)} кг`:"запиши вес, чтобы видеть динамику"}</small></div>
      <span class="fwi"><input class="gyin" id="fWin" type="number" inputmode="decimal" step="any" placeholder="${w0!=null?nf(w0):"кг"}" aria-label="Вес сегодня, кг"><button class="go" id="fWok">Записать</button></span></div>${wsp}</div>
    <div class="gyc"><h2>Калории за 2 недели</h2><svg viewBox="0 0 ${W} ${H}" class="fch"><line x1="0" x2="${W}" y1="${gy}" y2="${gy}" class="fgl"/>${bars}</svg>
      <div class="gleg"><span><i style="background:#3dbb72"></i>в норме</span><span><i style="background:var(--line)"></i>меньше</span><span><i style="background:#ef6a3c"></i>больше</span><span>— норма ${g.k}</span></div></div>
    <div class="gyc"><h2>Среднее за неделю</h2><p class="sub" style="margin:4px 0 8px">По ${dl} ${dl===1?"дню":"дням"} с записями</p>
      <table class="gtb"><tr><td>Калории</td><td>${fR(avk)} / ${g.k}</td></tr><tr><td>Белки</td><td>${fR(av("p"))} / ${g.p} г</td></tr><tr><td>Жиры</td><td>${fR(av("f"))} / ${g.f} г</td></tr><tr><td>Углеводы</td><td>${fR(av("c"))} / ${g.c} г</td></tr></table>
      <div class="annx" style="margin-top:12px"><small>Совет</small><b style="font-size:15px;font-weight:700">${esc(tip+pt)}</b></div></div>`;
+  el.onclick=e=>{const b=e.target.closest('[data-fa="wk"]');if(b){fApplyWeek();foodProg()}};
   $("fWok").onclick=()=>{const v=fNum($("fWin").value);if(v<30||v>250){toastMsg("Введи вес в кг");return}fAddW(v);if(S.fgoal&&Math.abs(S.fgoal.w-v)>=1){Object.assign(S.fgoal,{w:v},fCalc(Object.assign({},S.fgoal,{w:v})))}save();foodProg();toastMsg("Вес записан")}}
 fNav();
 
