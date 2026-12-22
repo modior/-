@@ -269,6 +269,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .kgK .kr{animation:kgC 4s ease-in-out infinite}.kgK .kt1{animation:kgT1 4s infinite}.kgK .kt2{animation:kgT2 4s infinite}
 .qc .th{position:relative}.qlv{position:absolute;right:6px;top:6px;min-width:22px;height:22px;border-radius:11px;background:var(--acc);color:#fff;font:800 13px/22px system-ui;font-style:normal;text-align:center}
 .kpw{position:relative}.ksb{position:absolute;right:0;top:0;z-index:2;min-width:40px;min-height:40px;border-radius:20px;background:var(--chip);font-size:18px;padding:0}.th .ksb,.lf .ksb{display:none}
+.klv{display:flex;align-items:center;gap:12px;width:100%;background:var(--chip);border:2px solid transparent;border-radius:16px;padding:12px;margin:8px 0;color:var(--ink);text-align:left;min-height:0;font:inherit}.klv.on{border-color:var(--acc)}.klv i{flex:none;width:38px;height:38px;border-radius:19px;background:var(--acc);color:#fff;font:900 18px/38px system-ui;font-style:normal;text-align:center}.klv span{flex:1;min-width:0}.klv b{display:block;font-size:17px}.klv small{display:block;color:var(--mut);font-size:13px;margin-top:2px}.klv .klm{font-weight:700}.klv .klt{display:inline;color:var(--acc);font-size:12px;margin-left:6px}.klv em{font-style:normal;font-size:24px;color:var(--mut)}
 </style>
 </head>
 <body>
@@ -1968,7 +1969,13 @@ document.addEventListener("click",e=>{const b=e.target.closest(".ksb");if(!b)ret
 const QK={key:"kegel",lv:1,title:"Кегель · 1. Лёжа",quick:true,eye:true,icon:"img/ui/kegel_card.webp",ids:["kfind","kbreath","kslow","krest","kfast","krest","khold","krest","klift","krev","krelax"]};
 const QK2={key:"kegel2",lv:2,title:"Кегель · 2. Сидя и стоя",quick:true,eye:true,icon:"img/ui/kegel_card.webp",ids:["kbreath","ksit","krest","kfast","krest","kstand","krest","klift","kknack","krev","krelax"]};
 const QK3={key:"kegel3",lv:3,title:"Кегель · 3. В движении",quick:true,eye:true,icon:"img/ui/kegel_card.webp",ids:["kbreath","kbridge","krest","ksquat","krest","kstand","kfast","kknack","krest","krev","krelax"]};
-[QK,QK2,QK3].forEach(q=>{q.steps=q.ids.map(id=>({id,n:EYE[id][0],c:EYE[id][1],s:EYE[id][2]}));q.min=Math.round(q.steps.reduce((a,x)=>a+x.s+5,0)/60);QW.push(q)});
+[QK,QK2,QK3].forEach(q=>{q.steps=q.ids.map(id=>({id,n:EYE[id][0],c:EYE[id][1],s:EYE[id][2]}));q.min=Math.round(q.steps.reduce((a,x)=>a+x.s+5,0)/60)});
+QK.d="Найти мышцы, научиться сжимать и расслаблять. Начни с него.";QK2.d="Те же мышцы, но сидя и стоя — так им труднее.";QK3.d="Мостик, присед и приём «перед кашлем» — мышцы работают в движении.";
+QW.push({key:"kegelg",title:"Упражнения Кегеля",quick:true,eye:true,icon:"img/ui/kegel_card.webp",group:[QK,QK2,QK3],min:QK.min});
+function kPick(g){const last=S.klv||0;
+  sheet(`<h2>Упражнения Кегеля</h2><p class="hint">Выбери уровень. Переходи на следующий, когда текущий 1–2 недели даётся легко.</p>
+   ${g.group.map(q=>`<button class="klv${q.lv===last?" on":""}" data-kl="${q.lv}"><i>${q.lv}</i><span><b>${esc(q.title.replace(/^Кегель · \d\. /,""))}${q.lv===last?`<small class="klt">в прошлый раз</small>`:""}</b><small>${esc(q.d)}</small><small class="klm">≈ ${q.min} мин · ${q.steps.length} упражнений</small></span><em>›</em></button>`).join("")}`);
+  $("shc").onclick=e=>{const b=e.target.closest("[data-kl]");if(!b)return;const q=g.group[+b.dataset.kl-1];S.klv=q.lv;save();sheetClose();start(q)}}
 
 Object.assign(EYE,{
  nbr:["Плечи вниз","Сядь ровно. Опусти плечи от ушей, макушка тянется вверх. Медленно дыши животом.",30,"neck relaxation breathing"],
@@ -1993,7 +2000,7 @@ QN.steps=QN.ids.map(id=>({id,n:EYE[id][0],c:EYE[id][1],s:EYE[id][2]}));QN.min=Ma
 QW.push(QN);
 
 $("qg").innerHTML=QW.map((q,i)=>`<button class="qc" data-q="${i}"><div class="th">${q.eye?(q.icon===null?svgOf(q.key==="neck"?"ntl":"kslow"):`<img class="qeye" src="${q.icon||"img/ui/eyes_card.webp"}" alt="">${q.lv?`<i class="qlv">${q.lv}</i>`:""}`):svgOf(q.ids[Math.min(1,q.ids.length-1)])}</div><b>${q.title}</b><span>≈ ${q.min} мин</span></button>`).join("");
-$("qg").onclick=e=>{const b=e.target.closest(".qc");if(b)start(QW[+b.dataset.q])};
+$("qg").onclick=e=>{const b=e.target.closest(".qc");if(b){const q=QW[+b.dataset.q];if(q.group)kPick(q);else start(q)}};
 
 /* ---- карта тела ---- */
 const ZN={sh:"Плечи",ch:"Грудь",ar:"Руки",co:"Пресс и кор",hp:"Тазобедренные",qu:"Бёдра спереди",ub:"Верх спины",lb:"Поясница",gl:"Ягодицы",hm:"Бёдра сзади",ca:"Икры"};
@@ -2884,7 +2891,7 @@ async function phExport(pr){try{const [a,b]=pr,ia=await phImg(a+"_"+phPose),ib=a
   if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:"Мой прогресс"})}else{const u=URL.createObjectURL(blob),l=document.createElement("a");l.href=u;l.download=f.name;l.click();setTimeout(()=>URL.revokeObjectURL(u),4000)}}catch(e){if(e&&e.name!=="AbortError")toastMsg("Не получилось сохранить картинку")}}
 function phImg(k){return phSrc(k).then(u=>u?new Promise(ok=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>ok(null);i.src=u}):null)}
 /* ---- что нового и обновления ---- */
-const APPV="gs-v162",APPN=+APPV.slice(4);
+const APPV="gs-v163",APPN=+APPV.slice(4);
 const WN=[{n:162,d:"22 дек",t:["Кегель: звук следует за сжатием — тон растёт при сжатии и опускается при расслаблении, сигналы на смену фазы","Картинки для новых упражнений Кегеля"]},{n:161,d:"22 дек",t:["Кегель: 3 уровня — лёжа, сидя и стоя, в движении","Новые упражнения: дыхание с тазовым дном, обратный Кегель, мостик, присед, приём «перед кашлем»"]},{n:158,d:"18 дек",t:["Рецепты: 30 простых блюд для набора массы с КБЖУ","ИИ‑повар: напиши или сфоткай продукты — придумает рецепт","«Добавить порцию» — рецепт сразу в дневник"]},{n:156,d:"18 дек",t:["Питание: «Как вчера» и «Мои блюда» — добавить еду одним нажатием","Вода: стаканы за день кнопкой «+»","Итоги недели: как идёт вес и новая норма в один клик","Подсказки, чем добрать калории, из того, что ты часто ешь"]},{n:152,d:"17 дек",t:["Новый режим «Питание»: дневник еды с калориями и БЖУ","Сфоткай еду — ИИ сам определит блюда, граммы и КБЖУ","Можно описать словами: «2 яйца и чай» — ИИ посчитает","Норма калорий под цель: набор массы, поддержание или сушка","Прогресс питания: вес, калории за 2 недели, советы"]},{n:151,d:"17 дек",t:["Ролик для пресса записывается в повторах, без кг, и у него свой анализ","Беговая дорожка: можно записать скорость в км/ч"]},{n:150,d:"16 дек",t:["Новые иллюстрации для упражнений Кегеля и для шеи и плеч"]},{n:148,d:"16 декабря",t:["Зал: кнопка «Анализ» у каждого упражнения — прогресс или регресс, что улучшить и какой вес брать в следующий раз","Новое упражнение сразу подставляет подходы и веса с прошлой тренировки"]},{n:147,d:"16 декабря",t:["Фото-отчёт переехал во вкладку Прогресс, появилось еженедельное напоминание о фото"]},{n:145,d:"16 декабря",t:["Зал: фото-отчёт раз в неделю (спереди, сбоку, сзади) и сравнение «было — стало» за 1, 3 и 6 месяцев в Прогрессе"]},{n:144,d:"16 декабря",t:["Короткие тренировки: «Шея и плечи» — 9 упражнений против «компьютерной шеи»"]},{n:142,d:"16 декабря",t:["Зал: 70 упражнений, у каждого своя картинка","Кардио в зале теперь в минутах","Короткие тренировки: гимнастика для глаз с китайским массажем и упражнения Кегеля","Напоминания о тренировках через календарь iPhone (Профиль → Настройки)","Музыка: розовый и коричневый шум","Клуб: общая лента для всех, свои смайлики и реакции, можно удалять свои записи","Прогресс: карта мышц, графики по позам, замеры","Новые картинки всех поз йоги","Поверженный босс недели и фоны для всех 5 миров"]}];
 function wnCheck(){try{if(!PROF||$("hi").classList.contains("on")||$("sh").classList.contains("on")||$("pl").classList.contains("on")||$("ob").classList.contains("on"))return;
   const has=Object.keys(S.done||{}).length||Object.keys(S.gym||{}).length;if(S.seenV==null&&!has){S.seenV=APPN;save();return}
